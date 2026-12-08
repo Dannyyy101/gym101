@@ -54,7 +54,7 @@ xcrun simctl launch "iPhone 17" com.gym101.Gym101
 
 ### 5. Run the backend for syncing
 
-The app stores exercises on the device and syncs them with the backend at `http://localhost:8080` (build setting `API_BASE_URL`). Without the backend the app still works, it just doesn't sync. To start the backend, run this from `backend/`:
+The app stores exercises on the device and syncs them with the backend from the build setting `API_BASE_URL`: `http://localhost:8080` in Debug, the production backend `https://gym101-api.project101.tech` in Release (decision 0036). Without the backend the app still works, it just doesn't sync. To start the backend, run this from `backend/`:
 
 ```sh
 docker compose up -d --build
