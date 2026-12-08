@@ -10,15 +10,24 @@ struct TemplateExerciseCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            ExerciseCardHeader(name: name, exercise: exercise, setCount: entry.sets.count)
+            ExerciseCardHeader(name: name, exercise: exercise, setCount: SetNumbering.setCount(sides: sides))
             VStack(spacing: SetTableLayout.spacing) {
                 SetTableHeader(columns: columns)
                 ForEach(Array(entry.sets.enumerated()), id: \.offset) { index, set in
-                    SetTableRow(number: index + 1, set: set, columns: columns)
+                    SetTableRow(
+                        number: SetNumbering.number(at: index, sides: sides),
+                        set: set,
+                        columns: columns,
+                        showsRest: SetNumbering.isLastRowOfSet(at: index, sides: sides)
+                    )
                 }
             }
         }
         .card()
+    }
+
+    private var sides: [String?] {
+        entry.sets.map(\.side)
     }
 
     private var columns: [SetColumn] {

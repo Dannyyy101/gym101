@@ -9,6 +9,7 @@ pub mod health;
 pub mod openapi;
 pub mod pagination;
 pub mod router;
+pub mod set_side;
 pub mod state;
 pub mod sync;
 pub mod users;

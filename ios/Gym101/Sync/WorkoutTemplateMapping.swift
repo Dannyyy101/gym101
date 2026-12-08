@@ -40,6 +40,7 @@ enum WorkoutTemplateMapping {
             durationSeconds: set.durationSeconds.map(Int32.init),
             reps: set.reps.map(Int32.init),
             restSeconds: set.restSeconds.map(Int32.init),
+            side: set.side.map { .init(value2: $0) },
             weightKg: set.weightKg
         )
     }
@@ -52,6 +53,7 @@ enum WorkoutTemplateMapping {
 
     private static func setValue(_ set: Components.Schemas.TemplateSet) -> TemplateSetValue {
         TemplateSetValue(
+            side: set.side.map { $0.value1?.rawValue ?? $0.value2 ?? "" },
             reps: set.reps.map(Int.init),
             weightKg: set.weightKg,
             durationSeconds: set.durationSeconds.map(Int.init),

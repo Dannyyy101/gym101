@@ -1,0 +1,47 @@
+name: CI
+
+# Builds and tests the backend and builds the iOS app on every pull request (decision 0035).
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+# a new push to the pull request replaces the run for the previous one
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v6
+      # latest stable Rust, like the image (rust:1 in backend/Dockerfile)
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo build --locked
+      - run: cargo test --locked
+
+  ios:
+    name: iOS
+    # same Xcode major version as local development (ios/README.md)
+    runs-on: xcode-27
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v6
+      # the scheme is created by xcodebuild; the plugin generates the API client from backend/openapi.json
+      - run: |
+          xcodebuild \
+            -project Gym101.xcodeproj \
+            -scheme Gym101 \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -skipPackagePluginValidation \
+            -skipMacroValidation \
+            build

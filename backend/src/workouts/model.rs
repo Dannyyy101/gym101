@@ -3,10 +3,17 @@ use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 use uuid::Uuid;
 
+use crate::set_side::SetSide;
+
 /// The values of one completed set. Which values are used depends on the exercise's tracking
 /// type (e.g. `reps` and `weight_kg` for `weight_reps`); the others stay empty.
 #[derive(Clone, Debug, Serialize, Deserialize, ToSchema)]
 pub struct WorkoutSet {
+    /// The side this set is done with, for exercises tracked per side: one set row per side.
+    /// Missing for a set that counts for both sides at once.
+    #[schema(schema_with = crate::openapi::open_enum::<SetSide>)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub side: Option<SetSide>,
     /// Repetitions done.
     #[schema(minimum = 0)]
     pub reps: Option<i32>,

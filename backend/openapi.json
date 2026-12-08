@@ -1946,6 +1946,14 @@
           }
         }
       },
+      "SetSide": {
+        "type": "string",
+        "description": "The side of the body a set of a per-side exercise is done with, e.g. the arm of a dumbbell\ncurl (decision 0035).",
+        "enum": [
+          "left",
+          "right"
+        ]
+      },
       "TemplateExercise": {
         "type": "object",
         "description": "An exercise of a template with its sets, in order.",
@@ -2008,6 +2016,16 @@
             "format": "int32",
             "description": "Rest after this set in seconds. Empty for no rest timer.",
             "minimum": 0
+          },
+          "side": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SetSide"
+              },
+              {
+                "type": "string"
+              }
+            ]
           },
           "weight_kg": {
             "type": [
@@ -2191,6 +2209,16 @@
             "format": "int32",
             "description": "Repetitions done.",
             "minimum": 0
+          },
+          "side": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SetSide"
+              },
+              {
+                "type": "string"
+              }
+            ]
           },
           "weight_kg": {
             "type": [

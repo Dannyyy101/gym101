@@ -54,7 +54,7 @@ struct WorkoutTemplateFormPage: View {
                 }
             }
             .sheet(isPresented: $isPickingExercise) {
-                ExercisePickerPage { draft.exercises.append(TemplateExerciseDraft(exerciseID: $0)) }
+                ExercisePickerPage(onSelect: addExercise)
             }
             .confirmationDialog("Delete this template?", isPresented: $isConfirmingDelete) {
                 Button("Delete Template", role: .destructive, action: delete)
@@ -97,6 +97,12 @@ struct WorkoutTemplateFormPage: View {
 
     private var lookup: ExerciseLookup {
         ExerciseLookup(exercises)
+    }
+
+    /// Adds the exercise with one empty set, with a row per side if it is tracked per side.
+    private func addExercise(_ id: UUID) {
+        let perSide = lookup.exercise(id)?.unilateral ?? false
+        draft.exercises.append(TemplateExerciseDraft(exerciseID: id, perSide: perSide))
     }
 
     private func removeExercise(_ id: UUID) {

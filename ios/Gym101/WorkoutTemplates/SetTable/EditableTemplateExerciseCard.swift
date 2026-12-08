@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// An exercise of a template in the form: header with a menu to remove the exercise, its sets
-/// as an editable table, and "Add Set", which copies the last set.
+/// as an editable table, and "Add Set", which copies the last set (of every side).
 struct EditableTemplateExerciseCard: View {
     @Binding var entry: TemplateExerciseDraft
     let name: String
@@ -11,7 +11,7 @@ struct EditableTemplateExerciseCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            ExerciseCardHeader(name: name, exercise: exercise, setCount: entry.sets.count) {
+            ExerciseCardHeader(name: name, exercise: exercise, setCount: entry.setCount) {
                 removeMenu
             }
             VStack(spacing: SetTableLayout.spacing) {
@@ -21,8 +21,9 @@ struct EditableTemplateExerciseCard: View {
                         number: number(of: set.id),
                         set: $set.value,
                         columns: columns,
-                        canDelete: entry.sets.count > 1,
-                        onDelete: { deleteSet(set.id) }
+                        showsRest: isLastRowOfSet(set.id),
+                        canDelete: entry.setCount > 1,
+                        onDelete: { entry.deleteSet(containing: set.id) }
                     )
                 }
             }
@@ -62,12 +63,16 @@ struct EditableTemplateExerciseCard: View {
         .buttonStyle(.plain)
     }
 
-    /// The set's number, counted from 1.
+    /// The number of the set the row belongs to, counted from 1.
     private func number(of id: UUID) -> Int {
-        (entry.sets.firstIndex { $0.id == id } ?? 0) + 1
+        SetNumbering.number(at: index(of: id), sides: entry.sides)
     }
 
-    private func deleteSet(_ id: UUID) {
-        entry.sets.removeAll { $0.id == id }
+    private func isLastRowOfSet(_ id: UUID) -> Bool {
+        SetNumbering.isLastRowOfSet(at: index(of: id), sides: entry.sides)
+    }
+
+    private func index(of id: UUID) -> Int {
+        entry.sets.firstIndex { $0.id == id } ?? 0
     }
 }

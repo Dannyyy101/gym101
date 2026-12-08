@@ -50,6 +50,7 @@ enum WorkoutMapping {
             distanceMeters: set.distanceMeters,
             durationSeconds: set.durationSeconds.map(Int32.init),
             reps: set.reps.map(Int32.init),
+            side: set.side.map { .init(value2: $0) },
             weightKg: set.weightKg
         )
     }
@@ -62,6 +63,7 @@ enum WorkoutMapping {
 
     private static func setValue(_ set: Components.Schemas.WorkoutSet) -> WorkoutSetValue {
         WorkoutSetValue(
+            side: set.side.map { $0.value1?.rawValue ?? $0.value2 ?? "" },
             reps: set.reps.map(Int.init),
             weightKg: set.weightKg,
             durationSeconds: set.durationSeconds.map(Int.init),

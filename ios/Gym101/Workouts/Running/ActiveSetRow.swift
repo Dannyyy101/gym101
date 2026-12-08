@@ -11,7 +11,7 @@ struct ActiveSetRow: View {
 
     var body: some View {
         HStack(spacing: SetTableLayout.spacing) {
-            SetNumberBadge(number: number)
+            SetNumberBadge(number: number, side: set.values.side)
             ForEach(columns, id: \.self) { column in
                 cell(for: column)
             }

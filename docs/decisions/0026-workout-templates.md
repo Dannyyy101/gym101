@@ -1,7 +1,7 @@
 # 0026: Workout templates
 
 - **Date:** 2026-12-08
-- **Status:** Accepted, editing the sets on a separate page replaced by [0027](0027-edit-template-sets-in-the-form.md)
+- **Status:** Accepted, editing the sets on a separate page replaced by [0027](0027-edit-template-sets-in-the-form.md), sets per side added in [0035](0035-sets-per-side.md)
 
 ## Context
 

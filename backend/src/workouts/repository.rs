@@ -6,6 +6,7 @@ use uuid::Uuid;
 
 use super::model::{Workout, WorkoutExercise, WorkoutFields, WorkoutSet, WorkoutSortKey};
 use crate::pagination::PageRequest;
+use crate::set_side::SetSide;
 use crate::sync::entity_type::EntityType;
 use crate::sync::transaction::UserTransaction;
 
@@ -47,6 +48,7 @@ struct ExerciseRow {
 struct SetRow {
     workout_id: Uuid,
     exercise_position: i32,
+    side: Option<SetSide>,
     reps: Option<i32>,
     weight_kg: Option<f64>,
     duration_seconds: Option<i32>,
@@ -58,6 +60,7 @@ struct SetRow {
 struct SetColumns {
     exercise_positions: Vec<i32>,
     positions: Vec<i32>,
+    sides: Vec<Option<SetSide>>,
     reps: Vec<Option<i32>>,
     weight_kg: Vec<Option<f64>>,
     duration_seconds: Vec<Option<i32>>,
@@ -182,13 +185,14 @@ async fn insert_sets(conn: &mut PgConnection, workout_id: Uuid, exercises: &[Wor
     let columns = set_columns(exercises);
     sqlx::query(
         "INSERT INTO workout_sets
-             (workout_id, exercise_position, position, reps, weight_kg, duration_seconds, distance_meters)
-         SELECT $1, s.* FROM UNNEST($2::int[], $3::int[], $4::int[], $5::float8[], $6::int[], $7::float8[])
-             AS s (exercise_position, position, reps, weight_kg, duration_seconds, distance_meters)",
+             (workout_id, exercise_position, position, side, reps, weight_kg, duration_seconds, distance_meters)
+         SELECT $1, s.* FROM UNNEST($2::int[], $3::int[], $4::text[], $5::int[], $6::float8[], $7::int[], $8::float8[])
+             AS s (exercise_position, position, side, reps, weight_kg, duration_seconds, distance_meters)",
     )
     .bind(workout_id)
     .bind(columns.exercise_positions)
     .bind(columns.positions)
+    .bind(columns.sides)
     .bind(columns.reps)
     .bind(columns.weight_kg)
     .bind(columns.duration_seconds)
@@ -205,6 +209,7 @@ fn set_columns(exercises: &[WorkoutExercise]) -> SetColumns {
         for (position, set) in (0..).zip(&exercise.sets) {
             columns.exercise_positions.push(exercise_position);
             columns.positions.push(position);
+            columns.sides.push(set.side);
             columns.reps.push(set.reps);
             columns.weight_kg.push(set.weight_kg);
             columns.duration_seconds.push(set.duration_seconds);
@@ -271,7 +276,7 @@ async fn select_exercises(conn: &mut PgConnection, workout_ids: &[Uuid]) -> Resu
 /// Sets of the given workouts, ordered by workout, exercise position, and position.
 async fn select_sets(conn: &mut PgConnection, workout_ids: &[Uuid]) -> Result<Vec<SetRow>, sqlx::Error> {
     sqlx::query_as(
-        "SELECT workout_id, exercise_position, reps, weight_kg, duration_seconds, distance_meters
+        "SELECT workout_id, exercise_position, side, reps, weight_kg, duration_seconds, distance_meters
          FROM workout_sets
          WHERE workout_id = ANY($1)
          ORDER BY workout_id, exercise_position, position",
@@ -305,6 +310,7 @@ fn group_sets(rows: Vec<SetRow>) -> HashMap<(Uuid, i32), Vec<WorkoutSet>> {
 
 fn to_set(row: &SetRow) -> WorkoutSet {
     WorkoutSet {
+        side: row.side,
         reps: row.reps,
         weight_kg: row.weight_kg,
         duration_seconds: row.duration_seconds,

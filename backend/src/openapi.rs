@@ -5,6 +5,7 @@ use utoipa::openapi::{ContentBuilder, Ref, ResponseBuilder};
 use utoipa::{Modify, OpenApi, ToSchema};
 
 use crate::exercises::model::{BodyPart, Equipment, TrackingType};
+use crate::set_side::SetSide;
 use crate::sync::entity_type::EntityType;
 use crate::sync::push::PushOutcome;
 
@@ -15,7 +16,7 @@ use crate::router::api_router;
 #[openapi(
     info(title = "gym101 API"),
     servers((url = "http://localhost:8080", description = "Local development")),
-    components(schemas(BodyPart, Equipment, TrackingType, EntityType, PushOutcome)),
+    components(schemas(BodyPart, Equipment, TrackingType, SetSide, EntityType, PushOutcome)),
     modifiers(&BearerAuth)
 )]
 pub struct ApiDoc;
