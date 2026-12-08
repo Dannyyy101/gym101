@@ -1,4 +1,4 @@
-# 0035: CI for pull requests
+# 0037: CI for pull requests
 
 - **Date:** 2026-12-08
 - **Status:** Accepted

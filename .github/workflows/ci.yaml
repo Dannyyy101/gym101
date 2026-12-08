@@ -1,6 +1,6 @@
 name: CI
 
-# Builds and tests the backend and builds the iOS app on every pull request (decision 0035).
+# Builds and tests the backend and builds the iOS app on every pull request (decision 0037).
 on:
   pull_request:
 
