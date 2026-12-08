@@ -36,6 +36,16 @@
                 }
               }
             }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -82,6 +92,16 @@
               }
             }
           },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "422": {
             "description": "Invalid pagination parameters",
             "content": {
@@ -122,8 +142,18 @@
               }
             }
           },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "409": {
-            "description": "An exercise with this id already exists",
+            "description": "The id is already used, also by a deleted exercise",
             "content": {
               "application/json": {
                 "schema": {
@@ -173,6 +203,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Exercise"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             }
@@ -230,6 +270,16 @@
               }
             }
           },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Exercise not found",
             "content": {
@@ -257,7 +307,7 @@
           "exercises"
         ],
         "summary": "Delete exercise",
-        "description": "Marks an exercise as deleted.",
+        "description": "Deletes an exercise. Only its creator may delete it. Other devices learn about it through the\nchange feed.",
         "operationId": "delete_exercise",
         "parameters": [
           {
@@ -275,6 +325,26 @@
         "responses": {
           "204": {
             "description": "Exercise deleted"
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Someone else created the exercise",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "404": {
             "description": "Exercise not found",
@@ -310,6 +380,158 @@
           },
           "503": {
             "description": "Database is unreachable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {}
+        ]
+      }
+    },
+    "/me": {
+      "get": {
+        "tags": [
+          "users"
+        ],
+        "summary": "Get the signed-in user",
+        "description": "Returns the signed-in user, so a client can tell which records it created.",
+        "operationId": "get_me",
+        "responses": {
+          "200": {
+            "description": "The signed-in user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CurrentUser"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sync/changes": {
+      "get": {
+        "tags": [
+          "sync"
+        ],
+        "summary": "Changes",
+        "description": "Returns the changes the signed-in user can see (their own records and shared ones) after a\ncursor, of all record types and including deletions, in version order.",
+        "operationId": "sync_changes",
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "`next_cursor` of the previous response. Leave it out to read from the start.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Maximum number of changes to return, 1 to 500. Defaults to 100.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "maximum": 500,
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One batch of changes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedPage"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid parameters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sync/push": {
+      "post": {
+        "tags": [
+          "sync"
+        ],
+        "summary": "Push changes",
+        "description": "Applies up to 500 changes made on a device, in order, and returns one result per change.",
+        "operationId": "push_changes",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PushRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "One result per change",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PushResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Too many changes or unreadable body",
             "content": {
               "application/json": {
                 "schema": {
@@ -356,7 +578,14 @@
         ],
         "properties": {
           "body_part": {
-            "$ref": "#/components/schemas/BodyPart"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BodyPart"
+              },
+              {
+                "type": "string"
+              }
+            ]
           },
           "intensity": {
             "type": "integer",
@@ -400,6 +629,27 @@
             "description": "Server-assigned change version, increases with every change."
           }
         }
+      },
+      "CurrentUser": {
+        "type": "object",
+        "description": "The signed-in user.",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The user's id in this API, e.g. the `creator_id` of the exercises they created."
+          }
+        }
+      },
+      "EntityType": {
+        "type": "string",
+        "description": "Type of a synced record. New types are added over time; clients skip types they don't know.",
+        "enum": [
+          "exercise"
+        ]
       },
       "Equipment": {
         "type": "string",
@@ -451,7 +701,7 @@
                   "null"
                 ],
                 "format": "uuid",
-                "description": "User who created the exercise. Always null until user accounts exist."
+                "description": "User who created the exercise. Every user may edit it; only this user may delete it."
               },
               "id": {
                 "type": "string",
@@ -503,7 +753,14 @@
             "example": "Lower the bar to the chest and press it back up."
           },
           "equipment": {
-            "$ref": "#/components/schemas/Equipment"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Equipment"
+              },
+              {
+                "type": "string"
+              }
+            ]
           },
           "instructions": {
             "type": [
@@ -517,11 +774,82 @@
             "example": "Bench Press"
           },
           "tracking_type": {
-            "$ref": "#/components/schemas/TrackingType"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TrackingType"
+              },
+              {
+                "type": "string"
+              }
+            ]
           },
           "unilateral": {
             "type": "boolean",
             "description": "Whether the exercise is tracked separately per side, e.g. per arm for dumbbell curls."
+          }
+        }
+      },
+      "FeedItem": {
+        "type": "object",
+        "description": "One changed record. Exactly one record field matching `entity_type` is set, unless the record\nwas deleted.",
+        "required": [
+          "entity_type",
+          "id",
+          "version",
+          "deleted"
+        ],
+        "properties": {
+          "deleted": {
+            "type": "boolean",
+            "description": "Whether the record was deleted. Then no record field is set."
+          },
+          "entity_type": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EntityType"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "exercise": {
+            "$ref": "#/components/schemas/Exercise",
+            "description": "The exercise, if `entity_type` is `exercise` and it isn't deleted."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Version of this change. Increases with every change."
+          }
+        }
+      },
+      "FeedPage": {
+        "type": "object",
+        "description": "One batch of the changes the user can see, in version order.",
+        "required": [
+          "items",
+          "next_cursor",
+          "has_more"
+        ],
+        "properties": {
+          "has_more": {
+            "type": "boolean",
+            "description": "Whether more changes are waiting. If `true`, request again right away."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FeedItem"
+            }
+          },
+          "next_cursor": {
+            "type": "string",
+            "description": "Position to send as `cursor` in the next request. Opaque to clients."
           }
         }
       },
@@ -580,7 +908,7 @@
                         "null"
                       ],
                       "format": "uuid",
-                      "description": "User who created the exercise. Always null until user accounts exist."
+                      "description": "User who created the exercise. Every user may edit it; only this user may delete it."
                     },
                     "id": {
                       "type": "string",
@@ -615,6 +943,157 @@
           }
         }
       },
+      "PushChange": {
+        "type": "object",
+        "description": "One change of one record.",
+        "required": [
+          "entity_type",
+          "id",
+          "operation"
+        ],
+        "properties": {
+          "entity_type": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EntityType"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "exercise": {
+            "$ref": "#/components/schemas/ExerciseFields",
+            "description": "The exercise's fields, for an `upsert` of an `exercise`."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Id of the record, generated by the client."
+          },
+          "operation": {
+            "$ref": "#/components/schemas/PushOperation"
+          }
+        }
+      },
+      "PushOperation": {
+        "type": "string",
+        "description": "What a change does.",
+        "enum": [
+          "upsert",
+          "delete"
+        ]
+      },
+      "PushOutcome": {
+        "type": "string",
+        "description": "What happened to a change.",
+        "enum": [
+          "applied",
+          "invalid",
+          "deleted",
+          "forbidden",
+          "unknown_type"
+        ]
+      },
+      "PushRequest": {
+        "type": "object",
+        "description": "Changes made on a device, to be applied in order.",
+        "required": [
+          "changes"
+        ],
+        "properties": {
+          "changes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PushChange"
+            },
+            "description": "At most 500 changes.",
+            "maxItems": 500
+          }
+        },
+        "example": {
+          "changes": [
+            {
+              "entity_type": "exercise",
+              "exercise": {
+                "body_parts": [
+                  {
+                    "body_part": "chest",
+                    "intensity": 5
+                  }
+                ],
+                "category_id": "544e6387-d4e0-4f1d-ad8b-f747cfab85ad",
+                "description": "Lower the bar to the chest and press it back up.",
+                "equipment": "barbell",
+                "instructions": null,
+                "name": "Bench Press",
+                "tracking_type": "weight_reps",
+                "unilateral": false
+              },
+              "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+              "operation": "upsert"
+            }
+          ]
+        }
+      },
+      "PushResponse": {
+        "type": "object",
+        "description": "Results of a push, one per change.",
+        "required": [
+          "results"
+        ],
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PushResult"
+            }
+          }
+        }
+      },
+      "PushResult": {
+        "type": "object",
+        "description": "The result of one change, in the order of the request.",
+        "required": [
+          "entity_type",
+          "id",
+          "result"
+        ],
+        "properties": {
+          "entity_type": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EntityType"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "error": {
+            "$ref": "#/components/schemas/ErrorResponse",
+            "description": "Why the change is `invalid`."
+          },
+          "exercise": {
+            "$ref": "#/components/schemas/Exercise",
+            "description": "The stored exercise, after an applied upsert of an `exercise`."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PushOutcome"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          }
+        }
+      },
       "TrackingType": {
         "type": "string",
         "description": "What is logged per set of an exercise.",
@@ -625,6 +1104,19 @@
           "distance"
         ]
       }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Access token issued by Zitadel (https://auth.project101.tech) for the gym101 project."
+      }
     }
-  }
+  },
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ]
 }

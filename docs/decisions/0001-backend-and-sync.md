@@ -1,7 +1,7 @@
 # 0001: Backend, database, API contract, and sync
 
 - **Date:** 2026-12-08
-- **Status:** Accepted, backend language and API contract superseded by [0002](0002-rust-backend.md)
+- **Status:** Accepted, backend language and API contract superseded by [0002](0002-rust-backend.md), sync (one mechanism for workouts and Apple Health) superseded by [0021](0021-sync-core-for-all-data-types.md)
 
 ## Context
 

@@ -21,6 +21,10 @@ services:
     environment:
       DATABASE_URL: postgres://gym101:gym101@db:5432/gym101
       PORT: "8080"
+      # Access tokens come from the real Zitadel, there is no local one (docs/plans/auth.md).
+      AUTH_ISSUER: https://auth.project101.tech
+      # Id of the gym101 project in Zitadel (Projects → gym101 → Resource Id)
+      AUTH_AUDIENCE: "403052616663171097"
     ports:
       - "8080:8080"
     depends_on:

@@ -1,0 +1,148 @@
+info:
+  name: Changes
+  type: http
+  seq: 1
+  tags:
+    - sync
+
+http:
+  method: GET
+  url: "{{baseUrl}}/sync/changes"
+  params:
+    - name: cursor
+      value: ""
+      type: query
+      description: "`next_cursor` of the previous response. Leave it out to read from the start."
+      disabled: true
+    - name: limit
+      value: "1"
+      type: query
+      description: Maximum number of changes to return, 1 to 500. Defaults to 100.
+      disabled: true
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: One batch of changes
+    request:
+      url: "{{baseUrl}}/sync/changes"
+      method: GET
+      params:
+        - name: cursor
+          value: ""
+          type: query
+          description: "`next_cursor` of the previous response. Leave it out to read from the start."
+          disabled: true
+        - name: limit
+          value: "1"
+          type: query
+          description: Maximum number of changes to return, 1 to 500. Defaults to 100.
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "has_more": false,
+            "items": [
+              {
+                "deleted": false,
+                "entity_type": "exercise",
+                "exercise": {
+                  "body_parts": [
+                    {
+                      "body_part": "chest",
+                      "intensity": 5
+                    }
+                  ],
+                  "category_id": "544e6387-d4e0-4f1d-ad8b-f747cfab85ad",
+                  "description": "Lower the bar to the chest and press it back up.",
+                  "equipment": "barbell",
+                  "instructions": "",
+                  "name": "Bench Press",
+                  "tracking_type": "weight_reps",
+                  "unilateral": false,
+                  "created_at": "",
+                  "creator_id": "",
+                  "id": "",
+                  "updated_at": "",
+                  "version": 0
+                },
+                "id": "",
+                "version": 0
+              }
+            ],
+            "next_cursor": ""
+          }
+  - name: 401 Response
+    description: Missing or invalid access token
+    request:
+      url: "{{baseUrl}}/sync/changes"
+      method: GET
+      params:
+        - name: cursor
+          value: ""
+          type: query
+          description: "`next_cursor` of the previous response. Leave it out to read from the start."
+          disabled: true
+        - name: limit
+          value: "1"
+          type: query
+          description: Maximum number of changes to return, 1 to 500. Defaults to 100.
+          disabled: true
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 422 Response
+    description: Invalid parameters
+    request:
+      url: "{{baseUrl}}/sync/changes"
+      method: GET
+      params:
+        - name: cursor
+          value: ""
+          type: query
+          description: "`next_cursor` of the previous response. Leave it out to read from the start."
+          disabled: true
+        - name: limit
+          value: "1"
+          type: query
+          description: Maximum number of changes to return, 1 to 500. Defaults to 100.
+          disabled: true
+    response:
+      status: 422
+      statusText: Unprocessable Entity
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+
+docs: |-
+  Returns the changes the signed-in user can see (their own records and shared ones) after a
+  cursor, of all record types and including deletions, in version order.

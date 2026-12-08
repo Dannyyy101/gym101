@@ -1,0 +1,30 @@
+//! The record types that take part in the sync. A new type is added to `EntityType` and here;
+//! the rest of the sync stays as it is (decision 0021).
+
+use sqlx::PgPool;
+
+use super::entity_type::EntityType;
+use super::feed::{FeedItem, live_ids};
+use super::push::{PushChange, PushResult};
+use super::transaction::UserTransaction;
+use crate::error::ApiError;
+use crate::exercises;
+
+/// Fills in the records of the feed items that are not deleted, one query per type.
+pub async fn attach_records(pool: &PgPool, mut items: Vec<FeedItem>) -> Result<Vec<FeedItem>, sqlx::Error> {
+    let mut conn = pool.acquire().await?;
+    let mut exercises = exercises::repository::get_many(&mut conn, &live_ids(&items, EntityType::Exercise)).await?;
+    for item in &mut items {
+        match item.entity_type {
+            EntityType::Exercise => item.exercise = exercises.remove(&item.id),
+        }
+    }
+    Ok(items)
+}
+
+/// Applies one pushed change with the handler of its type.
+pub async fn apply_push(tx: &mut UserTransaction, entity_type: EntityType, change: &PushChange) -> Result<PushResult, ApiError> {
+    match entity_type {
+        EntityType::Exercise => exercises::push::apply(tx, change).await,
+    }
+}

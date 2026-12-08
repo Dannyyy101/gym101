@@ -3,6 +3,11 @@ opencollection: 1.0.0
 info:
   name: gym101
   version: "1"
+
+request:
+  auth:
+    type: bearer
+    token: "{{token}}"
 bundled: false
 extensions:
   bruno:

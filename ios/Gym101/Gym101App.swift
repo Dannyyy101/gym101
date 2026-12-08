@@ -1,10 +1,45 @@
+import SwiftData
 import SwiftUI
 
 @main
 struct Gym101App: App {
+    private let modelContainer: ModelContainer
+    @State private var authSession: AuthSession
+    @State private var syncCoordinator: SyncCoordinator
+    @Environment(\.scenePhase) private var scenePhase
+
+    init() {
+        let container = Self.makeModelContainer()
+        modelContainer = container
+        let authSession = AuthSession(modelContainer: container)
+        _authSession = State(initialValue: authSession)
+        _syncCoordinator = State(initialValue: SyncCoordinator(modelContainer: container, authSession: authSession))
+        NavigationBarStyle.apply()
+    }
+
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environment(authSession)
+                .environment(syncCoordinator)
+                .preferredColorScheme(.dark)
+                .tint(AppColor.accent)
+        }
+        .modelContainer(modelContainer)
+        .onChange(of: scenePhase, initial: true) { _, phase in
+            if phase == .active {
+                syncCoordinator.requestSync()
+            }
+        }
+    }
+
+    private static func makeModelContainer() -> ModelContainer {
+        do {
+            return try ModelContainer(
+                for: ExerciseRecord.self, CategoryRecord.self, SyncState.self, LocalAccount.self
+            )
+        } catch {
+            fatalError("Failed to open the local database: \(error)")
         }
     }
 }

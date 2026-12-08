@@ -7,14 +7,21 @@ const DEFAULT_PORT: u16 = 8080;
 pub struct Config {
     pub database_url: String,
     pub port: u16,
+    /// Issuer of the access tokens: the Zitadel instance (`https://auth.project101.tech`).
+    pub auth_issuer: String,
+    /// Audience the access tokens must have: the id of the gym101 project in Zitadel.
+    pub auth_audience: String,
 }
 
 impl Config {
-    /// Reads `DATABASE_URL` (required) and `PORT` (optional, default 8080).
+    /// Reads `DATABASE_URL`, `AUTH_ISSUER`, `AUTH_AUDIENCE` (required) and `PORT` (optional,
+    /// default 8080).
     pub fn from_env() -> Self {
         Self {
             database_url: env::var("DATABASE_URL").expect("DATABASE_URL must be set"),
             port: port_from_env(),
+            auth_issuer: env::var("AUTH_ISSUER").expect("AUTH_ISSUER must be set"),
+            auth_audience: env::var("AUTH_AUDIENCE").expect("AUTH_AUDIENCE must be set"),
         }
     }
 

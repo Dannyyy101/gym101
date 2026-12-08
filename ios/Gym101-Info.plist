@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>APIBaseURL</key>
+	<string>$(API_BASE_URL)</string>
+	<key>AuthIssuer</key>
+	<string>$(AUTH_ISSUER)</string>
+	<key>AuthClientID</key>
+	<string>$(AUTH_CLIENT_ID)</string>
+	<key>AuthProjectID</key>
+	<string>$(AUTH_PROJECT_ID)</string>
+	<key>AuthGoogleIDPID</key>
+	<string>$(AUTH_GOOGLE_IDP_ID)</string>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+</dict>
+</plist>

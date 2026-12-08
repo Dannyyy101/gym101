@@ -1,4 +1,4 @@
-use sqlx::PgPool;
+use sqlx::{PgExecutor, PgPool};
 use uuid::Uuid;
 
 use super::model::Category;
@@ -16,9 +16,9 @@ pub async fn list(pool: &PgPool) -> Result<Vec<Category>, sqlx::Error> {
 }
 
 /// Whether a category with the given id exists and is not deleted.
-pub async fn exists(pool: &PgPool, id: Uuid) -> Result<bool, sqlx::Error> {
+pub async fn exists<'e>(executor: impl PgExecutor<'e>, id: Uuid) -> Result<bool, sqlx::Error> {
     sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM categories WHERE id = $1 AND deleted_at IS NULL)")
         .bind(id)
-        .fetch_one(pool)
+        .fetch_one(executor)
         .await
 }

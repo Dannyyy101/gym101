@@ -4,6 +4,7 @@ use sqlx::PgPool;
 
 use super::model::Category;
 use super::repository;
+use crate::auth::extractor::AuthUser;
 use crate::error::ApiError;
 
 /// List categories
@@ -17,6 +18,6 @@ use crate::error::ApiError;
         (status = 200, description = "All categories", body = Vec<Category>),
     )
 )]
-pub async fn list_categories(State(pool): State<PgPool>) -> Result<Json<Vec<Category>>, ApiError> {
+pub async fn list_categories(State(pool): State<PgPool>, _user: AuthUser) -> Result<Json<Vec<Category>>, ApiError> {
     Ok(Json(repository::list(&pool).await?))
 }

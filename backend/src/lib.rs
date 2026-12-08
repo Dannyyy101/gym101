@@ -1,3 +1,4 @@
+pub mod auth;
 pub mod categories;
 pub mod config;
 pub mod database;
@@ -8,3 +9,6 @@ pub mod health;
 pub mod openapi;
 pub mod pagination;
 pub mod router;
+pub mod state;
+pub mod sync;
+pub mod users;

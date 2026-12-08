@@ -39,6 +39,50 @@ examples:
       body:
         type: text
         data: ""
+  - name: 401 Response
+    description: Missing or invalid access token
+    request:
+      url: "{{baseUrl}}/exercises/:id"
+      method: DELETE
+      params:
+        - name: id
+          value: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+          type: path
+          description: Exercise id
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 403 Response
+    description: Someone else created the exercise
+    request:
+      url: "{{baseUrl}}/exercises/:id"
+      method: DELETE
+      params:
+        - name: id
+          value: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+          type: path
+          description: Exercise id
+    response:
+      status: 403
+      statusText: Forbidden
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
   - name: 404 Response
     description: Exercise not found
     request:
@@ -62,4 +106,6 @@ examples:
             "message": ""
           }
 
-docs: Marks an exercise as deleted.
+docs: |-
+  Deletes an exercise. Only its creator may delete it. Other devices learn about it through the
+  change feed.

@@ -1,9 +1,18 @@
 import SwiftUI
 
 struct ContentView: View {
+    @Environment(AuthSession.self) private var auth
     @State private var selectedTabID = AppTab.today.id
 
     var body: some View {
+        if auth.state == .signedOut {
+            SignInPage()
+        } else {
+            tabs
+        }
+    }
+
+    private var tabs: some View {
         VStack(spacing: 0) {
             selectedPage
 
@@ -20,4 +29,5 @@ struct ContentView: View {
 
 #Preview {
     ContentView()
+        .previewEnvironment()
 }

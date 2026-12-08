@@ -1,6 +1,10 @@
 use std::collections::HashSet;
 
+use sqlx::PgConnection;
+use uuid::Uuid;
+
 use super::model::{BodyPartLoad, ExerciseFields};
+use crate::categories;
 use crate::error::ApiError;
 
 const MIN_INTENSITY: i16 = 1;
@@ -11,6 +15,14 @@ pub fn validate(fields: &ExerciseFields) -> Result<(), ApiError> {
     validate_name(&fields.name)?;
     validate_intensities(&fields.body_parts)?;
     validate_unique_body_parts(&fields.body_parts)
+}
+
+/// Checks that the exercise's category exists.
+pub async fn validate_category(conn: &mut PgConnection, category_id: Uuid) -> Result<(), ApiError> {
+    if !categories::repository::exists(conn, category_id).await? {
+        return Err(ApiError::Invalid("category does not exist".to_owned()));
+    }
+    Ok(())
 }
 
 fn validate_name(name: &str) -> Result<(), ApiError> {

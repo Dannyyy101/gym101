@@ -1,0 +1,210 @@
+info:
+  name: Push changes
+  type: http
+  seq: 2
+  tags:
+    - sync
+
+http:
+  method: POST
+  url: "{{baseUrl}}/sync/push"
+  body:
+    type: json
+    data: |-
+      {
+        "changes": [
+          {
+            "entity_type": "exercise",
+            "exercise": {
+              "body_parts": [
+                {
+                  "body_part": "chest",
+                  "intensity": 5
+                }
+              ],
+              "category_id": "544e6387-d4e0-4f1d-ad8b-f747cfab85ad",
+              "description": "Lower the bar to the chest and press it back up.",
+              "equipment": "barbell",
+              "instructions": null,
+              "name": "Bench Press",
+              "tracking_type": "weight_reps",
+              "unilateral": false
+            },
+            "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+            "operation": "upsert"
+          }
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: One result per change
+    request:
+      url: "{{baseUrl}}/sync/push"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "changes": [
+              {
+                "entity_type": "exercise",
+                "exercise": {
+                  "body_parts": [
+                    {
+                      "body_part": "chest",
+                      "intensity": 5
+                    }
+                  ],
+                  "category_id": "544e6387-d4e0-4f1d-ad8b-f747cfab85ad",
+                  "description": "Lower the bar to the chest and press it back up.",
+                  "equipment": "barbell",
+                  "instructions": null,
+                  "name": "Bench Press",
+                  "tracking_type": "weight_reps",
+                  "unilateral": false
+                },
+                "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                "operation": "upsert"
+              }
+            ]
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "results": [
+              {
+                "entity_type": "exercise",
+                "error": {
+                  "message": ""
+                },
+                "exercise": {
+                  "body_parts": [
+                    {
+                      "body_part": "chest",
+                      "intensity": 5
+                    }
+                  ],
+                  "category_id": "544e6387-d4e0-4f1d-ad8b-f747cfab85ad",
+                  "description": "Lower the bar to the chest and press it back up.",
+                  "equipment": "barbell",
+                  "instructions": "",
+                  "name": "Bench Press",
+                  "tracking_type": "weight_reps",
+                  "unilateral": false,
+                  "created_at": "",
+                  "creator_id": "",
+                  "id": "",
+                  "updated_at": "",
+                  "version": 0
+                },
+                "id": "",
+                "result": "applied"
+              }
+            ]
+          }
+  - name: 401 Response
+    description: Missing or invalid access token
+    request:
+      url: "{{baseUrl}}/sync/push"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "changes": [
+              {
+                "entity_type": "exercise",
+                "exercise": {
+                  "body_parts": [
+                    {
+                      "body_part": "chest",
+                      "intensity": 5
+                    }
+                  ],
+                  "category_id": "544e6387-d4e0-4f1d-ad8b-f747cfab85ad",
+                  "description": "Lower the bar to the chest and press it back up.",
+                  "equipment": "barbell",
+                  "instructions": null,
+                  "name": "Bench Press",
+                  "tracking_type": "weight_reps",
+                  "unilateral": false
+                },
+                "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                "operation": "upsert"
+              }
+            ]
+          }
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 422 Response
+    description: Too many changes or unreadable body
+    request:
+      url: "{{baseUrl}}/sync/push"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "changes": [
+              {
+                "entity_type": "exercise",
+                "exercise": {
+                  "body_parts": [
+                    {
+                      "body_part": "chest",
+                      "intensity": 5
+                    }
+                  ],
+                  "category_id": "544e6387-d4e0-4f1d-ad8b-f747cfab85ad",
+                  "description": "Lower the bar to the chest and press it back up.",
+                  "equipment": "barbell",
+                  "instructions": null,
+                  "name": "Bench Press",
+                  "tracking_type": "weight_reps",
+                  "unilateral": false
+                },
+                "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                "operation": "upsert"
+              }
+            ]
+          }
+    response:
+      status: 422
+      statusText: Unprocessable Entity
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+
+docs: Applies up to 500 changes made on a device, in order, and returns one result per change.

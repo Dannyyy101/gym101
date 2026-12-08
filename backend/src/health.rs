@@ -10,6 +10,7 @@ use crate::error::{ApiError, ErrorResponse};
     get,
     path = "/health",
     tag = "health",
+    security(()),
     responses(
         (status = 200, description = "Database is reachable", body = String, content_type = "text/plain"),
         (status = 503, description = "Database is unreachable", body = ErrorResponse),

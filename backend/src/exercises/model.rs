@@ -60,6 +60,7 @@ pub enum BodyPart {
 /// A body part and how strongly the exercise works it.
 #[derive(Clone, Debug, Serialize, Deserialize, ToSchema)]
 pub struct BodyPartLoad {
+    #[schema(schema_with = crate::openapi::open_enum::<BodyPart>)]
     pub body_part: BodyPart,
     /// How strongly the body part is worked, from 1 (least) to 5 (most).
     #[schema(minimum = 1, maximum = 5, example = 5)]
@@ -76,7 +77,9 @@ pub struct ExerciseFields {
     /// Id of the category the exercise belongs to.
     #[schema(example = "544e6387-d4e0-4f1d-ad8b-f747cfab85ad")]
     pub category_id: Uuid,
+    #[schema(schema_with = crate::openapi::open_enum::<TrackingType>)]
     pub tracking_type: TrackingType,
+    #[schema(schema_with = crate::openapi::open_enum::<Equipment>)]
     pub equipment: Equipment,
     /// Whether the exercise is tracked separately per side, e.g. per arm for dumbbell curls.
     pub unilateral: bool,
@@ -111,7 +114,7 @@ impl ExerciseSortKey {
 #[derive(Serialize, ToSchema)]
 pub struct Exercise {
     pub id: Uuid,
-    /// User who created the exercise. Always null until user accounts exist.
+    /// User who created the exercise. Every user may edit it; only this user may delete it.
     pub creator_id: Option<Uuid>,
     /// Server-assigned change version, increases with every change.
     pub version: i64,

@@ -18,6 +18,8 @@ enum AppColor {
     static let accentSecondary = Color(hex: 0xFFB547)
     /// Text and icons on top of the accent color.
     static let onAccent = Color(hex: 0x141113)
+    /// Destructive actions such as delete. The system red, so it reads as "delete" like everywhere in iOS.
+    static let destructive = Color(uiColor: .systemRed)
 }
 
 extension Color {

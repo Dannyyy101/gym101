@@ -5,12 +5,15 @@ use sqlx::PgPool;
 use uuid::Uuid;
 
 use super::model::{Exercise, ExerciseFields, ExerciseSortKey, NewExercise};
+use super::permissions::{ONLY_CREATOR_DELETES, is_creator};
 use super::repository;
-use super::validation::validate;
-use crate::categories;
+use super::validation::{validate, validate_category};
+use crate::auth::extractor::AuthUser;
 use crate::error::{ApiError, ErrorResponse};
 use crate::extract::{JsonBody, PathParams, QueryParams};
 use crate::pagination::{Page, PageParams};
+use crate::sync::entity_type::EntityType;
+use crate::sync::transaction::{RecordStatus, UserTransaction};
 
 /// Create exercise
 ///
@@ -22,17 +25,23 @@ use crate::pagination::{Page, PageParams};
     request_body = NewExercise,
     responses(
         (status = 201, description = "Exercise created", body = Exercise),
-        (status = 409, description = "An exercise with this id already exists", body = ErrorResponse),
+        (status = 409, description = "The id is already used, also by a deleted exercise", body = ErrorResponse),
         (status = 422, description = "Invalid exercise", body = ErrorResponse),
     )
 )]
 pub async fn create_exercise(
     State(pool): State<PgPool>,
+    user: AuthUser,
     JsonBody(new): JsonBody<NewExercise>,
 ) -> Result<(StatusCode, Json<Exercise>), ApiError> {
     validate(&new.fields)?;
-    ensure_category_exists(&pool, new.fields.category_id).await?;
-    let exercise = repository::insert(&pool, &new).await?;
+    let mut tx = UserTransaction::begin(&pool, user.user_id, &[EntityType::Exercise.scope()]).await?;
+    validate_category(tx.conn(), new.fields.category_id).await?;
+    if tx.status(EntityType::Exercise, new.id).await? != RecordStatus::Unknown {
+        return Err(ApiError::AlreadyExists);
+    }
+    let exercise = repository::save(&mut tx, new.id, &new.fields).await?;
+    tx.commit().await?;
     Ok((StatusCode::CREATED, Json(exercise)))
 }
 
@@ -51,6 +60,7 @@ pub async fn create_exercise(
 )]
 pub async fn list_exercises(
     State(pool): State<PgPool>,
+    _user: AuthUser,
     QueryParams(params): QueryParams<PageParams>,
 ) -> Result<Json<Page<Exercise>>, ApiError> {
     let page = params.validate()?;
@@ -74,9 +84,11 @@ pub async fn list_exercises(
 )]
 pub async fn get_exercise(
     State(pool): State<PgPool>,
+    _user: AuthUser,
     PathParams(id): PathParams<Uuid>,
 ) -> Result<Json<Exercise>, ApiError> {
-    let exercise = repository::get(&pool, id).await?.ok_or(ApiError::NotFound)?;
+    let mut conn = pool.acquire().await?;
+    let exercise = repository::get(&mut conn, id).await?.ok_or(ApiError::NotFound)?;
     Ok(Json(exercise))
 }
 
@@ -97,18 +109,25 @@ pub async fn get_exercise(
 )]
 pub async fn update_exercise(
     State(pool): State<PgPool>,
+    user: AuthUser,
     PathParams(id): PathParams<Uuid>,
     JsonBody(fields): JsonBody<ExerciseFields>,
 ) -> Result<Json<Exercise>, ApiError> {
     validate(&fields)?;
-    ensure_category_exists(&pool, fields.category_id).await?;
-    let exercise = repository::update(&pool, id, &fields).await?.ok_or(ApiError::NotFound)?;
+    let mut tx = UserTransaction::begin(&pool, user.user_id, &[EntityType::Exercise.scope()]).await?;
+    validate_category(tx.conn(), fields.category_id).await?;
+    if tx.status(EntityType::Exercise, id).await? != RecordStatus::Live {
+        return Err(ApiError::NotFound);
+    }
+    let exercise = repository::save(&mut tx, id, &fields).await?;
+    tx.commit().await?;
     Ok(Json(exercise))
 }
 
 /// Delete exercise
 ///
-/// Marks an exercise as deleted.
+/// Deletes an exercise. Only its creator may delete it. Other devices learn about it through the
+/// change feed.
 #[utoipa::path(
     delete,
     path = "/exercises/{id}",
@@ -116,22 +135,23 @@ pub async fn update_exercise(
     params(("id" = Uuid, Path, description = "Exercise id", example = "3fa85f64-5717-4562-b3fc-2c963f66afa6")),
     responses(
         (status = 204, description = "Exercise deleted"),
+        (status = 403, description = "Someone else created the exercise", body = ErrorResponse),
         (status = 404, description = "Exercise not found", body = ErrorResponse),
     )
 )]
 pub async fn delete_exercise(
     State(pool): State<PgPool>,
+    user: AuthUser,
     PathParams(id): PathParams<Uuid>,
 ) -> Result<StatusCode, ApiError> {
-    if !repository::soft_delete(&pool, id).await? {
+    let mut tx = UserTransaction::begin(&pool, user.user_id, &[EntityType::Exercise.scope()]).await?;
+    if tx.status(EntityType::Exercise, id).await? != RecordStatus::Live {
         return Err(ApiError::NotFound);
     }
-    Ok(StatusCode::NO_CONTENT)
-}
-
-async fn ensure_category_exists(pool: &PgPool, category_id: Uuid) -> Result<(), ApiError> {
-    if !categories::repository::exists(pool, category_id).await? {
-        return Err(ApiError::Invalid("category does not exist".to_owned()));
+    if !is_creator(&mut tx, id).await? {
+        return Err(ApiError::Forbidden(ONLY_CREATOR_DELETES.to_owned()));
     }
-    Ok(())
+    repository::remove(&mut tx, id).await?;
+    tx.commit().await?;
+    Ok(StatusCode::NO_CONTENT)
 }

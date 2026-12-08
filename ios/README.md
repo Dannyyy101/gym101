@@ -25,10 +25,14 @@ xcodebuild \
   -configuration Debug \
   -destination 'platform=iOS Simulator,name=iPhone 17' \
   -derivedDataPath build \
+  -skipPackagePluginValidation \
+  -skipMacroValidation \
   build
 ```
 
 The built app ends up at `build/Build/Products/Debug-iphonesimulator/Gym101.app`.
+
+The API client is generated at build time from `Gym101/openapi.json` (a symlink to the repo's `backend/openapi.json`) by the OpenAPI generator build plugin. `-skipPackagePluginValidation -skipMacroValidation` allows the plugin to run from the command line. In Xcode, confirm "Trust & Enable" once when it asks.
 
 ### 3. Boot the simulator
 
@@ -46,6 +50,31 @@ The second command opens DeviceHub, which shows the simulator window. Since Xcod
 ```sh
 xcrun simctl install "iPhone 17" build/Build/Products/Debug-iphonesimulator/Gym101.app
 xcrun simctl launch "iPhone 17" com.gym101.Gym101
+```
+
+### 5. Run the backend for syncing
+
+The app stores exercises on the device and syncs them with the backend at `http://localhost:8080` (build setting `API_BASE_URL`). Without the backend the app still works, it just doesn't sync. To start the backend, run this from `backend/`:
+
+```sh
+docker compose up -d --build
+```
+
+### 6. Sign in
+
+The app signs in with Google through Zitadel (decision 0022). The build settings below are written to `Info.plist` and set in the project for Debug and Release. The `REPLACE_WITH_…` values come from the Zitadel setup (section "Zitadel: Login für gym101" in `infra/argocd/README.md`):
+
+| Build setting | Value |
+|---|---|
+| `AUTH_ISSUER` | `https://auth.project101.tech` |
+| `AUTH_CLIENT_ID` | Client id of the application "Gym101 iOS" |
+| `AUTH_PROJECT_ID` | Resource id of the project `gym101` (the audience the backend checks) |
+| `AUTH_GOOGLE_IDP_ID` | Id of the Google identity provider |
+
+Until someone has signed in, the app shows only the sign-in page. Tokens are kept in the Keychain, which survives deleting the app. To start over in the simulator, reset its Keychain:
+
+```sh
+xcrun simctl keychain "iPhone 17" reset
 ```
 
 ### Useful extras
