@@ -1,0 +1,39 @@
+import SwiftUI
+
+/// One set of the running workout: its number, a cell per value (tap to change), and the
+/// button that checks it off.
+struct ActiveSetRow: View {
+    let number: Int
+    @Binding var set: ActiveSetValue
+    let columns: [SetColumn]
+    /// Called when the set is checked off, not when it is unchecked.
+    let onCompleted: () -> Void
+
+    var body: some View {
+        HStack(spacing: SetTableLayout.spacing) {
+            SetNumberBadge(number: number)
+            ForEach(columns, id: \.self) { column in
+                cell(for: column)
+            }
+            SetCheckButton(isCompleted: set.isCompleted, action: toggle)
+        }
+    }
+
+    @ViewBuilder
+    private func cell(for column: SetColumn) -> some View {
+        switch column {
+        case .weight: SetValueField(value: $set.values.weightKg, unit: column.unit)
+        case .reps: SetValueField(value: $set.values.reps, unit: column.unit)
+        case .duration: SetValueField(value: $set.values.durationSeconds, unit: column.unit)
+        case .distance: SetValueField(value: $set.values.distanceMeters, unit: column.unit)
+        case .rest: EmptyView()
+        }
+    }
+
+    private func toggle() {
+        set.isCompleted.toggle()
+        if set.isCompleted {
+            onCompleted()
+        }
+    }
+}

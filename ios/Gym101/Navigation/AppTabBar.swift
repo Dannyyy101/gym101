@@ -1,9 +1,11 @@
 import SwiftUI
 
-/// Bottom tab bar: line icon above a label, the selected tab in the accent color.
+/// Bottom tab bar: line icon above a label, the selected tab in the accent color. Tapping the
+/// selected tab again calls `onReselect`, like in Apple's apps.
 struct AppTabBar: View {
     let tabs: [AppTab]
     @Binding var selection: AppTab.ID
+    let onReselect: () -> Void
 
     var body: some View {
         VStack(spacing: 0) {
@@ -25,7 +27,7 @@ struct AppTabBar: View {
         let isSelected = tab.id == selection
 
         return Button {
-            selection = tab.id
+            select(tab)
         } label: {
             VStack(spacing: 3) {
                 TabIcon(icon: tab.icon)
@@ -40,6 +42,14 @@ struct AppTabBar: View {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+
+    private func select(_ tab: AppTab) {
+        if tab.id == selection {
+            onReselect()
+        } else {
+            selection = tab.id
+        }
     }
 }
 

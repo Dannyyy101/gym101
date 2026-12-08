@@ -1,7 +1,7 @@
 # 0029: Template pages with set tables
 
 - **Date:** 2026-12-08
-- **Status:** Accepted
+- **Status:** Accepted, "Start" added in [0031](0031-running-workouts-from-templates.md)
 - **Replaces parts of:** [0026](0026-workout-templates.md) and [0027](0027-edit-template-sets-in-the-form.md) (layout of the template detail page and form), [0020](0020-large-navigation-titles-and-empty-states.md) (large navigation title on the template detail page)
 
 ## Context

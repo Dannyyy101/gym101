@@ -61,9 +61,7 @@ struct WorkoutTemplateListPage: View {
     private var templateSection: some View {
         Section {
             ForEach(Array(templates.enumerated()), id: \.element.id) { index, template in
-                NavigationLink {
-                    WorkoutTemplateDetailPage(template: template)
-                } label: {
+                NavigationLink(value: template) {
                     WorkoutTemplateRow(template: template)
                 }
                 .cardListRow(.of(index: index, count: templates.count))
@@ -89,6 +87,7 @@ struct WorkoutTemplateListPage: View {
 #Preview {
     NavigationStack {
         WorkoutTemplateListPage()
+            .workoutTemplateDestinations()
     }
     .previewEnvironment()
 }

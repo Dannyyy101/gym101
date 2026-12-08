@@ -6,8 +6,8 @@ import SwiftUI
 struct TemplateShelf: View {
     @Query(filter: WorkoutTemplateRecord.visible, sort: \WorkoutTemplateRecord.name)
     private var templates: [WorkoutTemplateRecord]
+    @Environment(TabNavigation.self) private var navigation
     @State private var isCreating = false
-    @State private var isShowingAll = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -21,9 +21,6 @@ struct TemplateShelf: View {
         .sheet(isPresented: $isCreating) {
             WorkoutTemplateFormPage(template: nil)
         }
-        .navigationDestination(isPresented: $isShowingAll) {
-            WorkoutTemplateListPage()
-        }
     }
 
     private var header: some View {
@@ -33,7 +30,9 @@ struct TemplateShelf: View {
                 .foregroundStyle(AppColor.text)
             Spacer()
             Menu {
-                Button("Show All Templates", systemImage: "list.bullet") { isShowingAll = true }
+                Button("Show All Templates", systemImage: "list.bullet") {
+                    navigation.path.append(WorkoutTemplateListRoute())
+                }
             } label: {
                 circleLabel(systemImage: "ellipsis")
             }

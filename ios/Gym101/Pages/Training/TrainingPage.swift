@@ -5,14 +5,12 @@ struct TrainingPage: View {
     @Query(filter: ExerciseRecord.visible) private var exercises: [ExerciseRecord]
 
     var body: some View {
-        NavigationStack {
+        TabNavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     TemplateShelf()
                         .padding(.bottom, 14)
-                    NavigationLink {
-                        ExerciseListPage()
-                    } label: {
+                    NavigationLink(value: ExerciseListRoute()) {
                         exercisesCard
                     }
                     .buttonStyle(.plain)
@@ -23,6 +21,8 @@ struct TrainingPage: View {
             .pageBackground()
             .navigationTitle("Training")
             .navigationBarTitleDisplayMode(.large)
+            .exerciseDestinations()
+            .workoutTemplateDestinations()
         }
     }
 

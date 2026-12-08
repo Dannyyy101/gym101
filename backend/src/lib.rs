@@ -13,3 +13,4 @@ pub mod state;
 pub mod sync;
 pub mod users;
 pub mod workout_templates;
+pub mod workouts;

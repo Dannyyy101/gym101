@@ -10,9 +10,7 @@ struct TemplateCard: View {
     @State private var isConfirmingDelete = false
 
     var body: some View {
-        NavigationLink {
-            WorkoutTemplateDetailPage(template: template)
-        } label: {
+        NavigationLink(value: template) {
             content
         }
         .buttonStyle(.plain)

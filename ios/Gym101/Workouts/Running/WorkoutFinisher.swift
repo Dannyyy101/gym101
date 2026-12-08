@@ -1,0 +1,37 @@
+import Foundation
+import SwiftData
+
+/// Ends the running workout.
+@MainActor
+enum WorkoutFinisher {
+    /// Saves the checked-off sets as a finished workout for the next sync and ends the running
+    /// workout. Exercises without a checked-off set are left out.
+    static func finish(_ active: ActiveWorkoutRecord, in context: ModelContext) throws {
+        context.insert(finishedWorkout(from: active))
+        context.delete(active)
+        try context.save()
+    }
+
+    /// Ends the running workout without saving anything.
+    static func discard(_ active: ActiveWorkoutRecord, in context: ModelContext) throws {
+        context.delete(active)
+        try context.save()
+    }
+
+    private static func finishedWorkout(from active: ActiveWorkoutRecord) -> WorkoutRecord {
+        let exercises = active.exercises
+            .map { WorkoutExerciseValue(exerciseID: $0.exerciseID, sets: $0.completedSets) }
+            .filter { !$0.sets.isEmpty }
+        let record = WorkoutRecord(
+            id: active.id,
+            templateID: active.templateID,
+            name: active.name,
+            startedAt: active.startedAt,
+            endedAt: max(.now, active.startedAt),
+            exercises: exercises,
+            pendingChange: .create
+        )
+        record.localRevision += 1
+        return record
+    }
+}

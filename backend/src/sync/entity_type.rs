@@ -12,6 +12,7 @@ use super::scope::ScopeKind;
 pub enum EntityType {
     Exercise,
     WorkoutTemplate,
+    Workout,
 }
 
 impl EntityType {
@@ -26,6 +27,7 @@ impl EntityType {
         match self {
             EntityType::Exercise => ScopeKind::Shared,
             EntityType::WorkoutTemplate => ScopeKind::User,
+            EntityType::Workout => ScopeKind::User,
         }
     }
 }

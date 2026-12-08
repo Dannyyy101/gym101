@@ -2,20 +2,23 @@ import SwiftData
 import SwiftUI
 
 /// One workout template: a header with its name and size, then its routine: every exercise as a
-/// card with its sets as a table (weight, reps, rest). "Edit" opens the form.
+/// card with its sets as a table (weight, reps, rest). "Start Workout" starts it as the running
+/// workout (decision 0031); "Edit" opens the form.
 struct WorkoutTemplateDetailPage: View {
     let template: WorkoutTemplateRecord
-    /// Without a predicate: this page is a `NavigationLink` destination and is created anew with
+    /// Without a predicate: this page is a navigation destination and is created anew with
     /// every update of the list. A `@Query` with a predicate then fetches again each time and
     /// updates the list, which never stops (decision 0028). `ExerciseLookup` skips deleted ones.
     @Query private var exercises: [ExerciseRecord]
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var modelContext
     @State private var isEditing = false
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 28) {
                 header
+                startButton
                 routine
             }
             .padding(.vertical, 8)
@@ -47,6 +50,12 @@ struct WorkoutTemplateDetailPage: View {
                 .foregroundStyle(AppColor.textMuted)
         }
         .frame(maxWidth: .infinity)
+    }
+
+    private var startButton: some View {
+        Button("Start Workout", action: start)
+            .buttonStyle(PrimaryButtonStyle())
+            .disabled(template.exercises.isEmpty)
     }
 
     private var routine: some View {
@@ -91,6 +100,14 @@ struct WorkoutTemplateDetailPage: View {
 
     private var lookup: ExerciseLookup {
         ExerciseLookup(exercises)
+    }
+
+    private func start() {
+        do {
+            try WorkoutStarter.start(template, in: modelContext)
+        } catch {
+            assertionFailure("Starting the workout failed: \(error)")
+        }
     }
 
     /// Goes back to the list when the template was deleted in the edit sheet.

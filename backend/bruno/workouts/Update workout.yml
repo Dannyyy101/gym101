@@ -1,0 +1,282 @@
+info:
+  name: Update workout
+  type: http
+  seq: 4
+  tags:
+    - workouts
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/workouts/:id"
+  params:
+    - name: id
+      value: 5b7e2c9d-1f3a-4d6b-8e2c-7a9f1b3d5e7c
+      type: path
+      description: Workout id
+  body:
+    type: json
+    data: |-
+      {
+        "ended_at": "2026-12-08T18:05:00Z",
+        "exercises": [
+          {
+            "exercise_id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+            "sets": [
+              {
+                "reps": 12,
+                "weight_kg": 60
+              },
+              {
+                "reps": 10,
+                "weight_kg": 62.5
+              },
+              {
+                "reps": 8,
+                "weight_kg": 65
+              }
+            ]
+          }
+        ],
+        "name": "Push Day",
+        "started_at": "2026-12-08T17:00:00Z",
+        "template_id": "8c1f2a4e-6b7d-4e3a-9f2b-1d5c7e9a0b3c"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: Workout updated
+    request:
+      url: "{{baseUrl}}/workouts/:id"
+      method: PUT
+      params:
+        - name: id
+          value: 5b7e2c9d-1f3a-4d6b-8e2c-7a9f1b3d5e7c
+          type: path
+          description: Workout id
+      body:
+        type: json
+        data: |-
+          {
+            "ended_at": "2026-12-08T18:05:00Z",
+            "exercises": [
+              {
+                "exercise_id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                "sets": [
+                  {
+                    "reps": 12,
+                    "weight_kg": 60
+                  },
+                  {
+                    "reps": 10,
+                    "weight_kg": 62.5
+                  },
+                  {
+                    "reps": 8,
+                    "weight_kg": 65
+                  }
+                ]
+              }
+            ],
+            "name": "Push Day",
+            "started_at": "2026-12-08T17:00:00Z",
+            "template_id": "8c1f2a4e-6b7d-4e3a-9f2b-1d5c7e9a0b3c"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "ended_at": "2026-12-08T18:05:00Z",
+            "exercises": [
+              {
+                "exercise_id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                "sets": [
+                  {
+                    "reps": 12,
+                    "weight_kg": 60
+                  },
+                  {
+                    "reps": 10,
+                    "weight_kg": 62.5
+                  },
+                  {
+                    "reps": 8,
+                    "weight_kg": 65
+                  }
+                ]
+              }
+            ],
+            "name": "Push Day",
+            "started_at": "2026-12-08T17:00:00Z",
+            "template_id": "8c1f2a4e-6b7d-4e3a-9f2b-1d5c7e9a0b3c",
+            "created_at": "",
+            "creator_id": "",
+            "id": "",
+            "updated_at": "",
+            "version": 0
+          }
+  - name: 401 Response
+    description: Missing or invalid access token
+    request:
+      url: "{{baseUrl}}/workouts/:id"
+      method: PUT
+      params:
+        - name: id
+          value: 5b7e2c9d-1f3a-4d6b-8e2c-7a9f1b3d5e7c
+          type: path
+          description: Workout id
+      body:
+        type: json
+        data: |-
+          {
+            "ended_at": "2026-12-08T18:05:00Z",
+            "exercises": [
+              {
+                "exercise_id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                "sets": [
+                  {
+                    "reps": 12,
+                    "weight_kg": 60
+                  },
+                  {
+                    "reps": 10,
+                    "weight_kg": 62.5
+                  },
+                  {
+                    "reps": 8,
+                    "weight_kg": 65
+                  }
+                ]
+              }
+            ],
+            "name": "Push Day",
+            "started_at": "2026-12-08T17:00:00Z",
+            "template_id": "8c1f2a4e-6b7d-4e3a-9f2b-1d5c7e9a0b3c"
+          }
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 404 Response
+    description: Workout not found
+    request:
+      url: "{{baseUrl}}/workouts/:id"
+      method: PUT
+      params:
+        - name: id
+          value: 5b7e2c9d-1f3a-4d6b-8e2c-7a9f1b3d5e7c
+          type: path
+          description: Workout id
+      body:
+        type: json
+        data: |-
+          {
+            "ended_at": "2026-12-08T18:05:00Z",
+            "exercises": [
+              {
+                "exercise_id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                "sets": [
+                  {
+                    "reps": 12,
+                    "weight_kg": 60
+                  },
+                  {
+                    "reps": 10,
+                    "weight_kg": 62.5
+                  },
+                  {
+                    "reps": 8,
+                    "weight_kg": 65
+                  }
+                ]
+              }
+            ],
+            "name": "Push Day",
+            "started_at": "2026-12-08T17:00:00Z",
+            "template_id": "8c1f2a4e-6b7d-4e3a-9f2b-1d5c7e9a0b3c"
+          }
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 422 Response
+    description: Invalid workout
+    request:
+      url: "{{baseUrl}}/workouts/:id"
+      method: PUT
+      params:
+        - name: id
+          value: 5b7e2c9d-1f3a-4d6b-8e2c-7a9f1b3d5e7c
+          type: path
+          description: Workout id
+      body:
+        type: json
+        data: |-
+          {
+            "ended_at": "2026-12-08T18:05:00Z",
+            "exercises": [
+              {
+                "exercise_id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                "sets": [
+                  {
+                    "reps": 12,
+                    "weight_kg": 60
+                  },
+                  {
+                    "reps": 10,
+                    "weight_kg": 62.5
+                  },
+                  {
+                    "reps": 8,
+                    "weight_kg": 65
+                  }
+                ]
+              }
+            ],
+            "name": "Push Day",
+            "started_at": "2026-12-08T17:00:00Z",
+            "template_id": "8c1f2a4e-6b7d-4e3a-9f2b-1d5c7e9a0b3c"
+          }
+    response:
+      status: 422
+      statusText: Unprocessable Entity
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+
+docs: Replaces all editable fields of a workout, including its exercises and sets.

@@ -10,6 +10,7 @@ use super::transaction::UserTransaction;
 use crate::error::{ApiError, ErrorResponse};
 use crate::exercises::model::{Exercise, ExerciseFields};
 use crate::workout_templates::model::{WorkoutTemplate, WorkoutTemplateFields};
+use crate::workouts::model::{Workout, WorkoutFields};
 
 /// Most changes one push may contain.
 pub const MAX_CHANGES: usize = 500;
@@ -54,6 +55,9 @@ pub struct PushChange {
     /// The template's fields, for an `upsert` of a `workout_template`.
     #[schema(nullable = false)]
     pub workout_template: Option<WorkoutTemplateFields>,
+    /// The workout's fields, for an `upsert` of a `workout`.
+    #[schema(nullable = false)]
+    pub workout: Option<WorkoutFields>,
 }
 
 /// What a change does.
@@ -103,6 +107,10 @@ pub struct PushResult {
     #[schema(nullable = false)]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub workout_template: Option<WorkoutTemplate>,
+    /// The stored workout, after an applied upsert of a `workout`.
+    #[schema(nullable = false)]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub workout: Option<Workout>,
 }
 
 impl PushResult {
@@ -114,6 +122,7 @@ impl PushResult {
             error: None,
             exercise: None,
             workout_template: None,
+            workout: None,
         }
     }
 

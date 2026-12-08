@@ -1,0 +1,87 @@
+info:
+  name: Delete workout
+  type: http
+  seq: 5
+  tags:
+    - workouts
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/workouts/:id"
+  params:
+    - name: id
+      value: 5b7e2c9d-1f3a-4d6b-8e2c-7a9f1b3d5e7c
+      type: path
+      description: Workout id
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 204 Response
+    description: Workout deleted
+    request:
+      url: "{{baseUrl}}/workouts/:id"
+      method: DELETE
+      params:
+        - name: id
+          value: 5b7e2c9d-1f3a-4d6b-8e2c-7a9f1b3d5e7c
+          type: path
+          description: Workout id
+    response:
+      status: 204
+      statusText: No Content
+      body:
+        type: text
+        data: ""
+  - name: 401 Response
+    description: Missing or invalid access token
+    request:
+      url: "{{baseUrl}}/workouts/:id"
+      method: DELETE
+      params:
+        - name: id
+          value: 5b7e2c9d-1f3a-4d6b-8e2c-7a9f1b3d5e7c
+          type: path
+          description: Workout id
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 404 Response
+    description: Workout not found
+    request:
+      url: "{{baseUrl}}/workouts/:id"
+      method: DELETE
+      params:
+        - name: id
+          value: 5b7e2c9d-1f3a-4d6b-8e2c-7a9f1b3d5e7c
+          type: path
+          description: Workout id
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+
+docs: Deletes a workout. Other devices learn about it through the change feed.

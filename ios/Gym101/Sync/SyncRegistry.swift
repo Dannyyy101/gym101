@@ -3,6 +3,7 @@ enum SyncRegistry {
     static let recordTypes: [any SyncedRecord.Type] = [
         ExerciseRecord.self,
         WorkoutTemplateRecord.self,
+        WorkoutRecord.self,
     ]
 
     /// The entity types this app version knows.

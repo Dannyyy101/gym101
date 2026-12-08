@@ -10,6 +10,7 @@ use super::transaction::UserTransaction;
 use crate::error::ApiError;
 use crate::exercises;
 use crate::workout_templates;
+use crate::workouts;
 
 /// Fills in the records of the feed items that are not deleted, one query per type.
 pub async fn attach_records(pool: &PgPool, mut items: Vec<FeedItem>) -> Result<Vec<FeedItem>, sqlx::Error> {
@@ -17,10 +18,12 @@ pub async fn attach_records(pool: &PgPool, mut items: Vec<FeedItem>) -> Result<V
     let mut exercises = exercises::repository::get_many(&mut conn, &live_ids(&items, EntityType::Exercise)).await?;
     let mut templates =
         workout_templates::repository::get_many(&mut conn, &live_ids(&items, EntityType::WorkoutTemplate)).await?;
+    let mut workouts = workouts::repository::get_many(&mut conn, &live_ids(&items, EntityType::Workout)).await?;
     for item in &mut items {
         match item.entity_type {
             EntityType::Exercise => item.exercise = exercises.remove(&item.id),
             EntityType::WorkoutTemplate => item.workout_template = templates.remove(&item.id),
+            EntityType::Workout => item.workout = workouts.remove(&item.id),
         }
     }
     Ok(items)
@@ -31,5 +34,6 @@ pub async fn apply_push(tx: &mut UserTransaction, entity_type: EntityType, chang
     match entity_type {
         EntityType::Exercise => exercises::push::apply(tx, change).await,
         EntityType::WorkoutTemplate => workout_templates::push::apply(tx, change).await,
+        EntityType::Workout => workouts::push::apply(tx, change).await,
     }
 }

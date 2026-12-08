@@ -21,6 +21,8 @@ enum LocalData {
     static func erase(in context: ModelContext) throws {
         try context.delete(model: ExerciseRecord.self)
         try context.delete(model: WorkoutTemplateRecord.self)
+        try context.delete(model: WorkoutRecord.self)
+        try context.delete(model: ActiveWorkoutRecord.self)
         try context.delete(model: CategoryRecord.self)
         try context.delete(model: SyncState.self)
         try context.delete(model: LocalAccount.self)

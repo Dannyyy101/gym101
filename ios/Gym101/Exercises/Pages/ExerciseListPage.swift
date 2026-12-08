@@ -62,9 +62,7 @@ struct ExerciseListPage: View {
     private var exerciseSection: some View {
         Section {
             ForEach(Array(exercises.enumerated()), id: \.element.id) { index, exercise in
-                NavigationLink {
-                    ExerciseDetailPage(exercise: exercise)
-                } label: {
+                NavigationLink(value: exercise) {
                     ExerciseRow(exercise: exercise)
                 }
                 .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 16))

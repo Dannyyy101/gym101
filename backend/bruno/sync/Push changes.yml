@@ -115,6 +115,36 @@ examples:
                 },
                 "id": "",
                 "result": "applied",
+                "workout": {
+                  "ended_at": "2026-12-08T18:05:00Z",
+                  "exercises": [
+                    {
+                      "exercise_id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                      "sets": [
+                        {
+                          "reps": 12,
+                          "weight_kg": 60
+                        },
+                        {
+                          "reps": 10,
+                          "weight_kg": 62.5
+                        },
+                        {
+                          "reps": 8,
+                          "weight_kg": 65
+                        }
+                      ]
+                    }
+                  ],
+                  "name": "Push Day",
+                  "started_at": "2026-12-08T17:00:00Z",
+                  "template_id": "8c1f2a4e-6b7d-4e3a-9f2b-1d5c7e9a0b3c",
+                  "created_at": "",
+                  "creator_id": "",
+                  "id": "",
+                  "updated_at": "",
+                  "version": 0
+                },
                 "workout_template": {
                   "exercises": [
                     {

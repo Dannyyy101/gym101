@@ -8,7 +8,8 @@ extension View {
         let container: ModelContainer
         do {
             container = try ModelContainer(
-                for: ExerciseRecord.self, WorkoutTemplateRecord.self, CategoryRecord.self, SyncState.self, LocalAccount.self,
+                for: ExerciseRecord.self, WorkoutTemplateRecord.self, WorkoutRecord.self, ActiveWorkoutRecord.self,
+                CategoryRecord.self, SyncState.self, LocalAccount.self,
                 configurations: ModelConfiguration(isStoredInMemoryOnly: true)
             )
         } catch {
@@ -18,6 +19,7 @@ extension View {
         return modelContainer(container)
             .environment(authSession)
             .environment(SyncCoordinator(modelContainer: container, authSession: authSession))
+            .environment(TabNavigation())
             .preferredColorScheme(.dark)
     }
 }

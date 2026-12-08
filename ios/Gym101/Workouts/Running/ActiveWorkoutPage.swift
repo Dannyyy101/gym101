@@ -1,0 +1,118 @@
+import SwiftData
+import SwiftUI
+
+/// The running workout: the time since it started, every exercise as a card whose sets are
+/// checked off one by one, and the rest timer at the bottom. "Finish" saves the checked-off
+/// sets; unchecked ones are discarded after asking (decision 0031).
+struct ActiveWorkoutPage: View {
+    @Bindable var workout: ActiveWorkoutRecord
+    /// Without a predicate; `ExerciseLookup` skips deleted ones (decision 0028).
+    @Query private var exercises: [ExerciseRecord]
+    @Environment(\.modelContext) private var modelContext
+    @Environment(SyncCoordinator.self) private var sync
+    @State private var isConfirmingFinish = false
+    @State private var isConfirmingDiscard = false
+
+    var body: some View {
+        VStack(spacing: 0) {
+            ActiveWorkoutHeader(
+                name: workout.name,
+                startedAt: workout.startedAt,
+                onFinish: requestFinish,
+                onDiscard: { isConfirmingDiscard = true }
+            )
+            RowDivider()
+            cards
+        }
+        .pageBackground()
+        .confirmationDialog(finishQuestion, isPresented: $isConfirmingFinish, titleVisibility: .visible) {
+            finishActions
+        }
+        .confirmationDialog("Discard this workout?", isPresented: $isConfirmingDiscard) {
+            Button("Discard Workout", role: .destructive, action: discard)
+        }
+    }
+
+    private var cards: some View {
+        ScrollView {
+            VStack(spacing: 14) {
+                ForEach(workout.exercises.indices, id: \.self) { index in
+                    let exerciseID = workout.exercises[index].exerciseID
+                    ActiveExerciseCard(
+                        entry: $workout.exercises[index],
+                        name: lookup.name(of: exerciseID),
+                        exercise: lookup.exercise(exerciseID),
+                        onSetCompleted: { startRest(seconds: $0, after: exerciseID) }
+                    )
+                }
+            }
+            .padding(20)
+        }
+        .scrollIndicators(.hidden)
+        .scrollDismissesKeyboard(.interactively)
+        .safeAreaInset(edge: .bottom) {
+            restTimerBar
+        }
+    }
+
+    @ViewBuilder
+    private var restTimerBar: some View {
+        if let endsAt = workout.restEndsAt, let exerciseID = workout.restExerciseID {
+            RestTimerBar(endsAt: endsAt, exerciseName: lookup.name(of: exerciseID), onSkip: workout.skipRest)
+        }
+    }
+
+    private var finishQuestion: String {
+        if workout.completedSetCount == 0 {
+            return "No set is checked off yet."
+        }
+        let count = workout.uncompletedSetCount
+        return count == 1
+            ? "1 set isn't checked off and won't be saved."
+            : "\(count) sets aren't checked off and won't be saved."
+    }
+
+    @ViewBuilder
+    private var finishActions: some View {
+        if workout.completedSetCount == 0 {
+            Button("Discard Workout", role: .destructive, action: discard)
+        } else {
+            Button("Finish Workout", action: finish)
+        }
+    }
+
+    private var lookup: ExerciseLookup {
+        ExerciseLookup(exercises)
+    }
+
+    /// Finishes right away if every set is checked off, otherwise asks first.
+    private func requestFinish() {
+        if workout.uncompletedSetCount == 0 && workout.completedSetCount > 0 {
+            finish()
+        } else {
+            isConfirmingFinish = true
+        }
+    }
+
+    private func startRest(seconds: Int?, after exerciseID: UUID) {
+        guard let seconds, seconds > 0 else { return }
+        workout.startRest(seconds: seconds, after: exerciseID)
+    }
+
+    private func finish() {
+        do {
+            try WorkoutFinisher.finish(workout, in: modelContext)
+            sync.requestSync()
+        } catch {
+            assertionFailure("Finishing the workout failed: \(error)")
+        }
+    }
+
+    private func discard() {
+        do {
+            try WorkoutFinisher.discard(workout, in: modelContext)
+        } catch {
+            assertionFailure("Discarding the workout failed: \(error)")
+        }
+    }
+}

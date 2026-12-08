@@ -1,0 +1,6 @@
+info:
+  name: workouts
+  type: folder
+
+request:
+  auth: inherit

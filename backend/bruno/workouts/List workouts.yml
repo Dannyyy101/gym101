@@ -1,0 +1,150 @@
+info:
+  name: List workouts
+  type: http
+  seq: 1
+  tags:
+    - workouts
+
+http:
+  method: GET
+  url: "{{baseUrl}}/workouts"
+  params:
+    - name: limit
+      value: "1"
+      type: query
+      description: Maximum number of items to return, 1 to 100. Defaults to 50.
+      disabled: true
+    - name: cursor
+      value: ""
+      type: query
+      description: "`next_cursor` of the previous page. Omit it for the first page."
+      disabled: true
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: One page of workouts
+    request:
+      url: "{{baseUrl}}/workouts"
+      method: GET
+      params:
+        - name: limit
+          value: "1"
+          type: query
+          description: Maximum number of items to return, 1 to 100. Defaults to 50.
+          disabled: true
+        - name: cursor
+          value: ""
+          type: query
+          description: "`next_cursor` of the previous page. Omit it for the first page."
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "items": [
+              {
+                "ended_at": "2026-12-08T18:05:00Z",
+                "exercises": [
+                  {
+                    "exercise_id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                    "sets": [
+                      {
+                        "reps": 12,
+                        "weight_kg": 60
+                      },
+                      {
+                        "reps": 10,
+                        "weight_kg": 62.5
+                      },
+                      {
+                        "reps": 8,
+                        "weight_kg": 65
+                      }
+                    ]
+                  }
+                ],
+                "name": "Push Day",
+                "started_at": "2026-12-08T17:00:00Z",
+                "template_id": "8c1f2a4e-6b7d-4e3a-9f2b-1d5c7e9a0b3c",
+                "created_at": "",
+                "creator_id": "",
+                "id": "",
+                "updated_at": "",
+                "version": 0
+              }
+            ],
+            "next_cursor": "",
+            "total": 0
+          }
+  - name: 401 Response
+    description: Missing or invalid access token
+    request:
+      url: "{{baseUrl}}/workouts"
+      method: GET
+      params:
+        - name: limit
+          value: "1"
+          type: query
+          description: Maximum number of items to return, 1 to 100. Defaults to 50.
+          disabled: true
+        - name: cursor
+          value: ""
+          type: query
+          description: "`next_cursor` of the previous page. Omit it for the first page."
+          disabled: true
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 422 Response
+    description: Invalid pagination parameters
+    request:
+      url: "{{baseUrl}}/workouts"
+      method: GET
+      params:
+        - name: limit
+          value: "1"
+          type: query
+          description: Maximum number of items to return, 1 to 100. Defaults to 50.
+          disabled: true
+        - name: cursor
+          value: ""
+          type: query
+          description: "`next_cursor` of the previous page. Omit it for the first page."
+          disabled: true
+    response:
+      status: 422
+      statusText: Unprocessable Entity
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+
+docs: Returns one page of the signed-in user's workouts, newest start first.
