@@ -12,6 +12,15 @@
 
 - All code, identifiers, comments, documentation, commit messages, and responses must be in English.
 
+### 3. Every function does exactly one thing
+
+- Each function has a single responsibility. If a function does more than one thing, split it into separate functions.
+
+### 4. Write code that never has to be touched again
+
+- Write code so that, once it is done, it never needs to be changed again.
+- New requirements are met by adding new code (a new type, file, or function), not by editing existing, working code.
+
 ## Project structure
 
 - `ios/`: SwiftUI iOS app (Xcode project `Gym101.xcodeproj`). See `ios/README.md` for how to build and run it in a simulator from the command line.
