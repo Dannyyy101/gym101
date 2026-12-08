@@ -1,0 +1,88 @@
+info:
+  name: Get exercise
+  type: http
+  seq: 3
+  tags:
+    - exercises
+
+http:
+  method: GET
+  url: "{{baseUrl}}/exercises/:id"
+  params:
+    - name: id
+      value: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+      type: path
+      description: Exercise id
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: The exercise
+    request:
+      url: "{{baseUrl}}/exercises/:id"
+      method: GET
+      params:
+        - name: id
+          value: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+          type: path
+          description: Exercise id
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "body_parts": [
+              {
+                "body_part": "chest",
+                "intensity": 5
+              }
+            ],
+            "category_id": "544e6387-d4e0-4f1d-ad8b-f747cfab85ad",
+            "description": "Lower the bar to the chest and press it back up.",
+            "equipment": "barbell",
+            "instructions": "",
+            "name": "Bench Press",
+            "tracking_type": "weight_reps",
+            "unilateral": false,
+            "created_at": "",
+            "creator_id": "",
+            "id": "",
+            "updated_at": "",
+            "version": 0
+          }
+  - name: 404 Response
+    description: Exercise not found
+    request:
+      url: "{{baseUrl}}/exercises/:id"
+      method: GET
+      params:
+        - name: id
+          value: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+          type: path
+          description: Exercise id
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+
+docs: Returns a single exercise.

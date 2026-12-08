@@ -1,0 +1,10 @@
+pub mod categories;
+pub mod config;
+pub mod database;
+pub mod error;
+pub mod exercises;
+pub mod extract;
+pub mod health;
+pub mod openapi;
+pub mod pagination;
+pub mod router;

@@ -1,0 +1,45 @@
+info:
+  name: List categories
+  type: http
+  seq: 1
+  tags:
+    - categories
+
+http:
+  method: GET
+  url: "{{baseUrl}}/categories"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: All categories
+    request:
+      url: "{{baseUrl}}/categories"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          [
+            {
+              "created_at": "",
+              "id": "",
+              "name": "",
+              "updated_at": "",
+              "version": 0
+            }
+          ]
+
+docs: Returns all categories, ordered by name.

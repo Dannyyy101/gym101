@@ -1,0 +1,112 @@
+info:
+  name: List exercises
+  type: http
+  seq: 1
+  tags:
+    - exercises
+
+http:
+  method: GET
+  url: "{{baseUrl}}/exercises"
+  params:
+    - name: limit
+      value: "1"
+      type: query
+      description: Maximum number of items to return, 1 to 100. Defaults to 50.
+      disabled: true
+    - name: cursor
+      value: ""
+      type: query
+      description: "`next_cursor` of the previous page. Omit it for the first page."
+      disabled: true
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: One page of exercises
+    request:
+      url: "{{baseUrl}}/exercises"
+      method: GET
+      params:
+        - name: limit
+          value: "1"
+          type: query
+          description: Maximum number of items to return, 1 to 100. Defaults to 50.
+          disabled: true
+        - name: cursor
+          value: ""
+          type: query
+          description: "`next_cursor` of the previous page. Omit it for the first page."
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "items": [
+              {
+                "body_parts": [
+                  {
+                    "body_part": "chest",
+                    "intensity": 5
+                  }
+                ],
+                "category_id": "544e6387-d4e0-4f1d-ad8b-f747cfab85ad",
+                "description": "Lower the bar to the chest and press it back up.",
+                "equipment": "barbell",
+                "instructions": "",
+                "name": "Bench Press",
+                "tracking_type": "weight_reps",
+                "unilateral": false,
+                "created_at": "",
+                "creator_id": "",
+                "id": "",
+                "updated_at": "",
+                "version": 0
+              }
+            ],
+            "next_cursor": "",
+            "total": 0
+          }
+  - name: 422 Response
+    description: Invalid pagination parameters
+    request:
+      url: "{{baseUrl}}/exercises"
+      method: GET
+      params:
+        - name: limit
+          value: "1"
+          type: query
+          description: Maximum number of items to return, 1 to 100. Defaults to 50.
+          disabled: true
+        - name: cursor
+          value: ""
+          type: query
+          description: "`next_cursor` of the previous page. Omit it for the first page."
+          disabled: true
+    response:
+      status: 422
+      statusText: Unprocessable Entity
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+
+docs: Returns one page of exercises, ordered by name.

@@ -1,0 +1,65 @@
+info:
+  name: Delete exercise
+  type: http
+  seq: 5
+  tags:
+    - exercises
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/exercises/:id"
+  params:
+    - name: id
+      value: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+      type: path
+      description: Exercise id
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 204 Response
+    description: Exercise deleted
+    request:
+      url: "{{baseUrl}}/exercises/:id"
+      method: DELETE
+      params:
+        - name: id
+          value: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+          type: path
+          description: Exercise id
+    response:
+      status: 204
+      statusText: No Content
+      body:
+        type: text
+        data: ""
+  - name: 404 Response
+    description: Exercise not found
+    request:
+      url: "{{baseUrl}}/exercises/:id"
+      method: DELETE
+      params:
+        - name: id
+          value: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+          type: path
+          description: Exercise id
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+
+docs: Marks an exercise as deleted.

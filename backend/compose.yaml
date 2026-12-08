@@ -1,0 +1,31 @@
+# Local development: backend + Postgres.
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: gym101
+      POSTGRES_PASSWORD: gym101
+      POSTGRES_DB: gym101
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gym101 -d gym101"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+
+  backend:
+    build: .
+    environment:
+      DATABASE_URL: postgres://gym101:gym101@db:5432/gym101
+      PORT: "8080"
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:
