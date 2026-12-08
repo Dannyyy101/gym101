@@ -1,0 +1,91 @@
+name: Backend image
+
+# Builds the backend image, tagged with the commit SHA, and writes the tag into the infra repository
+# (values/gym101.yaml). Argo CD sees that commit and deploys exactly this build; the cluster is never touched from
+# here (GitOps, decision 0034).
+on:
+  push:
+    branches: main
+    # only what goes into the image (backend/Dockerfile)
+    paths:
+      - "backend/Cargo.toml"
+      - "backend/Cargo.lock"
+      - "backend/src/**"
+      - "backend/migrations/**"
+      - "backend/Dockerfile"
+      - "backend/.dockerignore"
+      - ".github/workflows/backend-image.yaml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+# deploys in commit order, a newer run never overtakes an older one
+concurrency:
+  group: backend-image
+  cancel-in-progress: false
+
+jobs:
+  image:
+    name: Build and push
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository }}-backend
+          tags: |
+            type=sha,format=long,prefix=
+            type=raw,value=latest
+      - uses: docker/build-push-action@v6
+        with:
+          context: backend
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy:
+    name: Update image tag in infra
+    needs: image
+    runs-on: ubuntu-latest
+    steps:
+      # deploy key of Dannyyy101/infra with write access, stored here as the secret INFRA_DEPLOY_KEY
+      - uses: actions/checkout@v6
+        with:
+          repository: Dannyyy101/infra
+          ssh-key: ${{ secrets.INFRA_DEPLOY_KEY }}
+          path: infra
+      - name: Write the tag
+        working-directory: infra
+        env:
+          SHA: ${{ github.sha }}
+        run: |
+          yq -i ".image.tag = \"${SHA}\"" values/gym101.yaml
+          git diff
+      - name: Commit and push
+        working-directory: infra
+        env:
+          SHA: ${{ github.sha }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add values/gym101.yaml
+          git diff --cached --quiet && exit 0
+          git commit -m "deploy(gym101): ${SHA::7}" \
+            -m "https://github.com/${{ github.repository }}/commit/${SHA}"
+          # someone else may have pushed to infra in the meantime
+          for attempt in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep 5
+          done
+          exit 1
