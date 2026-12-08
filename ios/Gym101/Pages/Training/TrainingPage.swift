@@ -8,6 +8,8 @@ struct TrainingPage: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
+                    TemplateShelf()
+                        .padding(.bottom, 14)
                     NavigationLink {
                         ExerciseListPage()
                     } label: {

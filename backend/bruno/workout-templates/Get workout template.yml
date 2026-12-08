@@ -1,0 +1,120 @@
+info:
+  name: Get workout template
+  type: http
+  seq: 3
+  tags:
+    - workout-templates
+
+http:
+  method: GET
+  url: "{{baseUrl}}/workout-templates/:id"
+  params:
+    - name: id
+      value: 8c1f2a4e-6b7d-4e3a-9f2b-1d5c7e9a0b3c
+      type: path
+      description: Template id
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: The template
+    request:
+      url: "{{baseUrl}}/workout-templates/:id"
+      method: GET
+      params:
+        - name: id
+          value: 8c1f2a4e-6b7d-4e3a-9f2b-1d5c7e9a0b3c
+          type: path
+          description: Template id
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "exercises": [
+              {
+                "exercise_id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                "sets": [
+                  {
+                    "reps": 12,
+                    "rest_seconds": 90,
+                    "weight_kg": 60
+                  },
+                  {
+                    "reps": 12,
+                    "rest_seconds": 90,
+                    "weight_kg": 60
+                  },
+                  {
+                    "reps": 12,
+                    "rest_seconds": 90,
+                    "weight_kg": 60
+                  }
+                ]
+              }
+            ],
+            "name": "Push Day",
+            "created_at": "",
+            "creator_id": "",
+            "id": "",
+            "updated_at": "",
+            "version": 0
+          }
+  - name: 401 Response
+    description: Missing or invalid access token
+    request:
+      url: "{{baseUrl}}/workout-templates/:id"
+      method: GET
+      params:
+        - name: id
+          value: 8c1f2a4e-6b7d-4e3a-9f2b-1d5c7e9a0b3c
+          type: path
+          description: Template id
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 404 Response
+    description: Template not found
+    request:
+      url: "{{baseUrl}}/workout-templates/:id"
+      method: GET
+      params:
+        - name: id
+          value: 8c1f2a4e-6b7d-4e3a-9f2b-1d5c7e9a0b3c
+          type: path
+          description: Template id
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+
+docs: Returns one of the signed-in user's workout templates.

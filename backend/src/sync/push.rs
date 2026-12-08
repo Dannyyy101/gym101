@@ -9,6 +9,7 @@ use super::scope::ScopeKind;
 use super::transaction::UserTransaction;
 use crate::error::{ApiError, ErrorResponse};
 use crate::exercises::model::{Exercise, ExerciseFields};
+use crate::workout_templates::model::{WorkoutTemplate, WorkoutTemplateFields};
 
 /// Most changes one push may contain.
 pub const MAX_CHANGES: usize = 500;
@@ -50,6 +51,9 @@ pub struct PushChange {
     /// The exercise's fields, for an `upsert` of an `exercise`.
     #[schema(nullable = false)]
     pub exercise: Option<ExerciseFields>,
+    /// The template's fields, for an `upsert` of a `workout_template`.
+    #[schema(nullable = false)]
+    pub workout_template: Option<WorkoutTemplateFields>,
 }
 
 /// What a change does.
@@ -95,11 +99,22 @@ pub struct PushResult {
     #[schema(nullable = false)]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exercise: Option<Exercise>,
+    /// The stored workout template, after an applied upsert of a `workout_template`.
+    #[schema(nullable = false)]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub workout_template: Option<WorkoutTemplate>,
 }
 
 impl PushResult {
     pub fn new(change: &PushChange, result: PushOutcome) -> Self {
-        Self { entity_type: change.entity_type.clone(), id: change.id, result, error: None, exercise: None }
+        Self {
+            entity_type: change.entity_type.clone(),
+            id: change.id,
+            result,
+            error: None,
+            exercise: None,
+            workout_template: None,
+        }
     }
 
     fn invalid(change: &PushChange, message: String) -> Self {

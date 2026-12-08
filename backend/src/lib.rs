@@ -12,3 +12,4 @@ pub mod router;
 pub mod state;
 pub mod sync;
 pub mod users;
+pub mod workout_templates;

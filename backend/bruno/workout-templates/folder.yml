@@ -1,0 +1,6 @@
+info:
+  name: workout-templates
+  type: folder
+
+request:
+  auth: inherit

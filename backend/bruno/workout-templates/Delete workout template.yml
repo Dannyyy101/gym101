@@ -1,0 +1,87 @@
+info:
+  name: Delete workout template
+  type: http
+  seq: 5
+  tags:
+    - workout-templates
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/workout-templates/:id"
+  params:
+    - name: id
+      value: 8c1f2a4e-6b7d-4e3a-9f2b-1d5c7e9a0b3c
+      type: path
+      description: Template id
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 204 Response
+    description: Template deleted
+    request:
+      url: "{{baseUrl}}/workout-templates/:id"
+      method: DELETE
+      params:
+        - name: id
+          value: 8c1f2a4e-6b7d-4e3a-9f2b-1d5c7e9a0b3c
+          type: path
+          description: Template id
+    response:
+      status: 204
+      statusText: No Content
+      body:
+        type: text
+        data: ""
+  - name: 401 Response
+    description: Missing or invalid access token
+    request:
+      url: "{{baseUrl}}/workout-templates/:id"
+      method: DELETE
+      params:
+        - name: id
+          value: 8c1f2a4e-6b7d-4e3a-9f2b-1d5c7e9a0b3c
+          type: path
+          description: Template id
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 404 Response
+    description: Template not found
+    request:
+      url: "{{baseUrl}}/workout-templates/:id"
+      method: DELETE
+      params:
+        - name: id
+          value: 8c1f2a4e-6b7d-4e3a-9f2b-1d5c7e9a0b3c
+          type: path
+          description: Template id
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+
+docs: Deletes a workout template. Other devices learn about it through the change feed.

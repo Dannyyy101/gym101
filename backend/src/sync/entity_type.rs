@@ -11,6 +11,7 @@ use super::scope::ScopeKind;
 #[sqlx(type_name = "TEXT", rename_all = "snake_case")]
 pub enum EntityType {
     Exercise,
+    WorkoutTemplate,
 }
 
 impl EntityType {
@@ -24,6 +25,7 @@ impl EntityType {
     pub fn scope(self) -> ScopeKind {
         match self {
             EntityType::Exercise => ScopeKind::Shared,
+            EntityType::WorkoutTemplate => ScopeKind::User,
         }
     }
 }

@@ -9,6 +9,7 @@ use super::params::ChangesRequest;
 use super::registry;
 use super::scope::ScopeKind;
 use crate::exercises::model::Exercise;
+use crate::workout_templates::model::WorkoutTemplate;
 
 /// One changed record. Exactly one record field matching `entity_type` is set, unless the record
 /// was deleted.
@@ -25,6 +26,10 @@ pub struct FeedItem {
     #[schema(nullable = false)]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exercise: Option<Exercise>,
+    /// The workout template, if `entity_type` is `workout_template` and it isn't deleted.
+    #[schema(nullable = false)]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub workout_template: Option<WorkoutTemplate>,
 }
 
 /// One batch of the changes the user can see, in version order.
@@ -82,7 +87,14 @@ fn known_items(rows: Vec<ChangeRow>) -> Vec<FeedItem> {
     rows.into_iter()
         .filter_map(|row| {
             let entity_type = EntityType::parse(&row.entity_type)?;
-            Some(FeedItem { entity_type, id: row.entity_id, version: row.version, deleted: row.deleted, exercise: None })
+            Some(FeedItem {
+                entity_type,
+                id: row.entity_id,
+                version: row.version,
+                deleted: row.deleted,
+                exercise: None,
+                workout_template: None,
+            })
         })
         .collect()
 }

@@ -81,7 +81,37 @@ examples:
                   "version": 0
                 },
                 "id": "",
-                "version": 0
+                "version": 0,
+                "workout_template": {
+                  "exercises": [
+                    {
+                      "exercise_id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                      "sets": [
+                        {
+                          "reps": 12,
+                          "rest_seconds": 90,
+                          "weight_kg": 60
+                        },
+                        {
+                          "reps": 12,
+                          "rest_seconds": 90,
+                          "weight_kg": 60
+                        },
+                        {
+                          "reps": 12,
+                          "rest_seconds": 90,
+                          "weight_kg": 60
+                        }
+                      ]
+                    }
+                  ],
+                  "name": "Push Day",
+                  "created_at": "",
+                  "creator_id": "",
+                  "id": "",
+                  "updated_at": "",
+                  "version": 0
+                }
               }
             ],
             "next_cursor": ""

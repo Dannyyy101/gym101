@@ -11,6 +11,7 @@ use crate::openapi::ApiDoc;
 use crate::state::AppState;
 use crate::sync;
 use crate::users;
+use crate::workout_templates;
 
 /// All routes of the server, together with their OpenAPI documentation.
 pub fn api_router() -> OpenApiRouter<AppState> {
@@ -22,6 +23,15 @@ pub fn api_router() -> OpenApiRouter<AppState> {
         .routes(routes!(sync::handlers::sync_changes))
         .routes(routes!(sync::handlers::push_changes))
         .routes(routes!(users::handlers::get_me))
+        .routes(routes!(
+            workout_templates::handlers::create_workout_template,
+            workout_templates::handlers::list_workout_templates
+        ))
+        .routes(routes!(
+            workout_templates::handlers::get_workout_template,
+            workout_templates::handlers::update_workout_template,
+            workout_templates::handlers::delete_workout_template
+        ))
 }
 
 /// The server's router, ready to serve.

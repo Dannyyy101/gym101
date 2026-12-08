@@ -1,0 +1,262 @@
+info:
+  name: Create workout template
+  type: http
+  seq: 2
+  tags:
+    - workout-templates
+
+http:
+  method: POST
+  url: "{{baseUrl}}/workout-templates"
+  body:
+    type: json
+    data: |-
+      {
+        "exercises": [
+          {
+            "exercise_id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+            "sets": [
+              {
+                "reps": 12,
+                "rest_seconds": 90,
+                "weight_kg": 60
+              },
+              {
+                "reps": 12,
+                "rest_seconds": 90,
+                "weight_kg": 60
+              },
+              {
+                "reps": 12,
+                "rest_seconds": 90,
+                "weight_kg": 60
+              }
+            ]
+          }
+        ],
+        "id": "8c1f2a4e-6b7d-4e3a-9f2b-1d5c7e9a0b3c",
+        "name": "Push Day"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 201 Response
+    description: Template created
+    request:
+      url: "{{baseUrl}}/workout-templates"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "exercises": [
+              {
+                "exercise_id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                "sets": [
+                  {
+                    "reps": 12,
+                    "rest_seconds": 90,
+                    "weight_kg": 60
+                  },
+                  {
+                    "reps": 12,
+                    "rest_seconds": 90,
+                    "weight_kg": 60
+                  },
+                  {
+                    "reps": 12,
+                    "rest_seconds": 90,
+                    "weight_kg": 60
+                  }
+                ]
+              }
+            ],
+            "id": "8c1f2a4e-6b7d-4e3a-9f2b-1d5c7e9a0b3c",
+            "name": "Push Day"
+          }
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "exercises": [
+              {
+                "exercise_id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                "sets": [
+                  {
+                    "reps": 12,
+                    "rest_seconds": 90,
+                    "weight_kg": 60
+                  },
+                  {
+                    "reps": 12,
+                    "rest_seconds": 90,
+                    "weight_kg": 60
+                  },
+                  {
+                    "reps": 12,
+                    "rest_seconds": 90,
+                    "weight_kg": 60
+                  }
+                ]
+              }
+            ],
+            "name": "Push Day",
+            "created_at": "",
+            "creator_id": "",
+            "id": "",
+            "updated_at": "",
+            "version": 0
+          }
+  - name: 401 Response
+    description: Missing or invalid access token
+    request:
+      url: "{{baseUrl}}/workout-templates"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "exercises": [
+              {
+                "exercise_id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                "sets": [
+                  {
+                    "reps": 12,
+                    "rest_seconds": 90,
+                    "weight_kg": 60
+                  },
+                  {
+                    "reps": 12,
+                    "rest_seconds": 90,
+                    "weight_kg": 60
+                  },
+                  {
+                    "reps": 12,
+                    "rest_seconds": 90,
+                    "weight_kg": 60
+                  }
+                ]
+              }
+            ],
+            "id": "8c1f2a4e-6b7d-4e3a-9f2b-1d5c7e9a0b3c",
+            "name": "Push Day"
+          }
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 409 Response
+    description: The id is already used, also by a deleted template
+    request:
+      url: "{{baseUrl}}/workout-templates"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "exercises": [
+              {
+                "exercise_id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                "sets": [
+                  {
+                    "reps": 12,
+                    "rest_seconds": 90,
+                    "weight_kg": 60
+                  },
+                  {
+                    "reps": 12,
+                    "rest_seconds": 90,
+                    "weight_kg": 60
+                  },
+                  {
+                    "reps": 12,
+                    "rest_seconds": 90,
+                    "weight_kg": 60
+                  }
+                ]
+              }
+            ],
+            "id": "8c1f2a4e-6b7d-4e3a-9f2b-1d5c7e9a0b3c",
+            "name": "Push Day"
+          }
+    response:
+      status: 409
+      statusText: Conflict
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 422 Response
+    description: Invalid template
+    request:
+      url: "{{baseUrl}}/workout-templates"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "exercises": [
+              {
+                "exercise_id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                "sets": [
+                  {
+                    "reps": 12,
+                    "rest_seconds": 90,
+                    "weight_kg": 60
+                  },
+                  {
+                    "reps": 12,
+                    "rest_seconds": 90,
+                    "weight_kg": 60
+                  },
+                  {
+                    "reps": 12,
+                    "rest_seconds": 90,
+                    "weight_kg": 60
+                  }
+                ]
+              }
+            ],
+            "id": "8c1f2a4e-6b7d-4e3a-9f2b-1d5c7e9a0b3c",
+            "name": "Push Day"
+          }
+    response:
+      status: 422
+      statusText: Unprocessable Entity
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+
+docs: Creates a workout template with an id generated by the client. Only its creator sees it.
