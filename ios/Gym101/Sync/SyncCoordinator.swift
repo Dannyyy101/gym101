@@ -40,7 +40,7 @@ final class SyncCoordinator {
 
     private func runSync() async {
         do {
-            try await worker.sync()
+            try await worker.sync(pictureURL: authSession.idToken.flatMap(JWTPictureURL.of))
         } catch {
             if AuthFailure.requiresSignIn(error) {
                 authSession.markSignInRequired()

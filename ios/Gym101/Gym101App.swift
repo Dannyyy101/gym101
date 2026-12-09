@@ -27,7 +27,6 @@ struct Gym101App: App {
                 .environment(syncCoordinator)
                 .environment(\.healthStore, healthStore)
                 .environment(\.notificationRouter, notificationRouter)
-                .preferredColorScheme(.dark)
                 .tint(AppColor.accent)
                 .task { await healthStore.requestReadAccess() }
                 .task { await NotificationPermission().request() }

@@ -1,3 +1,4 @@
+use super::picture_hosts::PictureHosts;
 use crate::error::ApiError;
 
 const MIN_LENGTH: usize = 3;
@@ -24,6 +25,24 @@ pub fn validate_search_query(query: &str) -> Result<(), ApiError> {
         ));
     }
     Ok(())
+}
+
+/// The longest picture URL.
+const MAX_PICTURE_URL_LENGTH: usize = 2048;
+
+/// Checks a profile picture URL: an `https` URL on one of the allowed hosts.
+pub fn validate_picture_url(picture_url: &str, hosts: &PictureHosts) -> Result<(), ApiError> {
+    if picture_url.len() > MAX_PICTURE_URL_LENGTH || !is_allowed_picture_url(picture_url, hosts) {
+        return Err(ApiError::Invalid(
+            "picture_url must be an https URL of a Google or sign-in profile picture, at most 2048 characters".to_owned(),
+        ));
+    }
+    Ok(())
+}
+
+fn is_allowed_picture_url(picture_url: &str, hosts: &PictureHosts) -> bool {
+    let Ok(url) = reqwest::Url::parse(picture_url) else { return false };
+    url.scheme() == "https" && url.host_str().is_some_and(|host| hosts.allows(host))
 }
 
 fn is_username_text(text: &str) -> bool {

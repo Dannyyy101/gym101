@@ -1,7 +1,7 @@
 # 0040: Graphite theme
 
 - **Date:** 2026-12-09
-- **Status:** Accepted
+- **Status:** Accepted, "Dark only" replaced by [0053](0053-light-appearance.md)
 - **Supersedes:** the "Glut" color palette named in [0017](0017-exercise-pages-and-body-map.md), [0018](0018-follow-apple-interaction-patterns.md), and [0029](0029-template-pages-with-set-tables.md)
 
 ## Context

@@ -70,7 +70,7 @@ pub async fn list_entries(
 ) -> Result<Vec<PostEntry>, sqlx::Error> {
     let sql = format!(
         "WITH {VISIBLE_AUTHORS}
-         SELECT w.id AS workout_id, u.id, u.username
+         SELECT w.id AS workout_id, u.id, u.username, u.picture_url
          FROM {VISIBLE_WORKOUTS}
          WHERE $2::timestamptz IS NULL OR (w.ended_at, w.id) < ($2::timestamptz, $3::uuid)
          ORDER BY w.ended_at DESC, w.id DESC
@@ -95,7 +95,7 @@ pub async fn count(pool: &PgPool, user_id: Uuid) -> Result<i64, sqlx::Error> {
 pub async fn find_entry(pool: &PgPool, user_id: Uuid, workout_id: Uuid) -> Result<Option<PostEntry>, sqlx::Error> {
     let sql = format!(
         "WITH {VISIBLE_AUTHORS}
-         SELECT w.id AS workout_id, u.id, u.username
+         SELECT w.id AS workout_id, u.id, u.username, u.picture_url
          FROM {VISIBLE_WORKOUTS}
          WHERE w.id = $2"
     );

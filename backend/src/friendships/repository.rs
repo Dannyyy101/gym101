@@ -31,12 +31,14 @@ struct RequestRow {
     id: Uuid,
     user_id: Uuid,
     username: String,
+    picture_url: Option<String>,
     created_at: DateTime<Utc>,
 }
 
 impl From<RequestRow> for FriendRequest {
     fn from(row: RequestRow) -> Self {
-        FriendRequest { id: row.id, user: UserSummary { id: row.user_id, username: row.username }, created_at: row.created_at }
+        let user = UserSummary { id: row.user_id, username: row.username, picture_url: row.picture_url };
+        FriendRequest { id: row.id, user, created_at: row.created_at }
     }
 }
 
@@ -71,7 +73,7 @@ pub async fn create_request(pool: &PgPool, requester_id: Uuid, addressee_id: Uui
 /// already, or doesn't involve the user.
 pub async fn get_request(pool: &PgPool, user_id: Uuid, id: Uuid) -> Result<Option<FriendRequest>, sqlx::Error> {
     let row: Option<RequestRow> = sqlx::query_as(
-        "SELECT f.id, u.id AS user_id, u.username, f.created_at
+        "SELECT f.id, u.id AS user_id, u.username, u.picture_url, f.created_at
          FROM friendships f
          JOIN users u ON u.id = CASE WHEN f.requester_id = $1 THEN f.addressee_id ELSE f.requester_id END
          WHERE f.id = $2 AND f.status = 'pending' AND $1 IN (f.requester_id, f.addressee_id)",
@@ -93,7 +95,7 @@ pub async fn list_requests(
 ) -> Result<Vec<FriendRequest>, sqlx::Error> {
     let (own, other) = direction.columns();
     let sql = format!(
-        "SELECT f.id, u.id AS user_id, u.username, f.created_at
+        "SELECT f.id, u.id AS user_id, u.username, u.picture_url, f.created_at
          FROM friendships f
          JOIN users u ON u.id = f.{other}
          WHERE f.status = 'pending' AND f.{own} = $1
@@ -145,7 +147,7 @@ pub async fn delete_request(pool: &PgPool, user_id: Uuid, id: Uuid) -> Result<bo
 /// The friend that became one through this accepted request, as the user sees them.
 pub async fn get_friend_of_request(pool: &PgPool, user_id: Uuid, id: Uuid) -> Result<Option<Friend>, sqlx::Error> {
     sqlx::query_as(
-        "SELECT u.id, u.username, f.updated_at AS since
+        "SELECT u.id, u.username, u.picture_url, f.updated_at AS since
          FROM friendships f
          JOIN users u ON u.id = CASE WHEN f.requester_id = $1 THEN f.addressee_id ELSE f.requester_id END
          WHERE f.id = $2 AND f.status = 'accepted' AND $1 IN (f.requester_id, f.addressee_id)",
@@ -164,7 +166,7 @@ pub async fn list_friends(
     page: &PageRequest<FriendSortKey>,
 ) -> Result<Vec<Friend>, sqlx::Error> {
     sqlx::query_as(
-        "SELECT u.id, u.username, f.updated_at AS since
+        "SELECT u.id, u.username, u.picture_url, f.updated_at AS since
          FROM friendships f
          JOIN users u ON u.id = CASE WHEN f.requester_id = $1 THEN f.addressee_id ELSE f.requester_id END
          WHERE f.status = 'accepted' AND $1 IN (f.requester_id, f.addressee_id)

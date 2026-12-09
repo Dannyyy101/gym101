@@ -1,10 +1,12 @@
 use axum::Json;
 use axum::extract::State;
+use axum::http::StatusCode;
 use sqlx::PgPool;
 
-use super::model::{CurrentUser, NewUsername, UserSortKey, UserSummary};
+use super::model::{CurrentUser, NewPicture, NewUsername, UserSortKey, UserSummary};
+use super::picture_hosts::PictureHosts;
 use super::repository;
-use super::validation::{validate_search_query, validate_username};
+use super::validation::{validate_picture_url, validate_search_query, validate_username};
 use crate::auth::extractor::AuthUser;
 use crate::error::{ApiError, ErrorResponse};
 use crate::extract::{JsonBody, QueryParams};
@@ -52,6 +54,31 @@ pub async fn set_username(
         return Err(ApiError::Forbidden("username is already set".to_owned()));
     }
     Ok(Json(CurrentUser { id: user.user_id, username: Some(new.username) }))
+}
+
+/// Set the profile picture
+///
+/// Sets the profile picture other users see, replacing the previous one. The app sends the
+/// `picture` of the user's sign-in, which comes from Google or the sign-in service.
+#[utoipa::path(
+    put,
+    path = "/me/picture",
+    tag = "users",
+    request_body = NewPicture,
+    responses(
+        (status = 204, description = "Profile picture set"),
+        (status = 422, description = "Not an https URL of a Google or sign-in profile picture", body = ErrorResponse),
+    )
+)]
+pub async fn set_picture(
+    State(pool): State<PgPool>,
+    State(hosts): State<PictureHosts>,
+    user: AuthUser,
+    JsonBody(new): JsonBody<NewPicture>,
+) -> Result<StatusCode, ApiError> {
+    validate_picture_url(&new.picture_url, &hosts)?;
+    repository::set_picture_url(&pool, user.user_id, &new.picture_url).await?;
+    Ok(StatusCode::NO_CONTENT)
 }
 
 /// Query parameters of the user search.

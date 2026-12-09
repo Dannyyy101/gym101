@@ -11,7 +11,7 @@ struct FeedPostCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            FeedPostHeader(username: post.author.username, endedAt: post.workout.value1.endedAt)
+            FeedPostHeader(author: post.author, endedAt: post.workout.value1.endedAt)
             Text(post.workout.value1.name)
                 .font(.system(size: 20, weight: .bold))
                 .foregroundStyle(AppColor.text)

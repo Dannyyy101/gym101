@@ -1,7 +1,7 @@
 info:
   name: Search users
   type: http
-  seq: 3
+  seq: 4
   tags:
     - users
 
@@ -66,6 +66,7 @@ examples:
             "items": [
               {
                 "id": "",
+                "picture_url": "https://lh3.googleusercontent.com/a/ACg8ocJ=s96-c",
                 "username": "daniel_s"
               }
             ],

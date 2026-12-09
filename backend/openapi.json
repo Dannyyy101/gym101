@@ -1654,6 +1654,51 @@
         }
       }
     },
+    "/me/picture": {
+      "put": {
+        "tags": [
+          "users"
+        ],
+        "summary": "Set the profile picture",
+        "description": "Sets the profile picture other users see, replacing the previous one. The app sends the\n`picture` of the user's sign-in, which comes from Google or the sign-in service.",
+        "operationId": "set_picture",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewPicture"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Profile picture set"
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Not an https URL of a Google or sign-in profile picture",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/me/username": {
       "put": {
         "tags": [
@@ -3298,6 +3343,24 @@
           "user_id": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
         }
       },
+      "NewPicture": {
+        "type": "object",
+        "description": "Request body for setting the profile picture.",
+        "required": [
+          "picture_url"
+        ],
+        "properties": {
+          "picture_url": {
+            "type": "string",
+            "description": "URL of the user's profile picture from their sign-in: an `https` URL on Google's image\nservers (`…googleusercontent.com`) or on the sign-in service, at most 2048 characters.",
+            "example": "https://lh3.googleusercontent.com/a/ACg8ocJ=s96-c",
+            "maxLength": 2048
+          }
+        },
+        "example": {
+          "picture_url": "https://lh3.googleusercontent.com/a/ACg8ocJ=s96-c"
+        }
+      },
       "NewReaction": {
         "type": "object",
         "description": "Request body for reacting to a workout.",
@@ -3745,6 +3808,14 @@
                 "id": {
                   "type": "string",
                   "format": "uuid"
+                },
+                "picture_url": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "URL of the user's profile picture. Missing if they have none.",
+                  "example": "https://lh3.googleusercontent.com/a/ACg8ocJ=s96-c"
                 },
                 "username": {
                   "type": "string",
@@ -4208,6 +4279,14 @@
           "id": {
             "type": "string",
             "format": "uuid"
+          },
+          "picture_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "URL of the user's profile picture. Missing if they have none.",
+            "example": "https://lh3.googleusercontent.com/a/ACg8ocJ=s96-c"
           },
           "username": {
             "type": "string",

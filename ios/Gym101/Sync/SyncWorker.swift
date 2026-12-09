@@ -13,10 +13,12 @@ actor SyncWorker: ModelActor {
         self.client = client
     }
 
-    /// Sends local changes first, then fetches what changed on the server.
-    func sync() async throws {
+    /// Sends local changes first, then fetches what changed on the server. `pictureURL` is the
+    /// signed-in user's profile picture, sent when it changed.
+    func sync(pictureURL: URL?) async throws {
         try await fetchServerUserIDIfMissing()
         try await fetchUsernameStateIfNotSet()
+        try await sendPictureIfChanged(pictureURL)
         try await pushPendingChanges()
         try await pullChanges()
         try await pullCategories()

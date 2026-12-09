@@ -29,6 +29,7 @@ pub fn api_router() -> OpenApiRouter<AppState> {
         .routes(routes!(sync::handlers::push_changes))
         .routes(routes!(users::handlers::get_me))
         .routes(routes!(users::handlers::set_username))
+        .routes(routes!(users::handlers::set_picture))
         .routes(routes!(users::handlers::search_users))
         .routes(routes!(friendships::handlers::send_friend_request))
         .routes(routes!(friendships::handlers::list_incoming_requests))

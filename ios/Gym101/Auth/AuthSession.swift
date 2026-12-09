@@ -67,15 +67,20 @@ final class AuthSession {
         state = .signedIn(userID: userID)
     }
 
-    /// Signs out on this device: deletes the tokens and all local data. Then, if online, revokes
-    /// the refresh token and ends the Zitadel session through `authenticate`.
+    /// Signs out: if online, revokes the refresh token and ends the Zitadel session through
+    /// `authenticate`, then deletes the tokens and all local data on this device. The Zitadel
+    /// session ends first, while the view that presents the browser sheet is still on screen.
     func signOut(using authenticate: (URL) async throws -> URL) async {
-        let tokens = store.load()
+        if let tokens = store.load() {
+            await endRemoteSession(tokens, using: authenticate)
+        }
         state = .signedOut
         await tokenProvider.setTokens(nil)
         store.delete()
         eraseLocalData()
-        guard let tokens else { return }
+    }
+
+    private func endRemoteSession(_ tokens: StoredTokens, using authenticate: (URL) async throws -> URL) async {
         if let refreshToken = tokens.refreshToken {
             try? await tokenClient.revoke(refreshToken)
         }

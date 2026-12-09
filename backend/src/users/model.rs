@@ -21,12 +21,26 @@ pub struct NewUsername {
     pub username: String,
 }
 
+/// Request body for setting the profile picture.
+#[derive(Deserialize, ToSchema)]
+#[schema(example = json!({ "picture_url": "https://lh3.googleusercontent.com/a/ACg8ocJ=s96-c" }))]
+pub struct NewPicture {
+    /// URL of the user's profile picture from their sign-in: an `https` URL on Google's image
+    /// servers (`…googleusercontent.com`) or on the sign-in service, at most 2048 characters.
+    #[schema(example = "https://lh3.googleusercontent.com/a/ACg8ocJ=s96-c", max_length = 2048)]
+    pub picture_url: String,
+}
+
 /// Another user, as other users see them.
 #[derive(Serialize, ToSchema, sqlx::FromRow)]
 pub struct UserSummary {
     pub id: Uuid,
     #[schema(example = "daniel_s")]
     pub username: String,
+    /// URL of the user's profile picture. Missing if they have none.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[schema(example = "https://lh3.googleusercontent.com/a/ACg8ocJ=s96-c")]
+    pub picture_url: Option<String>,
 }
 
 /// Sort key of the user search: by username, which is unique.

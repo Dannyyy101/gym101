@@ -1,0 +1,93 @@
+info:
+  name: Set the profile picture
+  type: http
+  seq: 2
+  tags:
+    - users
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/me/picture"
+  body:
+    type: json
+    data: |-
+      {
+        "picture_url": "https://lh3.googleusercontent.com/a/ACg8ocJ=s96-c"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 204 Response
+    description: Profile picture set
+    request:
+      url: "{{baseUrl}}/me/picture"
+      method: PUT
+      body:
+        type: json
+        data: |-
+          {
+            "picture_url": "https://lh3.googleusercontent.com/a/ACg8ocJ=s96-c"
+          }
+    response:
+      status: 204
+      statusText: No Content
+      body:
+        type: text
+        data: ""
+  - name: 401 Response
+    description: Missing or invalid access token
+    request:
+      url: "{{baseUrl}}/me/picture"
+      method: PUT
+      body:
+        type: json
+        data: |-
+          {
+            "picture_url": "https://lh3.googleusercontent.com/a/ACg8ocJ=s96-c"
+          }
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 422 Response
+    description: Not an https URL of a Google or sign-in profile picture
+    request:
+      url: "{{baseUrl}}/me/picture"
+      method: PUT
+      body:
+        type: json
+        data: |-
+          {
+            "picture_url": "https://lh3.googleusercontent.com/a/ACg8ocJ=s96-c"
+          }
+    response:
+      status: 422
+      statusText: Unprocessable Entity
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+
+docs: |-
+  Sets the profile picture other users see, replacing the previous one. The app sends the
+  `picture` of the user's sign-in, which comes from Google or the sign-in service.

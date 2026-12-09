@@ -22,6 +22,7 @@ struct WorkoutFinishedPage: View {
                 VStack(spacing: 20) {
                     header
                     totals
+                    liftComparison
                     exerciseList
                 }
                 .padding(20)
@@ -54,6 +55,15 @@ struct WorkoutFinishedPage: View {
             total("Time", Duration.seconds(Int(summary.duration)).formatted(.units(allowed: [.hours, .minutes, .seconds], width: .narrow, maximumUnitCount: 2)))
             total("Sets", "\(summary.setCount)")
             total("Volume", Measurement(value: summary.volumeKg, unit: UnitMass.kilograms).formatted(.measurement(width: .abbreviated, usage: .asProvided, numberFormatStyle: .number.precision(.fractionLength(0)))))
+        }
+    }
+
+    /// Only for workouts that lifted enough to show a number.
+    @ViewBuilder
+    private var liftComparison: some View {
+        let comparison = LiftComparison(volumeKg: FinishedWorkoutTotals(workout).volumeKg, object: .gorilla)
+        if comparison.hasNumber {
+            LiftComparisonCard(comparison: comparison)
         }
     }
 
