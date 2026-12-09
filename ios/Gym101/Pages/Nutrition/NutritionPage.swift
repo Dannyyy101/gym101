@@ -5,13 +5,18 @@ import SwiftUI
 struct NutritionPage: View {
     @State private var selectedDay = Date.now
     @State private var isCalendarShown = false
+    @State private var isSearchShown = false
 
     var body: some View {
         TabNavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
-                    DayButton(day: selectedDay) { isCalendarShown = true }
-                        .padding(.horizontal, 4)
+                    HStack {
+                        DayButton(day: selectedDay) { isCalendarShown = true }
+                        Spacer()
+                        IconButton(systemImage: "plus", accessibilityLabel: "Add food") { isSearchShown = true }
+                    }
+                    .padding(.leading, 4)
                     NutritionDayContent(day: selectedDay)
                 }
                 .padding(.vertical, 8)
@@ -24,6 +29,9 @@ struct NutritionPage: View {
         }
         .sheet(isPresented: $isCalendarShown) {
             DayCalendarSheet(selectedDay: $selectedDay)
+        }
+        .sheet(isPresented: $isSearchShown) {
+            FoodSearchSheet(day: selectedDay)
         }
     }
 }

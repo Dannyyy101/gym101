@@ -6,7 +6,7 @@ use super::search::FoodSearch;
 
 /// Columns selected for a food. Only constants like these may be put into SQL with `format!`
 /// (wrapped in `AssertSqlSafe`); values are always bound as parameters.
-const FOOD_COLUMNS: &str = "id, barcode, name, brand, quantity, image_url, image_small_url, energy_kcal, fat, \
+const FOOD_COLUMNS: &str = "id, barcode, name, brand, quantity, serving_grams, image_url, image_small_url, energy_kcal, fat, \
      carbohydrates, protein, saturated_fat, sugars, fiber, salt, nutrients";
 
 #[derive(FromRow)]
@@ -16,6 +16,7 @@ struct FoodRow {
     name: String,
     brand: Option<String>,
     quantity: Option<String>,
+    serving_grams: Option<f64>,
     image_url: Option<String>,
     image_small_url: Option<String>,
     energy_kcal: f64,
@@ -37,6 +38,7 @@ impl From<FoodRow> for Food {
             name: row.name,
             brand: row.brand,
             quantity: row.quantity,
+            serving_grams: row.serving_grams,
             image_url: row.image_url,
             image_small_url: row.image_small_url,
             energy_kcal: row.energy_kcal,

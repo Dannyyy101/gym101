@@ -10,6 +10,7 @@ use uuid::Uuid;
     "name": "Oat Flakes",
     "brand": "Kölln",
     "quantity": "500 g",
+    "serving_grams": 40,
     "image_url": null,
     "image_small_url": null,
     "energy_kcal": 370,
@@ -30,6 +31,8 @@ pub struct Food {
     pub brand: Option<String>,
     /// Package size as written on the product, e.g. "500 g".
     pub quantity: Option<String>,
+    /// Size of one serving in grams, if the product has one.
+    pub serving_grams: Option<f64>,
     /// Link to the product image on images.openfoodfacts.org.
     pub image_url: Option<String>,
     /// Link to a small version of the product image.

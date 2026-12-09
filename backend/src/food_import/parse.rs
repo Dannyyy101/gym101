@@ -28,6 +28,7 @@ pub fn parse_row(columns: &Columns, row: &StringRecord) -> Option<ImportedFood> 
         name: name.to_string(),
         brand: first_brand(text(row, columns.brands)),
         quantity: text(row, columns.quantity).map(str::to_string),
+        serving_grams: number(row, columns.serving_quantity).filter(|grams| filter::is_plausible_serving(*grams)),
         image_url: text(row, columns.image_url).map(str::to_string),
         image_small_url: text(row, columns.image_small_url).map(str::to_string),
         energy_kcal,

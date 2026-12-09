@@ -31,3 +31,12 @@ pub fn are_plausible_macros(kcal: f64, fat: f64, carbohydrates: f64, protein: f6
 pub fn is_plausible_nutrient(value: f64) -> bool {
     value.is_finite() && value >= 0.0
 }
+
+/// Largest serving size in grams that is believable; larger values are usually the whole package
+/// or a unit mistake.
+const MAX_SERVING_GRAMS: f64 = 1000.0;
+
+/// Whether the serving size in grams is more than 0 and not more than 1000.
+pub fn is_plausible_serving(grams: f64) -> bool {
+    grams > 0.0 && grams <= MAX_SERVING_GRAMS
+}

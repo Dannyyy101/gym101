@@ -8,6 +8,8 @@ pub struct ImportedFood {
     pub name: String,
     pub brand: Option<String>,
     pub quantity: Option<String>,
+    /// Size of one serving in grams.
+    pub serving_grams: Option<f64>,
     pub image_url: Option<String>,
     pub image_small_url: Option<String>,
     pub energy_kcal: f64,

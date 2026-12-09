@@ -15,6 +15,7 @@ Epic #28 (calorie tracker). The app needs to search foods (#30) and to store wha
 - **List by time range.** `GET /food-entries?from=&to=` takes timestamps, so the client decides what "a day" is in the user's time zone. Entries are ordered by `eaten_at`, paginated by cursor.
 - **Daily goals (iOS).** The daily overview measures against 3000 kcal. The macro goals follow from it: 50 % of the calories from carbohydrates (4 kcal/g), 20 % from protein (4 kcal/g), 30 % from fat (9 kcal/g). All goals are constants in one place (`NutritionGoals`); the further nutrients (sugar, fiber, saturated fat, salt) have no goal and show their sum only. A goals editor is a separate issue.
 - **Daily overview (iOS).** The Nutrition tab shows a day button ("Today ⌄") that opens a calendar sheet instead of previous/next arrows. Below it: calories, the three macro rings (carbs blue, protein green, fat orange), the timeline of the day's entries, and the further nutrients. It reads the synced entries from the local database.
+- **Tracking (iOS).** A plus button next to the day button opens a search sheet (`GET /foods`, searches after a short pause, from 2 letters). Picking a food opens an amount page: grams (default 100) and time of day, with a preview of calories and macros. "Add" stores a `FoodEntryRecord` on the selected day for the next sync (values scaled from per 100 g to the amount). Searching needs a connection; tracking itself works offline once a food is picked. The barcode scanner is a separate issue (#35).
 
 ## Consequences
 

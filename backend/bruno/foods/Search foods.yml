@@ -69,6 +69,7 @@ examples:
               "quantity": "",
               "salt": "",
               "saturated_fat": "",
+              "serving_grams": "",
               "sugars": ""
             }
           ]
