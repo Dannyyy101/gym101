@@ -19,6 +19,8 @@ struct DaySummary: Identifiable {
     let activeEnergy: Double?
     /// Workouts that started on the day.
     let workouts: [WorkoutSummary]
+    /// The values of the health monitor, one per vital.
+    let vitals: [VitalReading]
 
     var id: Date {
         day

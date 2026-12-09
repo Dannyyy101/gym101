@@ -18,6 +18,13 @@ struct Gym101App: App {
         _syncCoordinator = State(initialValue: SyncCoordinator(modelContainer: container, authSession: authSession))
         notificationRouter.activate()
         NavigationBarStyle.apply()
+        observeSleep()
+    }
+
+    /// Announces the night in the morning, once its sleep data arrives (decision 0059).
+    private func observeSleep() {
+        let notifier = MorningSleepNotifier(store: healthStore)
+        healthStore.observeChanges(of: .sleep) { await notifier.notifyIfNightArrived() }
     }
 
     var body: some Scene {

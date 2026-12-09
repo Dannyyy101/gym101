@@ -75,6 +75,32 @@ final class HealthStore: @unchecked Sendable {
         return totals
     }
 
+    /// Calls `onChange` whenever samples of the type are added or deleted, also while the app isn't
+    /// running: HealthKit launches it in the background for this (background delivery). Must be
+    /// called at every launch. `onChange` returns whether it handled the change; if it didn't,
+    /// HealthKit calls it again later.
+    func observeChanges(of type: HealthDataType, onChange: @escaping @Sendable () async -> Bool) {
+        guard isAvailable else { return }
+        let query = HKObserverQuery(sampleType: type.sampleType, predicate: nil) { [logger] _, completionHandler, error in
+            if let error {
+                logger.error("Observing Apple Health failed: \(error.localizedDescription)")
+                completionHandler()
+                return
+            }
+            Task {
+                if await onChange() {
+                    completionHandler()
+                }
+            }
+        }
+        store.execute(query)
+        store.enableBackgroundDelivery(for: type.sampleType, frequency: .immediate) { [logger] _, error in
+            if let error {
+                logger.error("Enabling background delivery failed: \(error.localizedDescription)")
+            }
+        }
+    }
+
     private static var readTypes: Set<HKObjectType> {
         Set(HealthDataType.all.map(\.sampleType)).union([HKCharacteristicType(.dateOfBirth)])
     }

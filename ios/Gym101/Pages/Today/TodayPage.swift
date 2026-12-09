@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// The start page: today's recovery, strain, sleep, stress, and energy (decisions 0039, 0044).
+/// The start page: today's recovery, strain, sleep, stress, energy, and health monitor
+/// (decisions 0039, 0044, 0059).
 struct TodayPage: View {
     @Environment(\.healthStore) private var healthStore
     @Environment(\.scenePhase) private var scenePhase
@@ -12,6 +13,7 @@ struct TodayPage: View {
                 VStack(spacing: 20) {
                     TodayRingsCard(today: model.today)
                     StressAndEnergySection(today: model.today)
+                    HealthMonitorSection(today: model.today)
                 }
                 .padding(.vertical, 8)
             }

@@ -9,6 +9,11 @@ struct HealthHistory {
     let heartRates: [HealthReading]
     let heartRateVariabilities: [HealthReading]
     let restingHeartRates: [HealthReading]
+    let respiratoryRates: [HealthReading]
+    /// As fractions, 0 to 1.
+    let oxygenSaturations: [HealthReading]
+    /// In degrees Celsius.
+    let wristTemperatures: [HealthReading]
     let sleepSegments: [SleepSegment]
     let workouts: [WorkoutSummary]
     /// Active energy per start of day.
@@ -34,7 +39,8 @@ struct HealthHistory {
             latestHeartRate: readings(heartRates, on: day).max { $0.date < $1.date },
             energy: EnergyCalculator.energy(recovery: recovery, night: night, strain: strain),
             activeEnergy: activeEnergy[day],
-            workouts: workouts
+            workouts: workouts,
+            vitals: vitals(of: day)
         )
     }
 
@@ -71,13 +77,13 @@ struct HealthHistory {
 
     /// Mean heart rate variability of the night that ended on the day: while asleep, or from
     /// 20:00 to 8:00 without sleep data.
-    private func heartRateVariability(of day: Date, night: Night?) -> Double? {
+    func heartRateVariability(of day: Date, night: Night?) -> Double? {
         let interval = night?.interval ?? nightWithoutSleepData(endingOn: day)
         return HealthReading.mean(of: heartRateVariabilities.filter { interval.contains($0.date) })
     }
 
     /// Mean resting heart rate Apple Health recorded on the day.
-    private func restingHeartRate(of day: Date) -> Double? {
+    func restingHeartRate(of day: Date) -> Double? {
         HealthReading.mean(of: readings(restingHeartRates, on: day))
     }
 
@@ -85,7 +91,7 @@ struct HealthHistory {
         readings.filter { calendar.isDate($0.date, inSameDayAs: day) }
     }
 
-    private func nightWithoutSleepData(endingOn day: Date) -> DateInterval {
+    func nightWithoutSleepData(endingOn day: Date) -> DateInterval {
         let start = calendar.date(byAdding: .hour, value: -4, to: day) ?? day
         let end = calendar.date(byAdding: .hour, value: 8, to: day) ?? day
         return DateInterval(start: start, end: end)
