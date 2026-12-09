@@ -6,6 +6,7 @@ import SwiftUI
 /// sets; unchecked ones are discarded after asking (decision 0031).
 struct ActiveWorkoutPage: View {
     @Bindable var workout: ActiveWorkoutRecord
+    let onFinished: (WorkoutRecord) -> Void
     /// Without a predicate; `ExerciseLookup` skips deleted ones (decision 0028).
     @Query private var exercises: [ExerciseRecord]
     @Environment(\.modelContext) private var modelContext
@@ -101,7 +102,8 @@ struct ActiveWorkoutPage: View {
 
     private func finish() {
         do {
-            try WorkoutFinisher.finish(workout, in: modelContext)
+            let finished = try WorkoutFinisher.finish(workout, in: modelContext)
+            onFinished(finished)
             sync.requestSync()
         } catch {
             assertionFailure("Finishing the workout failed: \(error)")

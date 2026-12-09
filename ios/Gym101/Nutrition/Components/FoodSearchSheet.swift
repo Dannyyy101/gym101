@@ -7,9 +7,11 @@ struct FoodSearchSheet: View {
     @Environment(\.dismiss) private var dismiss
     @State private var query = ""
     @State private var phase = FoodSearchResults.Phase.idle
+    @State private var path: [Components.Schemas.Food] = []
+    @State private var isScannerShown = false
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             ScrollView {
                 VStack(spacing: 16) {
                     searchField
@@ -33,6 +35,9 @@ struct FoodSearchSheet: View {
             }
             .task(id: query) { await search() }
         }
+        .fullScreenCover(isPresented: $isScannerShown) {
+            BarcodeScannerSheet { food in path.append(food) }
+        }
         .tint(AppColor.text)
         .presentationDragIndicator(.visible)
     }
@@ -45,6 +50,12 @@ struct FoodSearchSheet: View {
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .submitLabel(.search)
+            Button { isScannerShown = true } label: {
+                Image(systemName: "barcode.viewfinder")
+                    .font(.system(size: 20))
+                    .foregroundStyle(AppColor.text)
+            }
+            .accessibilityLabel("Scan barcode")
         }
         .padding(.horizontal, 14)
         .frame(height: 44)

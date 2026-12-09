@@ -7,6 +7,7 @@ struct Gym101App: App {
     @State private var authSession: AuthSession
     @State private var syncCoordinator: SyncCoordinator
     private let healthStore = HealthStore()
+    private let notificationRouter = NotificationRouter()
     @Environment(\.scenePhase) private var scenePhase
 
     init() {
@@ -15,6 +16,7 @@ struct Gym101App: App {
         let authSession = AuthSession(modelContainer: container)
         _authSession = State(initialValue: authSession)
         _syncCoordinator = State(initialValue: SyncCoordinator(modelContainer: container, authSession: authSession))
+        notificationRouter.activate()
         NavigationBarStyle.apply()
     }
 
@@ -24,9 +26,11 @@ struct Gym101App: App {
                 .environment(authSession)
                 .environment(syncCoordinator)
                 .environment(\.healthStore, healthStore)
+                .environment(\.notificationRouter, notificationRouter)
                 .preferredColorScheme(.dark)
                 .tint(AppColor.accent)
                 .task { await healthStore.requestReadAccess() }
+                .task { await NotificationPermission().request() }
         }
         .modelContainer(modelContainer)
         .onChange(of: scenePhase, initial: true) { _, phase in

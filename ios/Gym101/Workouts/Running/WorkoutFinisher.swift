@@ -5,11 +5,13 @@ import SwiftData
 @MainActor
 enum WorkoutFinisher {
     /// Saves the checked-off sets as a finished workout for the next sync and ends the running
-    /// workout. Exercises without a checked-off set are left out.
-    static func finish(_ active: ActiveWorkoutRecord, in context: ModelContext) throws {
-        context.insert(finishedWorkout(from: active))
+    /// workout. Exercises without a checked-off set are left out. Returns the saved workout.
+    static func finish(_ active: ActiveWorkoutRecord, in context: ModelContext) throws -> WorkoutRecord {
+        let finished = finishedWorkout(from: active)
+        context.insert(finished)
         context.delete(active)
         try context.save()
+        return finished
     }
 
     /// Ends the running workout without saving anything.
