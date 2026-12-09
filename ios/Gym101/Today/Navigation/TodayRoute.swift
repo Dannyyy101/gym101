@@ -3,4 +3,5 @@ enum TodayRoute: Hashable {
     case recovery
     case strain
     case sleep
+    case stress
 }

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The start page: today's recovery, strain, and sleep (decision 0039).
+/// The start page: today's recovery, strain, sleep, stress, and energy (decisions 0039, 0044).
 struct TodayPage: View {
     @Environment(\.healthStore) private var healthStore
     @Environment(\.scenePhase) private var scenePhase
@@ -9,12 +9,16 @@ struct TodayPage: View {
     var body: some View {
         TabNavigationStack {
             ScrollView {
-                TodayRingsCard(today: model.today)
-                    .padding(.vertical, 8)
+                VStack(spacing: 20) {
+                    TodayRingsCard(today: model.today)
+                    StressAndEnergySection(today: model.today)
+                }
+                .padding(.vertical, 8)
             }
             .scrollIndicators(.hidden)
             .pageBackground()
             .navigationTitle("Today")
+            .profileAvatarToolbar()
             .navigationBarTitleDisplayMode(.large)
             .refreshable { await model.load(from: healthStore) }
             .todayDestinations()

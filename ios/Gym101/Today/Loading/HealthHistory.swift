@@ -22,13 +22,19 @@ struct HealthHistory {
     /// Strain, recovery, and sleep of the day starting at `day`.
     func summary(of day: Date) -> DaySummary {
         let night = SleepNights.night(endingOn: day, from: sleepSegments)
+        let strain = StrainCalculator.strain(of: readings(heartRates, on: day), maxHeartRate: maxHeartRate)
+        let recovery = recovery(of: day, night: night)
+        let workouts = workouts.filter { calendar.isDate($0.interval.start, inSameDayAs: day) }
         return DaySummary(
             day: day,
-            strain: StrainCalculator.strain(of: readings(heartRates, on: day), maxHeartRate: maxHeartRate),
-            recovery: recovery(of: day, night: night),
+            strain: strain,
+            recovery: recovery,
             night: night,
+            stress: stress(of: day, night: night, workouts: workouts),
+            latestHeartRate: readings(heartRates, on: day).max { $0.date < $1.date },
+            energy: EnergyCalculator.energy(recovery: recovery, night: night, strain: strain),
             activeEnergy: activeEnergy[day],
-            workouts: workouts.filter { calendar.isDate($0.interval.start, inSameDayAs: day) }
+            workouts: workouts
         )
     }
 
@@ -42,6 +48,24 @@ struct HealthHistory {
             restingHeartRate: restingHeartRate(of: day),
             earlierRestingHeartRates: earlierDays.compactMap(restingHeartRate),
             sleepPerformance: night?.performance
+        )
+    }
+
+    /// Stress from the day's heart rates and heart rate variability against the values of the 30
+    /// days before.
+    private func stress(of day: Date, night: Night?, workouts: [WorkoutSummary]) -> Stress? {
+        let earlierDays = (1...Self.baselineDays).compactMap { calendar.date(byAdding: .day, value: -$0, to: day) }
+        let start = earlierDays.last ?? day
+        let end = calendar.date(byAdding: .day, value: 1, to: day) ?? day
+        return StressCalculator.stress(
+            heartRates: readings(heartRates, on: day),
+            variabilities: heartRateVariabilities.filter { $0.date >= start && $0.date < end },
+            earlierVariabilities: heartRateVariabilities.filter { $0.date >= start && $0.date < day },
+            restingHeartRateBaseline: HealthReading.mean(
+                of: earlierDays.compactMap(restingHeartRate).map { HealthReading(date: day, value: $0) }
+            ),
+            asleep: night?.interval,
+            workouts: workouts.map(\.interval)
         )
     }
 

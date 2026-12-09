@@ -8,6 +8,7 @@ extension View {
             case .recovery: RecoveryPage()
             case .strain: StrainPage()
             case .sleep: SleepPage()
+            case .stress: StressPage()
             }
         }
     }

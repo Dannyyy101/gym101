@@ -20,6 +20,7 @@ struct TrainingPage: View {
             .scrollIndicators(.hidden)
             .pageBackground()
             .navigationTitle("Training")
+            .profileAvatarToolbar()
             .navigationBarTitleDisplayMode(.large)
             .exerciseDestinations()
             .workoutTemplateDestinations()
