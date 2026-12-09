@@ -25,6 +25,8 @@ services:
       AUTH_ISSUER: https://auth.project101.tech
       # Id of the gym101 project in Zitadel (Projects → gym101 → Resource Id)
       AUTH_AUDIENCE: "403052616663171097"
+      # Base URL MCP clients reach the backend at (decision 0057).
+      PUBLIC_URL: http://localhost:8080
     ports:
       - "8080:8080"
     depends_on:

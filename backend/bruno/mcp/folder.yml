@@ -1,0 +1,6 @@
+info:
+  name: mcp
+  type: folder
+
+request:
+  auth: inherit

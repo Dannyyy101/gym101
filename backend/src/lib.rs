@@ -11,6 +11,7 @@ pub mod food_import;
 pub mod foods;
 pub mod friendships;
 pub mod health;
+pub mod mcp;
 pub mod openapi;
 pub mod pagination;
 pub mod router;

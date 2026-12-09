@@ -11,6 +11,7 @@ use crate::food_entries;
 use crate::foods;
 use crate::friendships;
 use crate::health;
+use crate::mcp;
 use crate::openapi::ApiDoc;
 use crate::state::AppState;
 use crate::sync;
@@ -65,6 +66,8 @@ pub fn api_router() -> OpenApiRouter<AppState> {
         .routes(routes!(feed::handlers::list_feed))
         .routes(routes!(feed::handlers::like_workout, feed::handlers::unlike_workout))
         .routes(routes!(feed::handlers::react_to_workout, feed::handlers::remove_reaction))
+        .routes(routes!(mcp::handlers::mcp))
+        .routes(routes!(mcp::handlers::protected_resource_metadata))
 }
 
 /// The server's router, ready to serve.

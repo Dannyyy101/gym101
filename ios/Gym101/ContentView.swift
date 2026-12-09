@@ -6,7 +6,7 @@ struct ContentView: View {
     @Environment(\.notificationRouter) private var notificationRouter
     @Query private var accounts: [LocalAccount]
     @State private var selectedTabID = AppTab.today.id
-    @State private var navigation = TabNavigation()
+    @State private var navigations = TabNavigations()
 
     var body: some View {
         if auth.state == .signedOut {
@@ -20,26 +20,25 @@ struct ContentView: View {
 
     private var tabs: some View {
         VStack(spacing: 0) {
-            selectedPage
+            TabPages(tabs: AppTab.all, selection: selectedTabID, navigations: navigations)
 
-            AppTabBar(tabs: AppTab.all, selection: $selectedTabID, onReselect: navigation.popToRoot)
+            AppTabBar(tabs: AppTab.all, selection: $selectedTabID, onReselect: popSelectedTabToRoot)
                 .padding(.horizontal, 20)
         }
         .background(AppColor.background.ignoresSafeArea())
-        .environment(navigation)
-        .onChange(of: selectedTabID) { navigation.popToRoot() }
         .activeWorkoutSheet()
         .onChange(of: notificationRouter.pendingRoute, initial: true) { openPendingRoute() }
     }
 
-    private func openPendingRoute() {
-        guard let route = notificationRouter.consumeRoute() else { return }
-        navigation.popToRoot()
-        selectedTabID = route.rawValue
+    private func popSelectedTabToRoot() {
+        navigations.navigation(for: selectedTabID).popToRoot()
     }
 
-    private var selectedPage: AnyView? {
-        AppTab.all.first { $0.id == selectedTabID }?.page
+    /// Opens the route's tab at its main view.
+    private func openPendingRoute() {
+        guard let route = notificationRouter.consumeRoute() else { return }
+        navigations.navigation(for: route.rawValue).popToRoot()
+        selectedTabID = route.rawValue
     }
 }
 

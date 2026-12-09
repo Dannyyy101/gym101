@@ -15,6 +15,31 @@
     }
   ],
   "paths": {
+    "/.well-known/oauth-protected-resource/mcp": {
+      "get": {
+        "tags": [
+          "mcp"
+        ],
+        "summary": "Get MCP protected resource metadata",
+        "description": "Tells MCP clients that users sign in to the MCP endpoint through Zitadel (RFC 9728). Needs no\ntoken.",
+        "operationId": "protected_resource_metadata",
+        "responses": {
+          "200": {
+            "description": "The metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProtectedResourceMetadata"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {}
+        ]
+      }
+    },
     "/categories": {
       "get": {
         "tags": [
@@ -1620,6 +1645,72 @@
         "security": [
           {}
         ]
+      }
+    },
+    "/mcp": {
+      "post": {
+        "tags": [
+          "mcp"
+        ],
+        "summary": "MCP",
+        "description": "The MCP server (Model Context Protocol, Streamable HTTP, stateless): JSON-RPC requests of an\nAI assistant, answered as the signed-in user. Without a valid token, `WWW-Authenticate` points\nto the protected resource metadata.",
+        "operationId": "mcp",
+        "parameters": [
+          {
+            "name": "Accept",
+            "in": "header",
+            "description": "MCP clients accept JSON and event streams",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json, text/event-stream"
+          }
+        ],
+        "requestBody": {
+          "description": "A JSON-RPC message of the MCP protocol",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "id": 1,
+                "jsonrpc": "2.0",
+                "method": "tools/list"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The JSON-RPC response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "A notification was accepted"
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "The client does not accept JSON and event streams"
+          }
+        }
       }
     },
     "/me": {
@@ -3970,6 +4061,60 @@
             "format": "int64",
             "description": "Total number of items across all pages."
           }
+        }
+      },
+      "ProtectedResourceMetadata": {
+        "type": "object",
+        "description": "Protected resource metadata of the MCP endpoint (RFC 9728). It tells MCP clients which\nauthorization server signs users in for it: Zitadel.",
+        "required": [
+          "resource",
+          "authorization_servers",
+          "scopes_supported",
+          "bearer_methods_supported",
+          "resource_name"
+        ],
+        "properties": {
+          "authorization_servers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Issuers that sign users in for the endpoint."
+          },
+          "bearer_methods_supported": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "How the access token is sent: in the `Authorization` header."
+          },
+          "resource": {
+            "type": "string",
+            "description": "URL of the MCP endpoint."
+          },
+          "resource_name": {
+            "type": "string"
+          },
+          "scopes_supported": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "example": {
+          "authorization_servers": [
+            "https://auth.project101.tech"
+          ],
+          "bearer_methods_supported": [
+            "header"
+          ],
+          "resource": "https://gym101-api.project101.tech/mcp",
+          "resource_name": "gym101",
+          "scopes_supported": [
+            "openid",
+            "offline_access"
+          ]
         }
       },
       "PushChange": {

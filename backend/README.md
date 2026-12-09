@@ -14,6 +14,7 @@ docker compose up -d --build
 | `PORT` | Port to listen on, default `8080` |
 | `AUTH_ISSUER` | Zitadel instance that issues the access tokens: `https://auth.project101.tech` |
 | `AUTH_AUDIENCE` | Resource id of the Zitadel project `gym101`; tokens must have it as audience |
+| `PUBLIC_URL` | Public base URL of the backend without trailing slash, e.g. `https://gym101-api.project101.tech`; MCP clients get the endpoint's URL from it |
 
 There is no local Zitadel: the local backend checks tokens of the real instance (decision 0022).
 
@@ -30,3 +31,9 @@ curl -s https://auth.project101.tech/oauth/v2/token \
   --data-urlencode "scope=openid urn:zitadel:iam:org:project:id:$GYM101_PROJECT_ID:aud" \
   | jq -r .access_token
 ```
+
+## MCP server
+
+`POST /mcp` is an MCP server (decision 0057) for AI assistants such as Claude. It acts on the data of the user who signed in to the assistant through Zitadel. Tools: `search_foods`, `track_food`, `get_food_day`, `list_workouts`, `get_workout`, `list_workout_templates`, `get_workout_template`, `list_exercises`, `get_exercise`, `create_workout_template`.
+
+Zitadel has no dynamic client registration, so the assistant needs the client id of a Zitadel application in the project `gym101` (access token type JWT, refresh token on, redirect URI of the assistant). In Claude, add a custom connector with the URL `https://gym101-api.project101.tech/mcp` and enter the client id under the advanced settings.

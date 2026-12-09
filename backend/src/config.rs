@@ -11,17 +11,21 @@ pub struct Config {
     pub auth_issuer: String,
     /// Audience the access tokens must have: the id of the gym101 project in Zitadel.
     pub auth_audience: String,
+    /// Public base URL of the backend, without a trailing slash (`https://gym101-api.project101.tech`).
+    /// MCP clients learn the URL of the MCP endpoint and its sign-in from it (decision 0057).
+    pub public_url: String,
 }
 
 impl Config {
-    /// Reads `DATABASE_URL`, `AUTH_ISSUER`, `AUTH_AUDIENCE` (required) and `PORT` (optional,
-    /// default 8080).
+    /// Reads `DATABASE_URL`, `AUTH_ISSUER`, `AUTH_AUDIENCE`, `PUBLIC_URL` (required) and `PORT`
+    /// (optional, default 8080).
     pub fn from_env() -> Self {
         Self {
             database_url: env::var("DATABASE_URL").expect("DATABASE_URL must be set"),
             port: port_from_env(),
             auth_issuer: env::var("AUTH_ISSUER").expect("AUTH_ISSUER must be set"),
             auth_audience: env::var("AUTH_AUDIENCE").expect("AUTH_AUDIENCE must be set"),
+            public_url: env::var("PUBLIC_URL").expect("PUBLIC_URL must be set"),
         }
     }
 

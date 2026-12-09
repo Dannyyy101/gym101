@@ -1,7 +1,7 @@
 # 0033: Path-based navigation in tabs
 
 - **Date:** 2026-12-08
-- **Status:** Accepted
+- **Status:** Accepted. Superseded in parts by [0056](0056-tabs-keep-their-state.md) (one navigation path per tab, switching tabs keeps it)
 - **Replaces:** [0032](0032-tapping-the-selected-tab-returns-to-its-main-view.md) (how the tab goes back to its main view)
 
 ## Context

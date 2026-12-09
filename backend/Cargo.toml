@@ -17,5 +17,8 @@ sqlx = { version = "0.9.1", default-features = false, features = ["runtime-tokio
 tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread"] }
 utoipa = { version = "6.0.0", features = ["chrono", "uuid"] }
 utoipa-axum = "0.3.0"
-uuid = { version = "1.29.3", features = ["serde"] }
+uuid = { version = "1.29.3", features = ["serde", "v4"] }
 emojis = "0.9.1"
+rmcp = { version = "3.13.0", features = ["transport-streamable-http-server"] }
+schemars = { version = "1", features = ["uuid1", "chrono04"] }
+chrono-tz = "0.10"

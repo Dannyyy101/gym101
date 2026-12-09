@@ -1,0 +1,138 @@
+info:
+  name: MCP
+  type: http
+  seq: 2
+  tags:
+    - mcp
+
+http:
+  method: POST
+  url: "{{baseUrl}}/mcp"
+  headers:
+    - name: Accept
+      value: application/json, text/event-stream
+      description: MCP clients accept JSON and event streams
+  body:
+    type: json
+    data: |-
+      {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "tools/list"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: The JSON-RPC response
+    request:
+      url: "{{baseUrl}}/mcp"
+      method: POST
+      headers:
+        - name: Accept
+          value: application/json, text/event-stream
+          description: MCP clients accept JSON and event streams
+      body:
+        type: json
+        data: |-
+          {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "method": "tools/list"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: "{}"
+  - name: 202 Response
+    description: A notification was accepted
+    request:
+      url: "{{baseUrl}}/mcp"
+      method: POST
+      headers:
+        - name: Accept
+          value: application/json, text/event-stream
+          description: MCP clients accept JSON and event streams
+      body:
+        type: json
+        data: |-
+          {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "method": "tools/list"
+          }
+    response:
+      status: 202
+      statusText: Accepted
+      body:
+        type: text
+        data: ""
+  - name: 401 Response
+    description: Missing or invalid access token
+    request:
+      url: "{{baseUrl}}/mcp"
+      method: POST
+      headers:
+        - name: Accept
+          value: application/json, text/event-stream
+          description: MCP clients accept JSON and event streams
+      body:
+        type: json
+        data: |-
+          {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "method": "tools/list"
+          }
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 406 Response
+    description: The client does not accept JSON and event streams
+    request:
+      url: "{{baseUrl}}/mcp"
+      method: POST
+      headers:
+        - name: Accept
+          value: application/json, text/event-stream
+          description: MCP clients accept JSON and event streams
+      body:
+        type: json
+        data: |-
+          {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "method": "tools/list"
+          }
+    response:
+      status: 406
+      statusText: Not Acceptable
+      body:
+        type: text
+        data: ""
+
+docs: |-
+  The MCP server (Model Context Protocol, Streamable HTTP, stateless): JSON-RPC requests of an
+  AI assistant, answered as the signed-in user. Without a valid token, `WWW-Authenticate` points
+  to the protected resource metadata.

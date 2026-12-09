@@ -1,0 +1,51 @@
+info:
+  name: Get MCP protected resource metadata
+  type: http
+  seq: 1
+  tags:
+    - mcp
+
+http:
+  method: GET
+  url: "{{baseUrl}}/.well-known/oauth-protected-resource/mcp"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: The metadata
+    request:
+      url: "{{baseUrl}}/.well-known/oauth-protected-resource/mcp"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "authorization_servers": [
+              "https://auth.project101.tech"
+            ],
+            "bearer_methods_supported": [
+              "header"
+            ],
+            "resource": "https://gym101-api.project101.tech/mcp",
+            "resource_name": "gym101",
+            "scopes_supported": [
+              "openid",
+              "offline_access"
+            ]
+          }
+
+docs: |-
+  Tells MCP clients that users sign in to the MCP endpoint through Zitadel (RFC 9728). Needs no
+  token.
