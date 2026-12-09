@@ -84,6 +84,11 @@ final class AuthSession {
         }
     }
 
+    /// The ID token received at sign-in, `nil` if there is none.
+    var idToken: String? {
+        store.load()?.idToken
+    }
+
     /// Called when a sync found that the refresh token was rejected.
     func markSignInRequired() {
         if case .signedIn(let userID) = state {

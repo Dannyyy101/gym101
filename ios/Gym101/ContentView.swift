@@ -1,13 +1,17 @@
+import SwiftData
 import SwiftUI
 
 struct ContentView: View {
     @Environment(AuthSession.self) private var auth
+    @Query private var accounts: [LocalAccount]
     @State private var selectedTabID = AppTab.today.id
     @State private var navigation = TabNavigation()
 
     var body: some View {
         if auth.state == .signedOut {
             SignInPage()
+        } else if accounts.first?.usernameState == .missing {
+            WelcomePage()
         } else {
             tabs
         }

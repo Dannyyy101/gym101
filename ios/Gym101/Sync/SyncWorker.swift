@@ -16,6 +16,7 @@ actor SyncWorker: ModelActor {
     /// Sends local changes first, then fetches what changed on the server.
     func sync() async throws {
         try await fetchServerUserIDIfMissing()
+        try await fetchUsernameStateIfNotSet()
         try await pushPendingChanges()
         try await pullChanges()
         try await pullCategories()

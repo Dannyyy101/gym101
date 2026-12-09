@@ -6,6 +6,7 @@ use utoipa_axum::routes;
 use crate::categories;
 use crate::error::ApiError;
 use crate::exercises::handlers;
+use crate::friendships;
 use crate::health;
 use crate::openapi::ApiDoc;
 use crate::state::AppState;
@@ -24,6 +25,15 @@ pub fn api_router() -> OpenApiRouter<AppState> {
         .routes(routes!(sync::handlers::sync_changes))
         .routes(routes!(sync::handlers::push_changes))
         .routes(routes!(users::handlers::get_me))
+        .routes(routes!(users::handlers::set_username))
+        .routes(routes!(users::handlers::search_users))
+        .routes(routes!(friendships::handlers::send_friend_request))
+        .routes(routes!(friendships::handlers::list_incoming_requests))
+        .routes(routes!(friendships::handlers::list_outgoing_requests))
+        .routes(routes!(friendships::handlers::accept_friend_request))
+        .routes(routes!(friendships::handlers::delete_friend_request))
+        .routes(routes!(friendships::handlers::list_friends))
+        .routes(routes!(friendships::handlers::delete_friend))
         .routes(routes!(
             workout_templates::handlers::create_workout_template,
             workout_templates::handlers::list_workout_templates

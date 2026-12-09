@@ -1,0 +1,142 @@
+info:
+  name: Search users
+  type: http
+  seq: 3
+  tags:
+    - users
+
+http:
+  method: GET
+  url: "{{baseUrl}}/users"
+  params:
+    - name: query
+      value: dan
+      type: query
+      description: The start of the username, 2 to 20 lowercase letters, digits or underscores.
+    - name: limit
+      value: "1"
+      type: query
+      description: Maximum number of items to return, 1 to 100. Defaults to 50.
+      disabled: true
+    - name: cursor
+      value: ""
+      type: query
+      description: "`next_cursor` of the previous page. Omit it for the first page."
+      disabled: true
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: One page of users
+    request:
+      url: "{{baseUrl}}/users"
+      method: GET
+      params:
+        - name: query
+          value: dan
+          type: query
+          description: The start of the username, 2 to 20 lowercase letters, digits or underscores.
+        - name: limit
+          value: "1"
+          type: query
+          description: Maximum number of items to return, 1 to 100. Defaults to 50.
+          disabled: true
+        - name: cursor
+          value: ""
+          type: query
+          description: "`next_cursor` of the previous page. Omit it for the first page."
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "items": [
+              {
+                "id": "",
+                "username": "daniel_s"
+              }
+            ],
+            "next_cursor": "",
+            "total": 0
+          }
+  - name: 401 Response
+    description: Missing or invalid access token
+    request:
+      url: "{{baseUrl}}/users"
+      method: GET
+      params:
+        - name: query
+          value: dan
+          type: query
+          description: The start of the username, 2 to 20 lowercase letters, digits or underscores.
+        - name: limit
+          value: "1"
+          type: query
+          description: Maximum number of items to return, 1 to 100. Defaults to 50.
+          disabled: true
+        - name: cursor
+          value: ""
+          type: query
+          description: "`next_cursor` of the previous page. Omit it for the first page."
+          disabled: true
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 422 Response
+    description: Invalid query or pagination parameters
+    request:
+      url: "{{baseUrl}}/users"
+      method: GET
+      params:
+        - name: query
+          value: dan
+          type: query
+          description: The start of the username, 2 to 20 lowercase letters, digits or underscores.
+        - name: limit
+          value: "1"
+          type: query
+          description: Maximum number of items to return, 1 to 100. Defaults to 50.
+          disabled: true
+        - name: cursor
+          value: ""
+          type: query
+          description: "`next_cursor` of the previous page. Omit it for the first page."
+          disabled: true
+    response:
+      status: 422
+      statusText: Unprocessable Entity
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+
+docs: |-
+  Returns the users whose username starts with the query, ordered by username. The signed-in
+  user is not part of the result.

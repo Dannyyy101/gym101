@@ -1,0 +1,173 @@
+info:
+  name: Send friend request
+  type: http
+  seq: 1
+  tags:
+    - friends
+
+http:
+  method: POST
+  url: "{{baseUrl}}/friend-requests"
+  body:
+    type: json
+    data: |-
+      {
+        "user_id": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 201 Response
+    description: Request sent
+    request:
+      url: "{{baseUrl}}/friend-requests"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "user_id": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+          }
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "created_at": "",
+            "id": "",
+            "user": {
+              "id": "",
+              "username": "daniel_s"
+            }
+          }
+  - name: 401 Response
+    description: Missing or invalid access token
+    request:
+      url: "{{baseUrl}}/friend-requests"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "user_id": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+          }
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 403 Response
+    description: The signed-in user has no username yet
+    request:
+      url: "{{baseUrl}}/friend-requests"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "user_id": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+          }
+    response:
+      status: 403
+      statusText: Forbidden
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 404 Response
+    description: No user with a username has this id
+    request:
+      url: "{{baseUrl}}/friend-requests"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "user_id": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+          }
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 409 Response
+    description: The two users already have a request or friendship
+    request:
+      url: "{{baseUrl}}/friend-requests"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "user_id": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+          }
+    response:
+      status: 409
+      statusText: Conflict
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 422 Response
+    description: The user is the signed-in user
+    request:
+      url: "{{baseUrl}}/friend-requests"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "user_id": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+          }
+    response:
+      status: 422
+      statusText: Unprocessable Entity
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+
+docs: |-
+  Sends a friend request to another user. Both users need a username. Fails if the two users
+  already have a request or friendship, no matter who sent it.

@@ -1,0 +1,6 @@
+info:
+  name: friends
+  type: folder
+
+request:
+  auth: inherit

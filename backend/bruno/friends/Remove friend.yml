@@ -1,0 +1,87 @@
+info:
+  name: Remove friend
+  type: http
+  seq: 7
+  tags:
+    - friends
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/friends/:user_id"
+  params:
+    - name: user_id
+      value: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+      type: path
+      description: Id of the friend
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 204 Response
+    description: Friendship ended
+    request:
+      url: "{{baseUrl}}/friends/:user_id"
+      method: DELETE
+      params:
+        - name: user_id
+          value: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+          type: path
+          description: Id of the friend
+    response:
+      status: 204
+      statusText: No Content
+      body:
+        type: text
+        data: ""
+  - name: 401 Response
+    description: Missing or invalid access token
+    request:
+      url: "{{baseUrl}}/friends/:user_id"
+      method: DELETE
+      params:
+        - name: user_id
+          value: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+          type: path
+          description: Id of the friend
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 404 Response
+    description: The user is not a friend of the signed-in user
+    request:
+      url: "{{baseUrl}}/friends/:user_id"
+      method: DELETE
+      params:
+        - name: user_id
+          value: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+          type: path
+          description: Id of the friend
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+
+docs: Ends the friendship with a user. Either of the two friends can do this.

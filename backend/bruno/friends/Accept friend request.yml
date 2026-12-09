@@ -1,0 +1,97 @@
+info:
+  name: Accept friend request
+  type: http
+  seq: 5
+  tags:
+    - friends
+
+http:
+  method: POST
+  url: "{{baseUrl}}/friend-requests/:id/accept"
+  params:
+    - name: id
+      value: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+      type: path
+      description: Friend request id
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: The new friend
+    request:
+      url: "{{baseUrl}}/friend-requests/:id/accept"
+      method: POST
+      params:
+        - name: id
+          value: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+          type: path
+          description: Friend request id
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "since": "",
+            "user": {
+              "id": "",
+              "username": "daniel_s"
+            }
+          }
+  - name: 401 Response
+    description: Missing or invalid access token
+    request:
+      url: "{{baseUrl}}/friend-requests/:id/accept"
+      method: POST
+      params:
+        - name: id
+          value: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+          type: path
+          description: Friend request id
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 404 Response
+    description: No pending request with this id was sent to the signed-in user
+    request:
+      url: "{{baseUrl}}/friend-requests/:id/accept"
+      method: POST
+      params:
+        - name: id
+          value: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+          type: path
+          description: Friend request id
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+
+docs: Accepts a request another user sent to the signed-in user. The two become friends.

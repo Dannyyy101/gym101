@@ -1,0 +1,130 @@
+info:
+  name: List incoming friend requests
+  type: http
+  seq: 2
+  tags:
+    - friends
+
+http:
+  method: GET
+  url: "{{baseUrl}}/friend-requests/incoming"
+  params:
+    - name: limit
+      value: "1"
+      type: query
+      description: Maximum number of items to return, 1 to 100. Defaults to 50.
+      disabled: true
+    - name: cursor
+      value: ""
+      type: query
+      description: "`next_cursor` of the previous page. Omit it for the first page."
+      disabled: true
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: One page of requests
+    request:
+      url: "{{baseUrl}}/friend-requests/incoming"
+      method: GET
+      params:
+        - name: limit
+          value: "1"
+          type: query
+          description: Maximum number of items to return, 1 to 100. Defaults to 50.
+          disabled: true
+        - name: cursor
+          value: ""
+          type: query
+          description: "`next_cursor` of the previous page. Omit it for the first page."
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "items": [
+              {
+                "created_at": "",
+                "id": "",
+                "user": {
+                  "id": "",
+                  "username": "daniel_s"
+                }
+              }
+            ],
+            "next_cursor": "",
+            "total": 0
+          }
+  - name: 401 Response
+    description: Missing or invalid access token
+    request:
+      url: "{{baseUrl}}/friend-requests/incoming"
+      method: GET
+      params:
+        - name: limit
+          value: "1"
+          type: query
+          description: Maximum number of items to return, 1 to 100. Defaults to 50.
+          disabled: true
+        - name: cursor
+          value: ""
+          type: query
+          description: "`next_cursor` of the previous page. Omit it for the first page."
+          disabled: true
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 422 Response
+    description: Invalid pagination parameters
+    request:
+      url: "{{baseUrl}}/friend-requests/incoming"
+      method: GET
+      params:
+        - name: limit
+          value: "1"
+          type: query
+          description: Maximum number of items to return, 1 to 100. Defaults to 50.
+          disabled: true
+        - name: cursor
+          value: ""
+          type: query
+          description: "`next_cursor` of the previous page. Omit it for the first page."
+          disabled: true
+    response:
+      status: 422
+      statusText: Unprocessable Entity
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+
+docs: |-
+  Returns one page of the pending requests other users sent to the signed-in user, newest
+  first.

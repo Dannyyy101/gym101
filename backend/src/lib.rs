@@ -5,6 +5,7 @@ pub mod database;
 pub mod error;
 pub mod exercises;
 pub mod extract;
+pub mod friendships;
 pub mod health;
 pub mod openapi;
 pub mod pagination;

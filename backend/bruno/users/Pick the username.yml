@@ -1,0 +1,144 @@
+info:
+  name: Pick the username
+  type: http
+  seq: 2
+  tags:
+    - users
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/me/username"
+  body:
+    type: json
+    data: |-
+      {
+        "username": "daniel_s"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: Username set
+    request:
+      url: "{{baseUrl}}/me/username"
+      method: PUT
+      body:
+        type: json
+        data: |-
+          {
+            "username": "daniel_s"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "id": "",
+            "username": "daniel_s"
+          }
+  - name: 401 Response
+    description: Missing or invalid access token
+    request:
+      url: "{{baseUrl}}/me/username"
+      method: PUT
+      body:
+        type: json
+        data: |-
+          {
+            "username": "daniel_s"
+          }
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 403 Response
+    description: The user already has a username
+    request:
+      url: "{{baseUrl}}/me/username"
+      method: PUT
+      body:
+        type: json
+        data: |-
+          {
+            "username": "daniel_s"
+          }
+    response:
+      status: 403
+      statusText: Forbidden
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 409 Response
+    description: Another user has this username
+    request:
+      url: "{{baseUrl}}/me/username"
+      method: PUT
+      body:
+        type: json
+        data: |-
+          {
+            "username": "daniel_s"
+          }
+    response:
+      status: 409
+      statusText: Conflict
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 422 Response
+    description: Invalid username
+    request:
+      url: "{{baseUrl}}/me/username"
+      method: PUT
+      body:
+        type: json
+        data: |-
+          {
+            "username": "daniel_s"
+          }
+    response:
+      status: 422
+      statusText: Unprocessable Entity
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+
+docs: Sets the name other users find the signed-in user by. It can only be set once.

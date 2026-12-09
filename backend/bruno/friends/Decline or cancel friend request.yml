@@ -1,0 +1,89 @@
+info:
+  name: Decline or cancel friend request
+  type: http
+  seq: 4
+  tags:
+    - friends
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/friend-requests/:id"
+  params:
+    - name: id
+      value: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+      type: path
+      description: Friend request id
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 204 Response
+    description: Request deleted
+    request:
+      url: "{{baseUrl}}/friend-requests/:id"
+      method: DELETE
+      params:
+        - name: id
+          value: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+          type: path
+          description: Friend request id
+    response:
+      status: 204
+      statusText: No Content
+      body:
+        type: text
+        data: ""
+  - name: 401 Response
+    description: Missing or invalid access token
+    request:
+      url: "{{baseUrl}}/friend-requests/:id"
+      method: DELETE
+      params:
+        - name: id
+          value: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+          type: path
+          description: Friend request id
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 404 Response
+    description: No pending request with this id involves the signed-in user
+    request:
+      url: "{{baseUrl}}/friend-requests/:id"
+      method: DELETE
+      params:
+        - name: id
+          value: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+          type: path
+          description: Friend request id
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+
+docs: |-
+  Deletes a pending request: the receiver declines it, the sender cancels it. Afterwards
+  either of them can send a new request.

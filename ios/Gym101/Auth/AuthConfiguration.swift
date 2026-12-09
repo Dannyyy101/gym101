@@ -16,11 +16,12 @@ struct AuthConfiguration: Sendable {
     /// Id of the Google identity provider in Zitadel.
     let googleIdentityProviderID: String
 
-    /// `offline_access` for refresh tokens, the project as audience of the access token, and the
+    /// `profile` for the name that suggests the username, `offline_access` for refresh tokens, the project as audience of the access token, and the
     /// Google provider, so Zitadel goes straight to Google instead of showing its login page.
     var scopes: [String] {
         [
             "openid",
+            "profile",
             "offline_access",
             "urn:zitadel:iam:org:project:id:\(projectID):aud",
             "urn:zitadel:iam:org:idp:id:\(googleIdentityProviderID)",
