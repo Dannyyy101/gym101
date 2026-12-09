@@ -5,6 +5,7 @@ pub mod database;
 pub mod error;
 pub mod exercises;
 pub mod extract;
+pub mod feed;
 pub mod food_entries;
 pub mod food_import;
 pub mod foods;

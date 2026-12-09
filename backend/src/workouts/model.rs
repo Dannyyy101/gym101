@@ -105,7 +105,7 @@ impl WorkoutSortKey {
     }
 }
 
-/// A finished workout as returned by the API. Only its creator sees it.
+/// A finished workout as returned by the API. Its creator and their friends see it in the feed.
 #[derive(Serialize, ToSchema)]
 pub struct Workout {
     pub id: Uuid,

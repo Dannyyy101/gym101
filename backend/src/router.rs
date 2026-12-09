@@ -6,6 +6,7 @@ use utoipa_axum::routes;
 use crate::categories;
 use crate::error::ApiError;
 use crate::exercises::handlers;
+use crate::feed;
 use crate::food_entries;
 use crate::foods;
 use crate::friendships;
@@ -60,6 +61,9 @@ pub fn api_router() -> OpenApiRouter<AppState> {
             workouts::handlers::update_workout,
             workouts::handlers::delete_workout
         ))
+        .routes(routes!(feed::handlers::list_feed))
+        .routes(routes!(feed::handlers::like_workout, feed::handlers::unlike_workout))
+        .routes(routes!(feed::handlers::react_to_workout, feed::handlers::remove_reaction))
 }
 
 /// The server's router, ready to serve.

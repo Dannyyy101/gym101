@@ -4,20 +4,13 @@ import SwiftUI
 /// Shows a person symbol while loading, or if there is no picture.
 struct ProfileAvatar: View {
     @Environment(AuthSession.self) private var auth
-    @Environment(\.webAuthenticationSession) private var webAuthenticationSession
-    @State private var isConfirmingSignOut = false
+    @State private var isShowingAccount = false
 
     var body: some View {
-        Button { isConfirmingSignOut = true } label: { picture }
+        Button { isShowingAccount = true } label: { picture }
             .buttonStyle(.plain)
-            .confirmationDialog(
-                "Sign out? Data on this device is deleted; synced data stays on the server.",
-                isPresented: $isConfirmingSignOut,
-                titleVisibility: .visible
-            ) {
-                Button("Sign Out", role: .destructive) {
-                    Task { await auth.signOut { try await webAuthenticationSession.zitadel($0) } }
-                }
+            .sheet(isPresented: $isShowingAccount) {
+                AccountSheet()
             }
     }
 

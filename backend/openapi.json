@@ -359,6 +359,307 @@
         }
       }
     },
+    "/feed": {
+      "get": {
+        "tags": [
+          "feed"
+        ],
+        "summary": "List feed",
+        "description": "Returns one page of the finished workouts of the signed-in user and their friends, newest end\nfirst, with their likes and reactions.",
+        "operationId": "list_feed",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Maximum number of items to return, 1 to 100. Defaults to 50.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "maximum": 100,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "`next_cursor` of the previous page. Omit it for the first page.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One page of posts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_FeedPost"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid pagination parameters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/feed/{workout_id}/like": {
+      "put": {
+        "tags": [
+          "feed"
+        ],
+        "summary": "Like workout",
+        "description": "Likes a workout in the signed-in user's feed. Liking it again changes nothing.",
+        "operationId": "like_workout",
+        "parameters": [
+          {
+            "name": "workout_id",
+            "in": "path",
+            "description": "Workout id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "5b7e2c9d-1f3a-4d6b-8e2c-7a9f1b3d5e7c"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The post with the like",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedPost"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The workout is not in the signed-in user's feed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "feed"
+        ],
+        "summary": "Unlike workout",
+        "description": "Removes the signed-in user's like of a workout in their feed, if there is one.",
+        "operationId": "unlike_workout",
+        "parameters": [
+          {
+            "name": "workout_id",
+            "in": "path",
+            "description": "Workout id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "5b7e2c9d-1f3a-4d6b-8e2c-7a9f1b3d5e7c"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The post without the like",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedPost"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The workout is not in the signed-in user's feed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/feed/{workout_id}/reaction": {
+      "put": {
+        "tags": [
+          "feed"
+        ],
+        "summary": "React to workout",
+        "description": "Sets the signed-in user's emoji reaction to a workout in their feed. Replaces their previous\nreaction.",
+        "operationId": "react_to_workout",
+        "parameters": [
+          {
+            "name": "workout_id",
+            "in": "path",
+            "description": "Workout id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "5b7e2c9d-1f3a-4d6b-8e2c-7a9f1b3d5e7c"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewReaction"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The post with the reaction",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedPost"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The workout is not in the signed-in user's feed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The emoji is not exactly one emoji",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "feed"
+        ],
+        "summary": "Remove reaction",
+        "description": "Removes the signed-in user's emoji reaction to a workout in their feed, if there is one.",
+        "operationId": "remove_reaction",
+        "parameters": [
+          {
+            "name": "workout_id",
+            "in": "path",
+            "description": "Workout id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "5b7e2c9d-1f3a-4d6b-8e2c-7a9f1b3d5e7c"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The post without the reaction",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedPost"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The workout is not in the signed-in user's feed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/food-entries": {
       "get": {
         "tags": [
@@ -1985,7 +2286,7 @@
           "workouts"
         ],
         "summary": "Create workout",
-        "description": "Stores a finished workout with an id generated by the client. Only its creator sees it.",
+        "description": "Stores a finished workout with an id generated by the client. Only its creator can read and\nchange it here; the creator and their friends see it in the feed.",
         "operationId": "create_workout",
         "requestBody": {
           "content": {
@@ -2548,6 +2849,50 @@
           }
         }
       },
+      "FeedPost": {
+        "type": "object",
+        "description": "A finished workout in the feed, with its likes and reactions as the signed-in user sees them.",
+        "required": [
+          "author",
+          "workout",
+          "like_count",
+          "liked",
+          "reactions"
+        ],
+        "properties": {
+          "author": {
+            "$ref": "#/components/schemas/UserSummary",
+            "description": "The user who did the workout."
+          },
+          "like_count": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Number of users who liked the workout."
+          },
+          "liked": {
+            "type": "boolean",
+            "description": "Whether the signed-in user liked the workout."
+          },
+          "own_reaction": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The emoji the signed-in user reacted with. Missing if they haven't reacted.",
+            "example": "🔥"
+          },
+          "reactions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReactionCount"
+            },
+            "description": "The emojis users reacted with, most used first."
+          },
+          "workout": {
+            "$ref": "#/components/schemas/Workout"
+          }
+        }
+      },
       "Food": {
         "type": "object",
         "description": "A food from the Open Food Facts export (decision 0045). All nutrient amounts are per 100 g.",
@@ -2953,6 +3298,23 @@
           "user_id": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
         }
       },
+      "NewReaction": {
+        "type": "object",
+        "description": "Request body for reacting to a workout.",
+        "required": [
+          "emoji"
+        ],
+        "properties": {
+          "emoji": {
+            "type": "string",
+            "description": "Exactly one emoji. Replaces the signed-in user's previous reaction.",
+            "example": "🔥"
+          }
+        },
+        "example": {
+          "emoji": "🔥"
+        }
+      },
       "NewUsername": {
         "type": "object",
         "description": "Request body for picking the username.",
@@ -3120,6 +3482,75 @@
                 }
               ],
               "description": "An exercise as returned by the API."
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Cursor for the next page, `null` on the last page."
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Total number of items across all pages."
+          }
+        }
+      },
+      "Page_FeedPost": {
+        "type": "object",
+        "description": "One page of a list.",
+        "required": [
+          "items",
+          "total"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "description": "A finished workout in the feed, with its likes and reactions as the signed-in user sees them.",
+              "required": [
+                "author",
+                "workout",
+                "like_count",
+                "liked",
+                "reactions"
+              ],
+              "properties": {
+                "author": {
+                  "$ref": "#/components/schemas/UserSummary",
+                  "description": "The user who did the workout."
+                },
+                "like_count": {
+                  "type": "integer",
+                  "format": "int64",
+                  "description": "Number of users who liked the workout."
+                },
+                "liked": {
+                  "type": "boolean",
+                  "description": "Whether the signed-in user liked the workout."
+                },
+                "own_reaction": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The emoji the signed-in user reacted with. Missing if they haven't reacted.",
+                  "example": "🔥"
+                },
+                "reactions": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ReactionCount"
+                  },
+                  "description": "The emojis users reacted with, most used first."
+                },
+                "workout": {
+                  "$ref": "#/components/schemas/Workout"
+                }
+              }
             }
           },
           "next_cursor": {
@@ -3386,7 +3817,7 @@
                   }
                 }
               ],
-              "description": "A finished workout as returned by the API. Only its creator sees it."
+              "description": "A finished workout as returned by the API. Its creator and their friends see it in the feed."
             }
           },
           "next_cursor": {
@@ -3645,6 +4076,25 @@
           }
         }
       },
+      "ReactionCount": {
+        "type": "object",
+        "description": "How many users reacted to a workout with one emoji.",
+        "required": [
+          "emoji",
+          "count"
+        ],
+        "properties": {
+          "count": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "emoji": {
+            "type": "string",
+            "example": "🔥"
+          }
+        }
+      },
       "SetSide": {
         "type": "string",
         "description": "The side of the body a set of a per-side exercise is done with, e.g. the arm of a dumbbell\ncurl (decision 0035).",
@@ -3805,7 +4255,7 @@
             }
           }
         ],
-        "description": "A finished workout as returned by the API. Only its creator sees it."
+        "description": "A finished workout as returned by the API. Its creator and their friends see it in the feed."
       },
       "WorkoutExercise": {
         "type": "object",

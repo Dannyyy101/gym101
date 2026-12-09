@@ -18,3 +18,4 @@ tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread"] }
 utoipa = { version = "6.0.0", features = ["chrono", "uuid"] }
 utoipa-axum = "0.3.0"
 uuid = { version = "1.29.3", features = ["serde"] }
+emojis = "0.9.1"

@@ -1,0 +1,135 @@
+info:
+  name: Remove reaction
+  type: http
+  seq: 5
+  tags:
+    - feed
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/feed/:workout_id/reaction"
+  params:
+    - name: workout_id
+      value: 5b7e2c9d-1f3a-4d6b-8e2c-7a9f1b3d5e7c
+      type: path
+      description: Workout id
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: The post without the reaction
+    request:
+      url: "{{baseUrl}}/feed/:workout_id/reaction"
+      method: DELETE
+      params:
+        - name: workout_id
+          value: 5b7e2c9d-1f3a-4d6b-8e2c-7a9f1b3d5e7c
+          type: path
+          description: Workout id
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "author": {
+              "id": "",
+              "username": "daniel_s"
+            },
+            "like_count": 0,
+            "liked": false,
+            "own_reaction": "🔥",
+            "reactions": [
+              {
+                "count": 0,
+                "emoji": "🔥"
+              }
+            ],
+            "workout": {
+              "ended_at": "2026-12-08T18:05:00Z",
+              "exercises": [
+                {
+                  "exercise_id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                  "sets": [
+                    {
+                      "reps": 12,
+                      "weight_kg": 60
+                    },
+                    {
+                      "reps": 10,
+                      "weight_kg": 62.5
+                    },
+                    {
+                      "reps": 8,
+                      "weight_kg": 65
+                    }
+                  ]
+                }
+              ],
+              "name": "Push Day",
+              "started_at": "2026-12-08T17:00:00Z",
+              "template_id": "8c1f2a4e-6b7d-4e3a-9f2b-1d5c7e9a0b3c",
+              "created_at": "",
+              "creator_id": "",
+              "id": "",
+              "updated_at": "",
+              "version": 0
+            }
+          }
+  - name: 401 Response
+    description: Missing or invalid access token
+    request:
+      url: "{{baseUrl}}/feed/:workout_id/reaction"
+      method: DELETE
+      params:
+        - name: workout_id
+          value: 5b7e2c9d-1f3a-4d6b-8e2c-7a9f1b3d5e7c
+          type: path
+          description: Workout id
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 404 Response
+    description: The workout is not in the signed-in user's feed
+    request:
+      url: "{{baseUrl}}/feed/:workout_id/reaction"
+      method: DELETE
+      params:
+        - name: workout_id
+          value: 5b7e2c9d-1f3a-4d6b-8e2c-7a9f1b3d5e7c
+          type: path
+          description: Workout id
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+
+docs: Removes the signed-in user's emoji reaction to a workout in their feed, if there is one.

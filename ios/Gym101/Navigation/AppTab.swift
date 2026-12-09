@@ -12,6 +12,6 @@ struct AppTab: Identifiable {
 extension AppTab {
     /// All tabs, in the order they appear in the tab bar.
     static var all: [AppTab] {
-        [.today, .training, .nutrition, .runs]
+        [.today, .training, .nutrition, .runs, .feed]
     }
 }
