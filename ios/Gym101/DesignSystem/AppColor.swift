@@ -20,6 +20,10 @@ enum AppColor {
     static let onAccent = Color(hex: 0x141113)
     /// Destructive actions such as delete. The system red, so it reads as "delete" like everywhere in iOS.
     static let destructive = Color(uiColor: .systemRed)
+    /// Recovery levels. The system's traffic-light colors, so high, medium, and low read at a glance.
+    static let recoveryHigh = Color(uiColor: .systemGreen)
+    static let recoveryMedium = Color(uiColor: .systemYellow)
+    static let recoveryLow = Color(uiColor: .systemRed)
 }
 
 extension Color {

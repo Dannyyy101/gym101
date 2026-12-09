@@ -12,6 +12,8 @@
 	<string>$(AUTH_PROJECT_ID)</string>
 	<key>AuthGoogleIDPID</key>
 	<string>$(AUTH_GOOGLE_IDP_ID)</string>
+	<key>NSHealthShareUsageDescription</key>
+	<string>gym101 reads your activity, body measurements, heart, sleep, workout, and nutrition data from Apple Health to show it in the app.</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsLocalNetworking</key>

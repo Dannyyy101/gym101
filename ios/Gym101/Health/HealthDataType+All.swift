@@ -1,0 +1,46 @@
+import HealthKit
+
+extension HealthDataType {
+    static let heartRate = quantity(.heartRate, beatsPerMinute)
+    static let restingHeartRate = quantity(.restingHeartRate, beatsPerMinute)
+    static let heartRateVariability = quantity(.heartRateVariabilitySDNN, .secondUnit(with: .milli))
+    static let activeEnergy = quantity(.activeEnergyBurned, .kilocalorie())
+    static let sleep = category(.sleepAnalysis)
+
+    /// Every type the app reads. A new type is one more entry: the app asks for access to it on
+    /// the next launch.
+    static let all: [HealthDataType] = [
+        // Activity
+        .quantity(.stepCount, .count()),
+        activeEnergy,
+        .quantity(.basalEnergyBurned, .kilocalorie()),
+        .quantity(.distanceWalkingRunning, .meter()),
+        .quantity(.appleExerciseTime, .minute()),
+        .quantity(.flightsClimbed, .count()),
+        // Body
+        .quantity(.bodyMass, .gramUnit(with: .kilo)),
+        .quantity(.bodyFatPercentage, .percent()),
+        .quantity(.leanBodyMass, .gramUnit(with: .kilo)),
+        .quantity(.height, .meter()),
+        // Heart
+        heartRate,
+        restingHeartRate,
+        heartRateVariability,
+        .quantity(.walkingHeartRateAverage, beatsPerMinute),
+        .quantity(.vo2Max, HKUnit(from: "ml/kg*min")),
+        // Sleep
+        sleep,
+        // Workouts
+        .workout,
+        // Nutrition
+        .quantity(.dietaryEnergyConsumed, .kilocalorie()),
+        .quantity(.dietaryProtein, .gram()),
+        .quantity(.dietaryCarbohydrates, .gram()),
+        .quantity(.dietaryFatTotal, .gram()),
+        .quantity(.dietaryWater, .literUnit(with: .milli)),
+    ]
+
+    private static var beatsPerMinute: HKUnit {
+        HKUnit.count().unitDivided(by: .minute())
+    }
+}

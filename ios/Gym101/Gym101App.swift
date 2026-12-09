@@ -6,6 +6,7 @@ struct Gym101App: App {
     private let modelContainer: ModelContainer
     @State private var authSession: AuthSession
     @State private var syncCoordinator: SyncCoordinator
+    private let healthStore = HealthStore()
     @Environment(\.scenePhase) private var scenePhase
 
     init() {
@@ -22,8 +23,10 @@ struct Gym101App: App {
             ContentView()
                 .environment(authSession)
                 .environment(syncCoordinator)
+                .environment(\.healthStore, healthStore)
                 .preferredColorScheme(.dark)
                 .tint(AppColor.accent)
+                .task { await healthStore.requestReadAccess() }
         }
         .modelContainer(modelContainer)
         .onChange(of: scenePhase, initial: true) { _, phase in
