@@ -45,8 +45,8 @@ struct TodayRingsCard: View {
         let night = today?.night
         return RingTile(
             title: "Sleep",
-            value: night.map { TimeFormat.clock($0.asleepDuration) } ?? "–",
-            progress: night?.performance ?? 0,
+            value: night.map { "\($0.score)%" } ?? "–",
+            progress: night.map { Double($0.score) / 100 } ?? 0,
             color: AppColor.accentSecondary
         )
     }

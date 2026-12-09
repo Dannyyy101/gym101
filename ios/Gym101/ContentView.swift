@@ -18,8 +18,8 @@ struct ContentView: View {
             selectedPage
 
             AppTabBar(tabs: AppTab.all, selection: $selectedTabID, onReselect: navigation.popToRoot)
+                .padding(.horizontal, 20)
         }
-        .padding(.horizontal, 20)
         .background(AppColor.background.ignoresSafeArea())
         .environment(navigation)
         .onChange(of: selectedTabID) { navigation.popToRoot() }

@@ -19,7 +19,7 @@ extension SleepStage {
         switch self {
         case .awake: AppColor.textMuted
         case .rem: AppColor.accentSecondary
-        case .core, .asleep: AppColor.accent.opacity(0.6)
+        case .core, .asleep: AppColor.accent.opacity(0.4)
         case .deep: AppColor.accent
         case .inBed: AppColor.line
         }

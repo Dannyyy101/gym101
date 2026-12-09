@@ -28,11 +28,11 @@ struct SleepPage: View {
     private func content(_ night: Night) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             ScoreHeader(
-                value: TimeFormat.clock(night.asleepDuration),
-                unit: "asleep",
-                progress: night.performance,
+                value: "\(night.score)%",
+                unit: "sleep score",
+                progress: Double(night.score) / 100,
                 color: AppColor.accentSecondary,
-                caption: "\(Int((night.performance * 100).rounded()))% of the 8 hours your body needs."
+                caption: "\(TimeFormat.words(night.asleepDuration)) asleep of the 8 hours your body needs."
             )
             timesCard(night)
             if night.hasStages {
@@ -46,6 +46,8 @@ struct SleepPage: View {
     private func timesCard(_ night: Night) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             SectionLabel("Last Night")
+            StatRow(label: "Time Asleep", value: TimeFormat.words(night.asleepDuration))
+            RowDivider()
             StatRow(label: "Bedtime", value: TimeFormat.time(night.interval.start))
             RowDivider()
             StatRow(label: "Wake-Up", value: TimeFormat.time(night.interval.end))
