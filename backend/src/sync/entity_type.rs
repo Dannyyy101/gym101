@@ -13,6 +13,7 @@ pub enum EntityType {
     Exercise,
     WorkoutTemplate,
     Workout,
+    FoodEntry,
 }
 
 impl EntityType {
@@ -28,6 +29,7 @@ impl EntityType {
             EntityType::Exercise => ScopeKind::Shared,
             EntityType::WorkoutTemplate => ScopeKind::User,
             EntityType::Workout => ScopeKind::User,
+            EntityType::FoodEntry => ScopeKind::User,
         }
     }
 }

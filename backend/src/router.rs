@@ -6,6 +6,8 @@ use utoipa_axum::routes;
 use crate::categories;
 use crate::error::ApiError;
 use crate::exercises::handlers;
+use crate::food_entries;
+use crate::foods;
 use crate::friendships;
 use crate::health;
 use crate::openapi::ApiDoc;
@@ -42,6 +44,15 @@ pub fn api_router() -> OpenApiRouter<AppState> {
             workout_templates::handlers::get_workout_template,
             workout_templates::handlers::update_workout_template,
             workout_templates::handlers::delete_workout_template
+        ))
+        .routes(routes!(foods::handlers::search_foods))
+        .routes(routes!(foods::handlers::get_food_by_barcode))
+        .routes(routes!(foods::handlers::get_food))
+        .routes(routes!(food_entries::handlers::create_food_entry, food_entries::handlers::list_food_entries))
+        .routes(routes!(
+            food_entries::handlers::get_food_entry,
+            food_entries::handlers::update_food_entry,
+            food_entries::handlers::delete_food_entry
         ))
         .routes(routes!(workouts::handlers::create_workout, workouts::handlers::list_workouts))
         .routes(routes!(

@@ -1,0 +1,110 @@
+info:
+  name: Get food
+  type: http
+  seq: 3
+  tags:
+    - foods
+
+http:
+  method: GET
+  url: "{{baseUrl}}/foods/:id"
+  params:
+    - name: id
+      value: 0f6c3b1e-9a4d-4c7e-8b2a-5d1e7f9a3c6b
+      type: path
+      description: Food id
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: The food
+    request:
+      url: "{{baseUrl}}/foods/:id"
+      method: GET
+      params:
+        - name: id
+          value: 0f6c3b1e-9a4d-4c7e-8b2a-5d1e7f9a3c6b
+          type: path
+          description: Food id
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "barcode": "4001724819950",
+            "brand": "Kölln",
+            "carbohydrates": 61,
+            "energy_kcal": 370,
+            "fat": 7,
+            "fiber": 10.5,
+            "id": "0f6c3b1e-9a4d-4c7e-8b2a-5d1e7f9a3c6b",
+            "image_small_url": null,
+            "image_url": null,
+            "name": "Oat Flakes",
+            "nutrients": {
+              "iron": 0.0046
+            },
+            "protein": 13.5,
+            "quantity": "500 g",
+            "salt": 0.02,
+            "saturated_fat": 1.3,
+            "sugars": 1.4
+          }
+  - name: 401 Response
+    description: Missing or invalid access token
+    request:
+      url: "{{baseUrl}}/foods/:id"
+      method: GET
+      params:
+        - name: id
+          value: 0f6c3b1e-9a4d-4c7e-8b2a-5d1e7f9a3c6b
+          type: path
+          description: Food id
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 404 Response
+    description: Food not found
+    request:
+      url: "{{baseUrl}}/foods/:id"
+      method: GET
+      params:
+        - name: id
+          value: 0f6c3b1e-9a4d-4c7e-8b2a-5d1e7f9a3c6b
+          type: path
+          description: Food id
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+
+docs: Returns one food with all its nutrients.

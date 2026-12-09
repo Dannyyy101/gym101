@@ -39,8 +39,8 @@ struct Gym101App: App {
     private static func makeModelContainer() -> ModelContainer {
         do {
             return try ModelContainer(
-                for: ExerciseRecord.self, WorkoutTemplateRecord.self, WorkoutRecord.self, ActiveWorkoutRecord.self,
-                CategoryRecord.self, SyncState.self, LocalAccount.self
+                for: ExerciseRecord.self, WorkoutTemplateRecord.self, WorkoutRecord.self, FoodEntryRecord.self,
+                ActiveWorkoutRecord.self, CategoryRecord.self, SyncState.self, LocalAccount.self
             )
         } catch {
             fatalError("Failed to open the local database: \(error)")

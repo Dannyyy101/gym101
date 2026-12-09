@@ -1,0 +1,132 @@
+info:
+  name: Search foods
+  type: http
+  seq: 1
+  tags:
+    - foods
+
+http:
+  method: GET
+  url: "{{baseUrl}}/foods"
+  params:
+    - name: query
+      value: oat flakes
+      type: query
+      description: What to look for in the name and brand, at least 2 characters. Tolerates typos.
+    - name: limit
+      value: "1"
+      type: query
+      description: Maximum number of foods to return, 1 to 50. Defaults to 20.
+      disabled: true
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: The matching foods
+    request:
+      url: "{{baseUrl}}/foods"
+      method: GET
+      params:
+        - name: query
+          value: oat flakes
+          type: query
+          description: What to look for in the name and brand, at least 2 characters. Tolerates typos.
+        - name: limit
+          value: "1"
+          type: query
+          description: Maximum number of foods to return, 1 to 50. Defaults to 20.
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          [
+            {
+              "barcode": "",
+              "brand": "",
+              "carbohydrates": 0,
+              "energy_kcal": 0,
+              "fat": 0,
+              "fiber": "",
+              "id": "",
+              "image_small_url": "",
+              "image_url": "",
+              "name": "",
+              "nutrients": {},
+              "protein": 0,
+              "quantity": "",
+              "salt": "",
+              "saturated_fat": "",
+              "sugars": ""
+            }
+          ]
+  - name: 401 Response
+    description: Missing or invalid access token
+    request:
+      url: "{{baseUrl}}/foods"
+      method: GET
+      params:
+        - name: query
+          value: oat flakes
+          type: query
+          description: What to look for in the name and brand, at least 2 characters. Tolerates typos.
+        - name: limit
+          value: "1"
+          type: query
+          description: Maximum number of foods to return, 1 to 50. Defaults to 20.
+          disabled: true
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 422 Response
+    description: Invalid parameters
+    request:
+      url: "{{baseUrl}}/foods"
+      method: GET
+      params:
+        - name: query
+          value: oat flakes
+          type: query
+          description: What to look for in the name and brand, at least 2 characters. Tolerates typos.
+        - name: limit
+          value: "1"
+          type: query
+          description: Maximum number of foods to return, 1 to 50. Defaults to 20.
+          disabled: true
+    response:
+      status: 422
+      statusText: Unprocessable Entity
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+
+docs: |-
+  Returns the foods whose name or brand matches the query, most similar first. Tolerates typos.
+  Not paginated: refine the query instead.

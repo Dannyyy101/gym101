@@ -24,6 +24,10 @@ enum AppColor {
     static let recoveryHigh = Color(uiColor: .systemGreen)
     static let recoveryMedium = Color(uiColor: .systemYellow)
     static let recoveryLow = Color(uiColor: .systemRed)
+    /// Macronutrients. System colors, so the three rings of a day tell apart at a glance.
+    static let carbohydrates = Color(uiColor: .systemBlue)
+    static let protein = Color(uiColor: .systemGreen)
+    static let fat = Color(uiColor: .systemOrange)
 }
 
 extension Color {

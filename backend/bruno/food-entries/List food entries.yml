@@ -1,0 +1,173 @@
+info:
+  name: List food entries
+  type: http
+  seq: 1
+  tags:
+    - food-entries
+
+http:
+  method: GET
+  url: "{{baseUrl}}/food-entries"
+  params:
+    - name: from
+      value: 2026-12-09T00:00:00Z
+      type: query
+      description: Only entries eaten at or after this time.
+    - name: to
+      value: 2026-12-10T00:00:00Z
+      type: query
+      description: Only entries eaten before this time.
+    - name: limit
+      value: "1"
+      type: query
+      description: Maximum number of items to return, 1 to 100. Defaults to 50.
+      disabled: true
+    - name: cursor
+      value: ""
+      type: query
+      description: "`next_cursor` of the previous page. Omit it for the first page."
+      disabled: true
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: One page of food entries
+    request:
+      url: "{{baseUrl}}/food-entries"
+      method: GET
+      params:
+        - name: from
+          value: 2026-12-09T00:00:00Z
+          type: query
+          description: Only entries eaten at or after this time.
+        - name: to
+          value: 2026-12-10T00:00:00Z
+          type: query
+          description: Only entries eaten before this time.
+        - name: limit
+          value: "1"
+          type: query
+          description: Maximum number of items to return, 1 to 100. Defaults to 50.
+          disabled: true
+        - name: cursor
+          value: ""
+          type: query
+          description: "`next_cursor` of the previous page. Omit it for the first page."
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "items": [
+              {
+                "amount_grams": 80,
+                "carbohydrates": 48.8,
+                "eaten_at": "2026-12-09T07:45:00Z",
+                "energy_kcal": 296,
+                "fat": 5.6,
+                "fiber": 8.4,
+                "food_id": "0f6c3b1e-9a4d-4c7e-8b2a-5d1e7f9a3c6b",
+                "name": "Oat Flakes",
+                "protein": 10.8,
+                "salt": 0.02,
+                "saturated_fat": 1,
+                "sugars": 1.1,
+                "created_at": "",
+                "creator_id": "",
+                "id": "",
+                "updated_at": "",
+                "version": 0
+              }
+            ],
+            "next_cursor": "",
+            "total": 0
+          }
+  - name: 401 Response
+    description: Missing or invalid access token
+    request:
+      url: "{{baseUrl}}/food-entries"
+      method: GET
+      params:
+        - name: from
+          value: 2026-12-09T00:00:00Z
+          type: query
+          description: Only entries eaten at or after this time.
+        - name: to
+          value: 2026-12-10T00:00:00Z
+          type: query
+          description: Only entries eaten before this time.
+        - name: limit
+          value: "1"
+          type: query
+          description: Maximum number of items to return, 1 to 100. Defaults to 50.
+          disabled: true
+        - name: cursor
+          value: ""
+          type: query
+          description: "`next_cursor` of the previous page. Omit it for the first page."
+          disabled: true
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 422 Response
+    description: Invalid parameters
+    request:
+      url: "{{baseUrl}}/food-entries"
+      method: GET
+      params:
+        - name: from
+          value: 2026-12-09T00:00:00Z
+          type: query
+          description: Only entries eaten at or after this time.
+        - name: to
+          value: 2026-12-10T00:00:00Z
+          type: query
+          description: Only entries eaten before this time.
+        - name: limit
+          value: "1"
+          type: query
+          description: Maximum number of items to return, 1 to 100. Defaults to 50.
+          disabled: true
+        - name: cursor
+          value: ""
+          type: query
+          description: "`next_cursor` of the previous page. Omit it for the first page."
+          disabled: true
+    response:
+      status: 422
+      statusText: Unprocessable Entity
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+
+docs: |-
+  Returns one page of the signed-in user's tracked foods, earliest first. `from` and `to`
+  limit them to a time range, e.g. one day in the user's time zone.

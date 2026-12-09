@@ -1,0 +1,196 @@
+info:
+  name: Create food entry
+  type: http
+  seq: 2
+  tags:
+    - food-entries
+
+http:
+  method: POST
+  url: "{{baseUrl}}/food-entries"
+  body:
+    type: json
+    data: |-
+      {
+        "amount_grams": 80,
+        "carbohydrates": 48.8,
+        "eaten_at": "2026-12-09T07:45:00Z",
+        "energy_kcal": 296,
+        "fat": 5.6,
+        "fiber": 8.4,
+        "food_id": "0f6c3b1e-9a4d-4c7e-8b2a-5d1e7f9a3c6b",
+        "id": "7d2a9c4e-3b1f-4e8a-9c6d-2f5b8e1a4c7d",
+        "name": "Oat Flakes",
+        "protein": 10.8,
+        "salt": 0.02,
+        "saturated_fat": 1,
+        "sugars": 1.1
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 201 Response
+    description: Food entry created
+    request:
+      url: "{{baseUrl}}/food-entries"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "amount_grams": 80,
+            "carbohydrates": 48.8,
+            "eaten_at": "2026-12-09T07:45:00Z",
+            "energy_kcal": 296,
+            "fat": 5.6,
+            "fiber": 8.4,
+            "food_id": "0f6c3b1e-9a4d-4c7e-8b2a-5d1e7f9a3c6b",
+            "id": "7d2a9c4e-3b1f-4e8a-9c6d-2f5b8e1a4c7d",
+            "name": "Oat Flakes",
+            "protein": 10.8,
+            "salt": 0.02,
+            "saturated_fat": 1,
+            "sugars": 1.1
+          }
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "amount_grams": 80,
+            "carbohydrates": 48.8,
+            "eaten_at": "2026-12-09T07:45:00Z",
+            "energy_kcal": 296,
+            "fat": 5.6,
+            "fiber": 8.4,
+            "food_id": "0f6c3b1e-9a4d-4c7e-8b2a-5d1e7f9a3c6b",
+            "name": "Oat Flakes",
+            "protein": 10.8,
+            "salt": 0.02,
+            "saturated_fat": 1,
+            "sugars": 1.1,
+            "created_at": "",
+            "creator_id": "",
+            "id": "",
+            "updated_at": "",
+            "version": 0
+          }
+  - name: 401 Response
+    description: Missing or invalid access token
+    request:
+      url: "{{baseUrl}}/food-entries"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "amount_grams": 80,
+            "carbohydrates": 48.8,
+            "eaten_at": "2026-12-09T07:45:00Z",
+            "energy_kcal": 296,
+            "fat": 5.6,
+            "fiber": 8.4,
+            "food_id": "0f6c3b1e-9a4d-4c7e-8b2a-5d1e7f9a3c6b",
+            "id": "7d2a9c4e-3b1f-4e8a-9c6d-2f5b8e1a4c7d",
+            "name": "Oat Flakes",
+            "protein": 10.8,
+            "salt": 0.02,
+            "saturated_fat": 1,
+            "sugars": 1.1
+          }
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 409 Response
+    description: The id is already used, also by a deleted entry
+    request:
+      url: "{{baseUrl}}/food-entries"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "amount_grams": 80,
+            "carbohydrates": 48.8,
+            "eaten_at": "2026-12-09T07:45:00Z",
+            "energy_kcal": 296,
+            "fat": 5.6,
+            "fiber": 8.4,
+            "food_id": "0f6c3b1e-9a4d-4c7e-8b2a-5d1e7f9a3c6b",
+            "id": "7d2a9c4e-3b1f-4e8a-9c6d-2f5b8e1a4c7d",
+            "name": "Oat Flakes",
+            "protein": 10.8,
+            "salt": 0.02,
+            "saturated_fat": 1,
+            "sugars": 1.1
+          }
+    response:
+      status: 409
+      statusText: Conflict
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 422 Response
+    description: Invalid food entry
+    request:
+      url: "{{baseUrl}}/food-entries"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "amount_grams": 80,
+            "carbohydrates": 48.8,
+            "eaten_at": "2026-12-09T07:45:00Z",
+            "energy_kcal": 296,
+            "fat": 5.6,
+            "fiber": 8.4,
+            "food_id": "0f6c3b1e-9a4d-4c7e-8b2a-5d1e7f9a3c6b",
+            "id": "7d2a9c4e-3b1f-4e8a-9c6d-2f5b8e1a4c7d",
+            "name": "Oat Flakes",
+            "protein": 10.8,
+            "salt": 0.02,
+            "saturated_fat": 1,
+            "sugars": 1.1
+          }
+    response:
+      status: 422
+      statusText: Unprocessable Entity
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+
+docs: Stores a tracked food with an id generated by the client. Only its creator sees it.

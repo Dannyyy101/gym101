@@ -8,8 +8,8 @@ extension View {
         let container: ModelContainer
         do {
             container = try ModelContainer(
-                for: ExerciseRecord.self, WorkoutTemplateRecord.self, WorkoutRecord.self, ActiveWorkoutRecord.self,
-                CategoryRecord.self, SyncState.self, LocalAccount.self,
+                for: ExerciseRecord.self, WorkoutTemplateRecord.self, WorkoutRecord.self, FoodEntryRecord.self,
+                ActiveWorkoutRecord.self, CategoryRecord.self, SyncState.self, LocalAccount.self,
                 configurations: ModelConfiguration(isStoredInMemoryOnly: true)
             )
         } catch {

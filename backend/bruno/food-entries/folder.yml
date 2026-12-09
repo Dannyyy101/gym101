@@ -1,0 +1,6 @@
+info:
+  name: food-entries
+  type: folder
+
+request:
+  auth: inherit

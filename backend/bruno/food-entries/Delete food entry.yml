@@ -1,0 +1,87 @@
+info:
+  name: Delete food entry
+  type: http
+  seq: 5
+  tags:
+    - food-entries
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/food-entries/:id"
+  params:
+    - name: id
+      value: 7d2a9c4e-3b1f-4e8a-9c6d-2f5b8e1a4c7d
+      type: path
+      description: Food entry id
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 204 Response
+    description: Food entry deleted
+    request:
+      url: "{{baseUrl}}/food-entries/:id"
+      method: DELETE
+      params:
+        - name: id
+          value: 7d2a9c4e-3b1f-4e8a-9c6d-2f5b8e1a4c7d
+          type: path
+          description: Food entry id
+    response:
+      status: 204
+      statusText: No Content
+      body:
+        type: text
+        data: ""
+  - name: 401 Response
+    description: Missing or invalid access token
+    request:
+      url: "{{baseUrl}}/food-entries/:id"
+      method: DELETE
+      params:
+        - name: id
+          value: 7d2a9c4e-3b1f-4e8a-9c6d-2f5b8e1a4c7d
+          type: path
+          description: Food entry id
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 404 Response
+    description: Food entry not found
+    request:
+      url: "{{baseUrl}}/food-entries/:id"
+      method: DELETE
+      params:
+        - name: id
+          value: 7d2a9c4e-3b1f-4e8a-9c6d-2f5b8e1a4c7d
+          type: path
+          description: Food entry id
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+
+docs: Deletes a tracked food. Other devices learn about it through the change feed.

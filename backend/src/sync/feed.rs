@@ -9,6 +9,7 @@ use super::params::ChangesRequest;
 use super::registry;
 use super::scope::ScopeKind;
 use crate::exercises::model::Exercise;
+use crate::food_entries::model::FoodEntry;
 use crate::workout_templates::model::WorkoutTemplate;
 use crate::workouts::model::Workout;
 
@@ -35,6 +36,10 @@ pub struct FeedItem {
     #[schema(nullable = false)]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub workout: Option<Workout>,
+    /// The tracked food, if `entity_type` is `food_entry` and it isn't deleted.
+    #[schema(nullable = false)]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub food_entry: Option<FoodEntry>,
 }
 
 /// One batch of the changes the user can see, in version order.
@@ -100,6 +105,7 @@ fn known_items(rows: Vec<ChangeRow>) -> Vec<FeedItem> {
                 exercise: None,
                 workout_template: None,
                 workout: None,
+                food_entry: None,
             })
         })
         .collect()
