@@ -10,8 +10,9 @@ final class HealthSummaryModel {
     private(set) var hasLoaded = false
     @ObservationIgnored private let logger = Logger(subsystem: "com.gym101.Gym101", category: "Health")
 
+    /// The day the Today page shows: until the user woke up, the day before (decision 0058).
     var today: DaySummary? {
-        summaries.last
+        ShownDay.today(in: summaries, at: .now)
     }
 
     /// Reads Apple Health anew. A failed read keeps what was shown before.

@@ -1,7 +1,7 @@
 # 0039: Start page with recovery, strain, and sleep
 
 - **Date:** 2026-12-09
-- **Status:** Accepted
+- **Status:** Accepted. Extended by [0058](0058-today-switches-after-waking-up.md) (which day Today shows)
 - **Builds on:** [0038](0038-reading-apple-health-in-the-app.md) (reading Apple Health)
 
 ## Context
