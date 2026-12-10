@@ -8,12 +8,12 @@ struct FoodSearchRow: View {
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(food.name)
-                    .font(.system(size: 15, weight: .semibold))
+                    .font(AppFont.bodyStrong)
                     .foregroundStyle(AppColor.text)
                     .lineLimit(2)
                 if let detail {
                     Text(detail)
-                        .font(.system(size: 12))
+                        .font(AppFont.caption)
                         .foregroundStyle(AppColor.textMuted)
                         .lineLimit(1)
                 }
@@ -21,10 +21,10 @@ struct FoodSearchRow: View {
             Spacer(minLength: 8)
             VStack(alignment: .trailing, spacing: 2) {
                 Text(AmountFormat.whole(food.energyKcal))
-                    .font(.system(size: 15, weight: .semibold).monospacedDigit())
+                    .font(AppFont.bodyStrong.monospacedDigit())
                     .foregroundStyle(AppColor.text)
                 Text("kcal / 100 g")
-                    .font(.system(size: 12))
+                    .font(AppFont.caption)
                     .foregroundStyle(AppColor.textMuted)
             }
         }

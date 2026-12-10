@@ -22,10 +22,10 @@ struct StressCard: View {
     private var header: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text("Today's Stress")
-                .font(.system(size: 17, weight: .semibold))
+                .font(AppFont.headline)
                 .foregroundStyle(AppColor.text)
             Text(stress.map { "Last updated at \(TimeFormat.time($0.updatedAt))" } ?? "No data yet")
-                .font(.system(size: 12))
+                .font(AppFont.caption)
                 .foregroundStyle(AppColor.textMuted)
         }
     }

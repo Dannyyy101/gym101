@@ -12,13 +12,13 @@ struct RingTile: View {
         VStack(spacing: 10) {
             ScoreRing(progress: progress, color: color, lineWidth: 7) {
                 Text(value)
-                    .font(.system(size: 18, weight: .bold).monospacedDigit())
+                    .font(AppFont.displayMedium.monospacedDigit())
                     .foregroundStyle(AppColor.text)
                     .minimumScaleFactor(0.6)
                     .lineLimit(1)
-                    .padding(.horizontal, 10)
+                    .padding(.horizontal, 8)
             }
-            .frame(width: 84, height: 84)
+            .frame(width: 100, height: 100)
             SectionLabel(title)
         }
         .frame(maxWidth: .infinity)

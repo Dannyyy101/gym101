@@ -57,7 +57,6 @@ struct AddFriendSheet: View {
         .padding(.horizontal, 14)
         .frame(height: 44)
         .background(AppColor.surface, in: Capsule())
-        .overlay(Capsule().stroke(AppColor.line, lineWidth: 1))
     }
 
     private var isShowingError: Binding<Bool> {

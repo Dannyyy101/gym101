@@ -7,7 +7,7 @@ struct TrainingPage: View {
     var body: some View {
         TabNavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 14) {
+                VStack(alignment: .leading, spacing: 20) {
                     TemplateShelf()
                         .padding(.bottom, 14)
                     NavigationLink(value: ExerciseListRoute()) {
@@ -32,15 +32,15 @@ struct TrainingPage: View {
             VStack(alignment: .leading, spacing: 4) {
                 SectionLabel("Library")
                 Text("Exercises")
-                    .font(.system(size: 20, weight: .bold))
+                    .font(AppFont.displaySmall)
                     .foregroundStyle(AppColor.text)
                 Text(exercises.count == 1 ? "1 exercise" : "\(exercises.count) exercises")
-                    .font(.system(size: 14))
+                    .font(AppFont.subheadline)
                     .foregroundStyle(AppColor.textMuted)
             }
             Spacer()
             Image(systemName: "chevron.right")
-                .font(.system(size: 15, weight: .semibold))
+                .font(AppFont.iconSmall)
                 .foregroundStyle(AppColor.textMuted)
         }
         .card()

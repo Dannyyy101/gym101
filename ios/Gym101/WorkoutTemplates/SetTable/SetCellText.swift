@@ -8,11 +8,11 @@ struct SetCellText: View {
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 4) {
             Text(value ?? "–")
-                .font(.system(size: 17, weight: .semibold))
+                .font(AppFont.headline)
                 .foregroundStyle(value == nil ? AppColor.textMuted : AppColor.text)
             if let unit, value != nil {
                 Text(unit)
-                    .font(.system(size: 15))
+                    .font(AppFont.body)
                     .foregroundStyle(AppColor.textMuted)
             }
         }

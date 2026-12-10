@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Small rounded label with a thin border.
+/// Small rounded label on a filled capsule.
 struct Pill: View {
     let text: String
 
@@ -10,10 +10,10 @@ struct Pill: View {
 
     var body: some View {
         Text(text)
-            .font(.system(size: 12, weight: .semibold))
+            .font(AppFont.captionStrong)
             .foregroundStyle(AppColor.textMuted)
             .padding(.horizontal, 10)
             .padding(.vertical, 4)
-            .overlay(Capsule().stroke(AppColor.line, lineWidth: 1))
+            .background(AppColor.surface, in: Capsule())
     }
 }

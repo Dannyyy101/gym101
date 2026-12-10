@@ -13,7 +13,7 @@ struct FeedPostCard: View {
         VStack(alignment: .leading, spacing: 14) {
             FeedPostHeader(author: post.author, endedAt: post.workout.value1.endedAt)
             Text(post.workout.value1.name)
-                .font(.system(size: 20, weight: .bold))
+                .font(AppFont.displaySmall)
                 .foregroundStyle(AppColor.text)
             FeedWorkoutStats(totals: FeedWorkoutTotals(post.workout))
             if !post.workout.value1.exercises.isEmpty {

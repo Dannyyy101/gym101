@@ -21,10 +21,10 @@ struct HeartRateZoneBars: View {
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 1) {
                 Text(zone.name)
-                    .font(.system(size: 14, weight: .semibold))
+                    .font(AppFont.subheadlineStrong)
                     .foregroundStyle(AppColor.text)
                 Text(zone.range)
-                    .font(.system(size: 11))
+                    .font(AppFont.caption2)
                     .foregroundStyle(AppColor.textMuted)
             }
             .frame(width: 70, alignment: .leading)
@@ -38,7 +38,7 @@ struct HeartRateZoneBars: View {
             }
             .frame(height: 8)
             Text(TimeFormat.words(minutes * 60))
-                .font(.system(size: 14, weight: .medium).monospacedDigit())
+                .font(AppFont.subheadlineStrong.monospacedDigit())
                 .foregroundStyle(AppColor.text)
                 .frame(width: 60, alignment: .trailing)
         }

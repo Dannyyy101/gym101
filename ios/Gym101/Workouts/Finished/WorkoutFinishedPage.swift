@@ -37,13 +37,13 @@ struct WorkoutFinishedPage: View {
     private var header: some View {
         VStack(spacing: 10) {
             Image(systemName: "checkmark.circle.fill")
-                .font(.system(size: 64))
+                .font(AppFont.iconHero)
                 .foregroundStyle(AppColor.recoveryHigh)
             Text("Workout complete")
-                .font(.system(size: 26, weight: .bold))
+                .font(AppFont.displayMedium)
                 .foregroundStyle(AppColor.text)
             Text("\(workout.name) was saved.")
-                .font(.system(size: 15))
+                .font(AppFont.body)
                 .foregroundStyle(AppColor.textMuted)
         }
         .padding(.top, 24)
@@ -71,7 +71,7 @@ struct WorkoutFinishedPage: View {
         VStack(alignment: .leading, spacing: 4) {
             SectionLabel(label)
             Text(value)
-                .font(.system(size: 17, weight: .bold))
+                .font(AppFont.displayMedium)
                 .foregroundStyle(AppColor.text)
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
@@ -92,7 +92,7 @@ struct WorkoutFinishedPage: View {
                     Text(entry.sets.count == 1 ? "1 set" : "\(entry.sets.count) sets")
                         .foregroundStyle(AppColor.textMuted)
                 }
-                .font(.system(size: 15))
+                .font(AppFont.body)
                 .card()
             }
         }

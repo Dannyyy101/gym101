@@ -36,10 +36,10 @@ struct WelcomePage: View {
     private var intro: some View {
         VStack(spacing: 10) {
             Text("Welcome to Gym101")
-                .font(.system(size: 34, weight: .bold))
+                .font(AppFont.displayLarge)
                 .foregroundStyle(AppColor.text)
             Text("Pick a username so your friends can find you. You can't change it later.")
-                .font(.system(size: 15))
+                .font(AppFont.body)
                 .foregroundStyle(AppColor.textMuted)
                 .multilineTextAlignment(.center)
         }
@@ -50,7 +50,7 @@ struct WelcomePage: View {
             SectionLabel("Username")
             HStack(spacing: 2) {
                 Text("@")
-                    .font(.system(size: 15))
+                    .font(AppFont.body)
                     .foregroundStyle(AppColor.textMuted)
                 FormTextField(placeholder: "username", text: $username)
                     .textInputAutocapitalization(.never)
@@ -60,7 +60,7 @@ struct WelcomePage: View {
                     .onSubmit(save)
             }
             Text(errorMessage ?? "3 to 20 characters: letters, digits and underscores.")
-                .font(.system(size: 12))
+                .font(AppFont.caption)
                 .foregroundStyle(errorMessage == nil ? AppColor.textMuted : AppColor.destructive)
         }
         .card()

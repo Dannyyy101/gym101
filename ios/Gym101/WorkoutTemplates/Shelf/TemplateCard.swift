@@ -29,22 +29,21 @@ struct TemplateCard: View {
     private var content: some View {
         VStack(alignment: .leading, spacing: 4) {
             Image(systemName: "figure.strengthtraining.traditional")
-                .font(.system(size: 24, weight: .semibold))
+                .font(AppFont.iconLarge)
                 .foregroundStyle(AppColor.accent)
             Spacer(minLength: 0)
             Text(template.name)
-                .font(.system(size: 19, weight: .bold))
+                .font(AppFont.displaySmall)
                 .foregroundStyle(AppColor.text)
                 .lineLimit(1)
             Text(template.summary)
-                .font(.system(size: 14))
+                .font(AppFont.subheadline)
                 .foregroundStyle(AppColor.textMuted)
                 .lineLimit(1)
         }
         .padding(18)
         .frame(width: 230, height: 180, alignment: .leading)
         .background(background)
-        .overlay(shape.stroke(AppColor.line, lineWidth: 1))
         .contentShape(shape)
     }
 
@@ -71,7 +70,7 @@ struct TemplateCard: View {
             Button("Delete Template", systemImage: "trash", role: .destructive) { isConfirmingDelete = true }
         } label: {
             Image(systemName: "ellipsis")
-                .font(.system(size: 15, weight: .semibold))
+                .font(AppFont.iconSmall)
                 .foregroundStyle(AppColor.textMuted)
                 .frame(width: 34, height: 34)
                 .background(AppColor.line, in: Circle())

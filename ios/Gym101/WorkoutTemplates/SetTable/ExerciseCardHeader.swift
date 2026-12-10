@@ -12,16 +12,16 @@ struct ExerciseCardHeader<Accessory: View>: View {
     var body: some View {
         HStack(spacing: 14) {
             Image(systemName: "dumbbell.fill")
-                .font(.system(size: 20))
+                .font(AppFont.iconMedium)
                 .foregroundStyle(AppColor.accent)
                 .frame(width: 52, height: 52)
                 .background(AppColor.line, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
             VStack(alignment: .leading, spacing: 3) {
                 Text(name)
-                    .font(.system(size: 17, weight: .semibold))
+                    .font(AppFont.headline)
                     .foregroundStyle(AppColor.text)
                 Text(subtitle)
-                    .font(.system(size: 14))
+                    .font(AppFont.subheadline)
                     .foregroundStyle(AppColor.textMuted)
             }
             Spacer(minLength: 0)

@@ -10,7 +10,7 @@ struct SectionLabel: View {
 
     var body: some View {
         Text(text.uppercased())
-            .font(.system(size: 11, weight: .semibold))
+            .font(AppFont.caption2Strong)
             .tracking(0.66)
             .foregroundStyle(AppColor.textMuted)
     }

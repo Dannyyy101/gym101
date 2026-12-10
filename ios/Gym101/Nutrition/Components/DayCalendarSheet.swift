@@ -22,12 +22,11 @@ struct DayCalendarSheet: View {
                 dismiss()
             }
             .buttonStyle(.plain)
-            .font(.system(size: 15, weight: .semibold))
+            .font(AppFont.bodyStrong)
             .foregroundStyle(AppColor.text)
             .padding(.horizontal, 18)
             .padding(.vertical, 9)
-            .background(AppColor.background, in: Capsule())
-            .overlay(Capsule().stroke(AppColor.line, lineWidth: 1))
+            .background(AppColor.surface, in: Capsule())
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(.horizontal, 16)
@@ -41,7 +40,7 @@ struct DayCalendarSheet: View {
     private var header: some View {
         HStack {
             Text(grid.title)
-                .font(.system(size: 20, weight: .bold))
+                .font(AppFont.displaySmall)
                 .foregroundStyle(AppColor.text)
             Spacer()
             HStack(spacing: 8) {
@@ -59,7 +58,7 @@ struct DayCalendarSheet: View {
         HStack(spacing: 6) {
             ForEach(Array(grid.weekdaySymbols.enumerated()), id: \.offset) { _, symbol in
                 Text(symbol)
-                    .font(.system(size: 12))
+                    .font(AppFont.caption)
                     .foregroundStyle(AppColor.textMuted)
                     .frame(maxWidth: .infinity)
             }

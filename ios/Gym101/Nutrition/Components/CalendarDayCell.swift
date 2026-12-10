@@ -15,7 +15,7 @@ struct CalendarDayCell: View {
         Button(action: action) {
             VStack(spacing: 3) {
                 Text("\(Calendar.current.component(.day, from: day))")
-                    .font(.system(size: 15, weight: isSelected ? .bold : .regular).monospacedDigit())
+                    .font((isSelected ? AppFont.bodyStrong : AppFont.body).monospacedDigit())
                 Circle()
                     .fill(hasEntries ? dotColor : .clear)
                     .frame(width: 4, height: 4)
@@ -39,8 +39,8 @@ struct CalendarDayCell: View {
         isSelected ? AppColor.onAccent : AppColor.carbohydrates
     }
 
+    /// Only today has an outline, so it stands out among the other days.
     private var borderColor: Color {
-        if isFuture { return .clear }
-        return isToday ? AppColor.accent : AppColor.line
+        isToday ? AppColor.accent : .clear
     }
 }

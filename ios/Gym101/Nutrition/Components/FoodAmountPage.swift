@@ -36,7 +36,7 @@ struct FoodAmountPage: View {
                 preview
                 if saveFailed {
                     Text("Saving failed. Try again.")
-                        .font(.system(size: 13))
+                        .font(AppFont.subheadline)
                         .foregroundStyle(AppColor.destructive)
                 }
                 Button("Add", action: save)
@@ -60,7 +60,7 @@ struct FoodAmountPage: View {
             }
             HStack {
                 Text("Amount")
-                    .font(.system(size: 15))
+                    .font(AppFont.body)
                     .foregroundStyle(AppColor.textMuted)
                 Spacer()
                 FormTextField(placeholder: "100", text: $amountText)
@@ -68,18 +68,18 @@ struct FoodAmountPage: View {
                     .multilineTextAlignment(.trailing)
                     .frame(width: 90)
                 Text(unit == .grams ? "g" : "×")
-                    .font(.system(size: 15))
+                    .font(AppFont.body)
                     .foregroundStyle(AppColor.textMuted)
             }
             if unit == .serving, let amount {
                 Text("= \(AmountFormat.grams(amount))")
-                    .font(.system(size: 12))
+                    .font(AppFont.caption)
                     .foregroundStyle(AppColor.textMuted)
                     .frame(maxWidth: .infinity, alignment: .trailing)
             }
             RowDivider()
             DatePicker("Time", selection: $eatenAt, displayedComponents: .hourAndMinute)
-                .font(.system(size: 15))
+                .font(AppFont.body)
                 .foregroundStyle(AppColor.textMuted)
         }
         .card()

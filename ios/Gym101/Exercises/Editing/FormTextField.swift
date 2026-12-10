@@ -13,7 +13,7 @@ struct FormTextField: View {
             prompt: Text(placeholder).foregroundStyle(AppColor.textMuted),
             axis: isMultiline ? .vertical : .horizontal
         )
-        .font(.system(size: 15))
+        .font(AppFont.body)
         .foregroundStyle(AppColor.text)
         .lineLimit(isMultiline ? 3...8 : 1...1)
     }

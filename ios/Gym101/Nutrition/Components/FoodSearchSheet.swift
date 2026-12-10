@@ -52,7 +52,7 @@ struct FoodSearchSheet: View {
                 .submitLabel(.search)
             Button { isScannerShown = true } label: {
                 Image(systemName: "barcode.viewfinder")
-                    .font(.system(size: 20))
+                    .font(AppFont.iconMedium)
                     .foregroundStyle(AppColor.text)
             }
             .accessibilityLabel("Scan barcode")
@@ -60,7 +60,6 @@ struct FoodSearchSheet: View {
         .padding(.horizontal, 14)
         .frame(height: 44)
         .background(AppColor.surface, in: Capsule())
-        .overlay(Capsule().stroke(AppColor.line, lineWidth: 1))
     }
 
     /// Searches after the user paused typing. A newer query cancels this task.

@@ -12,11 +12,11 @@ struct LiftComparisonCard: View {
                 .frame(height: 160)
                 .accessibilityHidden(true)
             Text(comparison.sentence)
-                .font(.system(size: 22, weight: .bold))
+                .font(AppFont.displayMedium)
                 .foregroundStyle(AppColor.text)
                 .multilineTextAlignment(.center)
             Text("A \(comparison.object.singular) weighs about \(Int(comparison.object.weightKg)) kg.")
-                .font(.system(size: 14))
+                .font(AppFont.subheadline)
                 .foregroundStyle(AppColor.textMuted)
                 .multilineTextAlignment(.center)
         }

@@ -5,11 +5,11 @@ struct FriendsLinkCard: View {
     var body: some View {
         HStack(spacing: 12) {
             Text("Friends")
-                .font(.system(size: 15, weight: .semibold))
+                .font(AppFont.bodyStrong)
                 .foregroundStyle(AppColor.text)
             Spacer()
             Image(systemName: "chevron.right")
-                .font(.system(size: 15, weight: .semibold))
+                .font(AppFont.iconSmall)
                 .foregroundStyle(AppColor.textMuted)
         }
         .card()

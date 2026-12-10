@@ -10,11 +10,11 @@ struct ExerciseDetailPage: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 20) {
                 header
                 if let details = exercise.details {
                     Text(details)
-                        .font(.system(size: 15))
+                        .font(AppFont.body)
                         .foregroundStyle(AppColor.textMuted)
                 }
                 bodyPartsCard
@@ -59,7 +59,7 @@ struct ExerciseDetailPage: View {
                 .frame(height: 300)
             if exercise.bodyParts.isEmpty {
                 Text("No body parts set.")
-                    .font(.system(size: 14))
+                    .font(AppFont.subheadline)
                     .foregroundStyle(AppColor.textMuted)
             } else {
                 bodyPartRows
@@ -77,7 +77,7 @@ struct ExerciseDetailPage: View {
                 }
                 HStack {
                     Text(BodyPart.displayName(of: load.bodyPart))
-                        .font(.system(size: 14))
+                        .font(AppFont.subheadline)
                         .foregroundStyle(AppColor.text)
                     Spacer()
                     IntensityDots(intensity: load.intensity)
@@ -91,7 +91,7 @@ struct ExerciseDetailPage: View {
         VStack(alignment: .leading, spacing: 10) {
             SectionLabel("Instructions")
             Text(instructions)
-                .font(.system(size: 15))
+                .font(AppFont.body)
                 .foregroundStyle(AppColor.text)
         }
         .card()

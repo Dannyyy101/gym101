@@ -46,7 +46,7 @@ struct FoodSearchResults: View {
 
     private func message(_ text: String) -> some View {
         Text(text)
-            .font(.system(size: 15))
+            .font(AppFont.body)
             .foregroundStyle(AppColor.textMuted)
             .multilineTextAlignment(.center)
             .frame(maxWidth: .infinity)

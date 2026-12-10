@@ -38,7 +38,7 @@ struct UserSearchRow: View {
 
     private func status(_ text: String) -> some View {
         Text(text)
-            .font(.system(size: 13))
+            .font(AppFont.subheadline)
             .foregroundStyle(AppColor.textMuted)
     }
 }

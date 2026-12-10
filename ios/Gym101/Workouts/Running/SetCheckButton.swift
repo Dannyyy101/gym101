@@ -9,7 +9,7 @@ struct SetCheckButton: View {
     var body: some View {
         Button(action: action) {
             Image(systemName: "checkmark")
-                .font(.system(size: 15, weight: .bold))
+                .font(AppFont.iconSmall)
                 .foregroundStyle(isCompleted ? AppColor.onAccent : AppColor.textMuted)
                 .frame(width: SetTableLayout.numberWidth, height: SetTableLayout.numberWidth)
                 .background(isCompleted ? AppColor.accent : AppColor.line, in: Circle())

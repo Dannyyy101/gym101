@@ -21,5 +21,9 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
+	<key>UIAppFonts</key>
+	<array>
+		<string>InterDisplay-ExtraBold.ttf</string>
+	</array>
 </dict>
 </plist>

@@ -8,7 +8,7 @@ struct CaloriesCard: View {
         HStack(spacing: 16) {
             ScoreRing(progress: energyKcal / NutritionGoals.calories, color: AppColor.accent, lineWidth: 7) {
                 Text("\(Int((energyKcal / NutritionGoals.calories * 100).rounded()))%")
-                    .font(.system(size: 18, weight: .bold).monospacedDigit())
+                    .font(AppFont.displaySmall.monospacedDigit())
                     .foregroundStyle(AppColor.text)
                     .minimumScaleFactor(0.6)
                     .lineLimit(1)
@@ -19,14 +19,14 @@ struct CaloriesCard: View {
                 SectionLabel("Calories")
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
                     Text(AmountFormat.whole(energyKcal))
-                        .font(.system(size: 28, weight: .bold).monospacedDigit())
+                        .font(AppFont.displayLarge.monospacedDigit())
                         .foregroundStyle(AppColor.text)
                     Text("of \(AmountFormat.whole(NutritionGoals.calories)) kcal")
-                        .font(.system(size: 13, weight: .medium))
+                        .font(AppFont.subheadlineStrong)
                         .foregroundStyle(AppColor.textMuted)
                 }
                 Text(remainingText)
-                    .font(.system(size: 13))
+                    .font(AppFont.subheadline)
                     .foregroundStyle(AppColor.textMuted)
             }
             Spacer(minLength: 0)

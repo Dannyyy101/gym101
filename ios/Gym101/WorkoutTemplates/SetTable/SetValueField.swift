@@ -25,12 +25,12 @@ struct SetValueField<Format: ParseableFormatStyle>: View where Format.FormatOutp
                 .focused($isFocused)
                 .keyboardType(keyboard)
                 .multilineTextAlignment(.center)
-                .font(.system(size: 17, weight: .semibold))
+                .font(AppFont.headline)
                 .foregroundStyle(AppColor.text)
                 .fixedSize()
             if let unit {
                 Text(unit)
-                    .font(.system(size: 15))
+                    .font(AppFont.body)
                     .foregroundStyle(AppColor.textMuted)
             }
         }

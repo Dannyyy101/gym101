@@ -26,7 +26,7 @@ struct SleepPage: View {
     }
 
     private func content(_ night: Night) -> some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 20) {
             ScoreHeader(
                 value: "\(night.score)%",
                 unit: "sleep score",

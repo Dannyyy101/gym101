@@ -10,10 +10,10 @@ struct SetNumberBadge: View {
     var body: some View {
         VStack(spacing: -2) {
             Text("\(number)")
-                .font(.system(size: 15, weight: .semibold))
+                .font(AppFont.bodyStrong)
             if let side {
                 Text(SetSide.shortName(of: side))
-                    .font(.system(size: 10, weight: .bold))
+                    .font(AppFont.caption2Strong)
                     .foregroundStyle(AppColor.accent)
             }
         }

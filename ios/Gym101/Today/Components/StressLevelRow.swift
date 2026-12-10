@@ -14,16 +14,16 @@ struct StressLevelRow: View {
     var body: some View {
         HStack(spacing: 12) {
             Text(level.title)
-                .font(.system(size: 15, weight: .semibold))
+                .font(AppFont.bodyStrong)
                 .foregroundStyle(AppColor.text)
                 .frame(width: 72, alignment: .leading)
             ProgressBar(progress: share, color: level.color)
             Text("\(Int((share * 100).rounded()))%")
-                .font(.system(size: 15, weight: .semibold).monospacedDigit())
+                .font(AppFont.bodyStrong.monospacedDigit())
                 .foregroundStyle(AppColor.text)
                 .frame(width: 44, alignment: .trailing)
             Text(TimeFormat.clock(duration))
-                .font(.system(size: 15).monospacedDigit())
+                .font(AppFont.body.monospacedDigit())
                 .foregroundStyle(AppColor.textMuted)
                 .frame(width: 52, alignment: .trailing)
         }

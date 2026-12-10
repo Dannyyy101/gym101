@@ -9,16 +9,16 @@ struct StatRow: View {
     var body: some View {
         HStack(alignment: .firstTextBaseline) {
             Text(label)
-                .font(.system(size: 15))
+                .font(AppFont.body)
                 .foregroundStyle(AppColor.textMuted)
             Spacer()
             VStack(alignment: .trailing, spacing: 2) {
                 Text(value)
-                    .font(.system(size: 17, weight: .semibold).monospacedDigit())
+                    .font(AppFont.headline.monospacedDigit())
                     .foregroundStyle(AppColor.text)
                 if let detail {
                     Text(detail)
-                        .font(.system(size: 12))
+                        .font(AppFont.caption)
                         .foregroundStyle(AppColor.textMuted)
                 }
             }

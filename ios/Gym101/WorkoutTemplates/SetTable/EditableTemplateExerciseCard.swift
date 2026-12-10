@@ -42,7 +42,7 @@ struct EditableTemplateExerciseCard: View {
             Button("Remove Exercise", systemImage: "trash", role: .destructive, action: onRemove)
         } label: {
             Image(systemName: "ellipsis")
-                .font(.system(size: 17, weight: .semibold))
+                .font(AppFont.icon)
                 .foregroundStyle(AppColor.textMuted)
                 .frame(width: 36, height: 36)
                 .background(AppColor.line, in: Circle())
@@ -55,7 +55,7 @@ struct EditableTemplateExerciseCard: View {
             entry.addSet()
         } label: {
             Label("Add Set", systemImage: "plus")
-                .font(.system(size: 15, weight: .semibold))
+                .font(AppFont.bodyStrong)
                 .foregroundStyle(AppColor.accent)
                 .frame(maxWidth: .infinity, minHeight: 44)
                 .contentShape(Rectangle())

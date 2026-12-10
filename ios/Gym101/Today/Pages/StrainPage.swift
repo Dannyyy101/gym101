@@ -26,7 +26,7 @@ struct StrainPage: View {
     }
 
     private func content(_ today: DaySummary) -> some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 20) {
             ScoreHeader(
                 value: today.strain.score.formatted(.number.precision(.fractionLength(1))),
                 unit: "of 21",

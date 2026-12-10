@@ -9,10 +9,10 @@ struct DayButton: View {
         Button(action: action) {
             HStack(spacing: 6) {
                 Text(DayTitle.of(day))
-                    .font(.system(size: 17, weight: .semibold))
+                    .font(AppFont.headline)
                     .foregroundStyle(AppColor.text)
                 Image(systemName: "chevron.down")
-                    .font(.system(size: 13, weight: .semibold))
+                    .font(AppFont.subheadlineStrong)
                     .foregroundStyle(AppColor.textMuted)
             }
             .contentShape(Rectangle())

@@ -28,7 +28,7 @@ struct RecoveryPage: View {
     }
 
     private func content(_ recovery: Recovery) -> some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 20) {
             ScoreHeader(
                 value: "\(recovery.score)%",
                 unit: "recovered",

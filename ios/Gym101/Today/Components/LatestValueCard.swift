@@ -11,18 +11,18 @@ struct LatestValueCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Label(title, systemImage: systemImage)
-                .font(.system(size: 13, weight: .semibold))
+                .font(AppFont.subheadlineStrong)
                 .foregroundStyle(AppColor.textMuted)
             HStack(alignment: .firstTextBaseline, spacing: 4) {
                 Text(value)
-                    .font(.system(size: 28, weight: .bold).monospacedDigit())
+                    .font(AppFont.displayLarge.monospacedDigit())
                     .foregroundStyle(AppColor.text)
                 Text(unit)
-                    .font(.system(size: 15, weight: .medium))
+                    .font(AppFont.bodyStrong)
                     .foregroundStyle(AppColor.textMuted)
             }
             Text(updatedAt.map { "Updated: \(TimeFormat.time($0))" } ?? "No data")
-                .font(.system(size: 12))
+                .font(AppFont.caption)
                 .foregroundStyle(AppColor.textMuted)
         }
         .card()

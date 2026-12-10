@@ -7,10 +7,10 @@ struct WorkoutTemplateRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 3) {
             Text(template.name)
-                .font(.system(size: 15, weight: .semibold))
+                .font(AppFont.bodyStrong)
                 .foregroundStyle(AppColor.text)
             Text(template.summary)
-                .font(.system(size: 13))
+                .font(AppFont.subheadline)
                 .foregroundStyle(AppColor.textMuted)
         }
         .padding(.vertical, 10)

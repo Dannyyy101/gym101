@@ -36,7 +36,7 @@ struct FeedPostActions: View {
                     .foregroundStyle(AppColor.textMuted)
                     .monospacedDigit()
             }
-            .font(.system(size: 17, weight: .semibold))
+            .font(AppFont.icon)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -59,7 +59,7 @@ struct FeedPostActions: View {
             }
         } label: {
             Image(systemName: "face.smiling")
-                .font(.system(size: 17, weight: .semibold))
+                .font(AppFont.icon)
                 .foregroundStyle(AppColor.text)
                 .frame(width: 32, height: 32)
                 .contentShape(Rectangle())

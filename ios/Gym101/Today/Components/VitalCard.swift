@@ -21,18 +21,18 @@ struct VitalCard: View {
 
     private var header: some View {
         Label(reading.vital.title, systemImage: reading.vital.systemImage)
-            .font(.system(size: 13, weight: .semibold))
+            .font(AppFont.subheadlineStrong)
             .foregroundStyle(AppColor.textMuted)
     }
 
     private var value: some View {
         HStack(alignment: .firstTextBaseline, spacing: 4) {
             Text(valueText)
-                .font(.system(size: 24, weight: .bold).monospacedDigit())
+                .font(AppFont.displayMedium.monospacedDigit())
                 .foregroundStyle(AppColor.text)
             if let unit = reading.vital.unit, reading.value != nil {
                 Text(unit)
-                    .font(.system(size: 13, weight: .medium))
+                    .font(AppFont.subheadlineStrong)
                     .foregroundStyle(AppColor.textMuted)
             }
         }
@@ -47,7 +47,7 @@ struct VitalCard: View {
             }
             Text(statusText)
         }
-        .font(.system(size: 13, weight: .semibold))
+        .font(AppFont.subheadlineStrong)
         .foregroundStyle(reading.status?.color ?? AppColor.textMuted)
         .lineLimit(1)
     }

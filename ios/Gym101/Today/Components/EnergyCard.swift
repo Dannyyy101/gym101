@@ -8,11 +8,11 @@ struct EnergyCard: View {
     var body: some View {
         HStack(spacing: 12) {
             Image(systemName: "bolt.fill")
-                .font(.system(size: 18))
+                .font(AppFont.iconMedium)
                 .foregroundStyle(color)
             SegmentedBar(progress: Double(energy ?? 0) / 100, color: color)
             Text(energy.map { "\($0)%" } ?? "–")
-                .font(.system(size: 17, weight: .semibold).monospacedDigit())
+                .font(AppFont.headline.monospacedDigit())
                 .foregroundStyle(AppColor.text)
         }
         .card()

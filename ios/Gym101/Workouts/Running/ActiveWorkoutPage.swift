@@ -36,7 +36,7 @@ struct ActiveWorkoutPage: View {
 
     private var cards: some View {
         ScrollView {
-            VStack(spacing: 14) {
+            VStack(spacing: 20) {
                 ForEach(workout.exercises.indices, id: \.self) { index in
                     let exerciseID = workout.exercises[index].exerciseID
                     ActiveExerciseCard(

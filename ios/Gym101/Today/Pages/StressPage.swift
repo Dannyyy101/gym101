@@ -28,7 +28,7 @@ struct StressPage: View {
     }
 
     private func content(_ today: DaySummary, _ stress: Stress) -> some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 20) {
             StressGauge(score: stress.current, levelTitle: stress.level.title)
                 .frame(maxWidth: .infinity)
             latestValues(today, stress)

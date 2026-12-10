@@ -22,7 +22,7 @@ struct FeedExerciseList: View {
             Text(exercise.sets.count == 1 ? "1 set" : "\(exercise.sets.count) sets")
                 .foregroundStyle(AppColor.textMuted)
         }
-        .font(.system(size: 15))
+        .font(AppFont.body)
     }
 
     private func name(of exercise: Components.Schemas.WorkoutExercise) -> String {

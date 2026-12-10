@@ -44,7 +44,7 @@ struct ActiveExerciseCard: View {
             entry.addSet()
         } label: {
             Label("Add Set", systemImage: "plus")
-                .font(.system(size: 15, weight: .semibold))
+                .font(AppFont.bodyStrong)
                 .foregroundStyle(AppColor.accent)
                 .frame(maxWidth: .infinity, minHeight: 44)
                 .contentShape(Rectangle())

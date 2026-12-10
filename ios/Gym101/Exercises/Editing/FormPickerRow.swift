@@ -9,7 +9,7 @@ struct FormPickerRow<Value: Hashable, Options: View>: View {
     var body: some View {
         HStack {
             Text(title)
-                .font(.system(size: 15))
+                .font(AppFont.body)
                 .foregroundStyle(AppColor.text)
             Spacer()
             Picker(title, selection: $selection, content: options)

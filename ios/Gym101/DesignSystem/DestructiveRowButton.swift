@@ -9,7 +9,7 @@ struct DestructiveRowButton: View {
     var body: some View {
         Button(role: .destructive, action: action) {
             Text(title)
-                .font(.system(size: 15, weight: .semibold))
+                .font(AppFont.bodyStrong)
                 .foregroundStyle(AppColor.destructive)
                 .frame(maxWidth: .infinity)
                 .card()

@@ -18,7 +18,7 @@ struct IntensityPicker: View {
             intensity = level
         } label: {
             Text("\(level)")
-                .font(.system(size: 11, weight: .bold))
+                .font(AppFont.caption2Strong)
                 .foregroundStyle(isFilled ? AppColor.onAccent : AppColor.textMuted)
                 .frame(width: 24, height: 24)
                 .background(isFilled ? AppColor.accent : AppColor.line, in: RoundedRectangle(cornerRadius: 6, style: .continuous))

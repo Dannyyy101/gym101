@@ -9,11 +9,10 @@ struct IconButton: View {
     var body: some View {
         Button(action: action) {
             Image(systemName: systemImage)
-                .font(.system(size: 17, weight: .semibold))
+                .font(AppFont.icon)
                 .foregroundStyle(AppColor.text)
                 .frame(width: 44, height: 44)
                 .background(AppColor.surface, in: Circle())
-                .overlay(Circle().stroke(AppColor.line, lineWidth: 1))
         }
         .buttonStyle(.plain)
         .accessibilityLabel(accessibilityLabel)

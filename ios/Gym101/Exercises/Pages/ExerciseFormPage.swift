@@ -21,7 +21,7 @@ struct ExerciseFormPage: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 14) {
+                VStack(spacing: 20) {
                     detailsCard
                     setupCard
                     bodyPartsCard
@@ -78,7 +78,7 @@ struct ExerciseFormPage: View {
             }
             RowDivider()
             Toggle("Track Each Side Separately", isOn: $draft.unilateral)
-                .font(.system(size: 15))
+                .font(AppFont.body)
                 .foregroundStyle(AppColor.text)
                 .tint(AppColor.accent)
         }
@@ -89,7 +89,7 @@ struct ExerciseFormPage: View {
     private var categoryRow: some View {
         if categories.isEmpty {
             Text("Categories load with the next sync.")
-                .font(.system(size: 15))
+                .font(AppFont.body)
                 .foregroundStyle(AppColor.textMuted)
         } else {
             FormPickerRow(title: "Category", selection: $draft.categoryID) {
@@ -104,7 +104,7 @@ struct ExerciseFormPage: View {
         VStack(alignment: .leading, spacing: 12) {
             SectionLabel("Body Parts")
             Text("Tap a muscle to add it, then set how strongly it's worked.")
-                .font(.system(size: 13))
+                .font(AppFont.subheadline)
                 .foregroundStyle(AppColor.textMuted)
             BodyMapView(intensities: draft.intensities, selectedBodyPart: selectedBodyPart, onTap: tapBodyPart)
                 .frame(maxWidth: .infinity)

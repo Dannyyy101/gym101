@@ -28,7 +28,7 @@ struct BarcodeScannerSheet: View {
 
     private var unavailable: some View {
         Text("The camera isn't available. Allow camera access for gym101 in Settings.")
-            .font(.system(size: 15))
+            .font(AppFont.body)
             .foregroundStyle(AppColor.textMuted)
             .multilineTextAlignment(.center)
             .padding(40)
@@ -42,12 +42,11 @@ struct BarcodeScannerSheet: View {
                 .padding(24)
         } else if let message {
             Text(message)
-                .font(.system(size: 15, weight: .semibold))
+                .font(AppFont.bodyStrong)
                 .foregroundStyle(AppColor.text)
                 .padding(.horizontal, 20)
                 .padding(.vertical, 12)
                 .background(AppColor.surface, in: Capsule())
-                .overlay(Capsule().stroke(AppColor.line, lineWidth: 1))
                 .padding(.bottom, 40)
         }
     }

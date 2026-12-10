@@ -7,7 +7,7 @@ struct FoodTimelineRow: View {
     var body: some View {
         HStack(spacing: 12) {
             Text(entry.eatenAt.formatted(date: .omitted, time: .shortened))
-                .font(.system(size: 12).monospacedDigit())
+                .font(AppFont.caption.monospacedDigit())
                 .foregroundStyle(AppColor.textMuted)
                 .frame(width: 52, alignment: .leading)
             Circle()
@@ -15,16 +15,16 @@ struct FoodTimelineRow: View {
                 .frame(width: 8, height: 8)
             VStack(alignment: .leading, spacing: 2) {
                 Text(entry.name)
-                    .font(.system(size: 15, weight: .semibold))
+                    .font(AppFont.bodyStrong)
                     .foregroundStyle(AppColor.text)
                     .lineLimit(1)
                 Text(AmountFormat.grams(entry.amountGrams))
-                    .font(.system(size: 12))
+                    .font(AppFont.caption)
                     .foregroundStyle(AppColor.textMuted)
             }
             Spacer(minLength: 8)
             Text("\(AmountFormat.whole(entry.energyKcal)) kcal")
-                .font(.system(size: 15, weight: .semibold).monospacedDigit())
+                .font(AppFont.bodyStrong.monospacedDigit())
                 .foregroundStyle(AppColor.text)
         }
         .accessibilityElement(children: .combine)

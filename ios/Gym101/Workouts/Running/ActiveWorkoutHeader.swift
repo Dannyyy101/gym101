@@ -13,12 +13,12 @@ struct ActiveWorkoutHeader: View {
             VStack(alignment: .leading, spacing: 2) {
                 TimelineView(.periodic(from: startedAt, by: 1)) { context in
                     Text(ElapsedTimeFormat.format(from: startedAt, to: context.date))
-                        .font(.system(size: 40, weight: .bold))
+                        .font(AppFont.displayLarge)
                         .monospacedDigit()
                         .foregroundStyle(AppColor.text)
                 }
                 Text(name)
-                    .font(.system(size: 17, weight: .semibold))
+                    .font(AppFont.headline)
                     .foregroundStyle(AppColor.textMuted)
                     .lineLimit(1)
             }
@@ -34,7 +34,7 @@ struct ActiveWorkoutHeader: View {
     private var finishButton: some View {
         Button(action: onFinish) {
             Text("Finish")
-                .font(.system(size: 17, weight: .bold))
+                .font(AppFont.headline)
                 .foregroundStyle(AppColor.accent)
                 .padding(.horizontal, 22)
                 .frame(height: 44)
@@ -48,11 +48,10 @@ struct ActiveWorkoutHeader: View {
             Button("Discard Workout", systemImage: "trash", role: .destructive, action: onDiscard)
         } label: {
             Image(systemName: "ellipsis")
-                .font(.system(size: 17, weight: .semibold))
+                .font(AppFont.icon)
                 .foregroundStyle(AppColor.text)
                 .frame(width: 44, height: 44)
                 .background(AppColor.surface, in: Circle())
-                .overlay(Circle().stroke(AppColor.line, lineWidth: 1))
         }
         .accessibilityLabel("More")
     }

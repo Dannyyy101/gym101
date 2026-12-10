@@ -8,7 +8,7 @@ struct FoodTimelineCard: View {
         VStack(spacing: 12) {
             if entries.isEmpty {
                 Text("Nothing tracked on this day")
-                    .font(.system(size: 15))
+                    .font(AppFont.body)
                     .foregroundStyle(AppColor.textMuted)
                     .frame(maxWidth: .infinity, alignment: .leading)
             } else {

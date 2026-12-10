@@ -34,7 +34,7 @@ struct AppTabBar: View {
                     .stroke(style: StrokeStyle(lineWidth: 2 * 22 / 24, lineCap: .round, lineJoin: .round))
                     .frame(width: 22, height: 22)
                 Text(tab.title)
-                    .font(.system(size: 11, weight: isSelected ? .semibold : .medium))
+                    .font(isSelected ? AppFont.caption2Strong : AppFont.caption2)
             }
             .foregroundStyle(isSelected ? AppColor.accent : AppColor.textMuted)
             .frame(maxWidth: .infinity)

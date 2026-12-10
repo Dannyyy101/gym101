@@ -6,7 +6,7 @@ struct UsernameText: View {
 
     var body: some View {
         Text("@\(username)")
-            .font(.system(size: 15, weight: .semibold))
+            .font(AppFont.bodyStrong)
             .foregroundStyle(AppColor.text)
             .lineLimit(1)
     }

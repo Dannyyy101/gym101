@@ -19,21 +19,21 @@ struct RestTimerBar: View {
     private func bar(remaining: Int) -> some View {
         HStack(spacing: 14) {
             Image(systemName: "timer")
-                .font(.system(size: 20, weight: .semibold))
+                .font(AppFont.iconMedium)
                 .foregroundStyle(AppColor.accent)
             VStack(alignment: .leading, spacing: 2) {
                 Text(exerciseName)
-                    .font(.system(size: 15, weight: .semibold))
+                    .font(AppFont.bodyStrong)
                     .foregroundStyle(AppColor.text)
                     .lineLimit(1)
                 Text(SetValueFormat.duration(remaining))
-                    .font(.system(size: 22, weight: .bold))
+                    .font(AppFont.displayMedium)
                     .monospacedDigit()
                     .foregroundStyle(AppColor.text)
             }
             Spacer(minLength: 0)
             Button("Skip", action: onSkip)
-                .font(.system(size: 15, weight: .semibold))
+                .font(AppFont.bodyStrong)
                 .foregroundStyle(AppColor.text)
                 .padding(.horizontal, 18)
                 .frame(height: 40)
@@ -43,7 +43,6 @@ struct RestTimerBar: View {
         .padding(.horizontal, 18)
         .padding(.vertical, 12)
         .background(AppColor.surface, in: Capsule())
-        .overlay(Capsule().stroke(AppColor.line, lineWidth: 1))
         .padding(.horizontal, 20)
         .padding(.bottom, 8)
         .accessibilityElement(children: .combine)

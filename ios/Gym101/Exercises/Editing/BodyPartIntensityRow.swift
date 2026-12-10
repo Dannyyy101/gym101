@@ -10,13 +10,13 @@ struct BodyPartIntensityRow: View {
     var body: some View {
         HStack(spacing: 10) {
             Text(BodyPart.displayName(of: bodyPart))
-                .font(.system(size: 15, weight: isSelected ? .semibold : .regular))
+                .font(isSelected ? AppFont.bodyStrong : AppFont.body)
                 .foregroundStyle(isSelected ? AppColor.accent : AppColor.text)
             Spacer()
             IntensityPicker(intensity: $intensity)
             Button(action: onRemove) {
                 Image(systemName: "xmark")
-                    .font(.system(size: 12, weight: .semibold))
+                    .font(AppFont.captionStrong)
                     .foregroundStyle(AppColor.textMuted)
                     .frame(width: 28, height: 28)
             }

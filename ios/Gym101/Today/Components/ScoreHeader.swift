@@ -14,16 +14,16 @@ struct ScoreHeader: View {
             ScoreRing(progress: progress, color: color, lineWidth: 14) {
                 VStack(spacing: 2) {
                     Text(value)
-                        .font(.system(size: 40, weight: .bold).monospacedDigit())
+                        .font(AppFont.hero.monospacedDigit())
                         .foregroundStyle(AppColor.text)
                     Text(unit)
-                        .font(.system(size: 13, weight: .medium))
+                        .font(AppFont.subheadlineStrong)
                         .foregroundStyle(AppColor.textMuted)
                 }
             }
-            .frame(width: 180, height: 180)
+            .frame(width: 200, height: 200)
             Text(caption)
-                .font(.system(size: 15))
+                .font(AppFont.body)
                 .foregroundStyle(AppColor.textMuted)
                 .multilineTextAlignment(.center)
         }

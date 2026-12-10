@@ -19,13 +19,12 @@ struct ProfileAvatar: View {
             image.resizable().scaledToFill()
         } placeholder: {
             Image(systemName: "person.fill")
-                .font(.system(size: 17, weight: .semibold))
+                .font(AppFont.icon)
                 .foregroundStyle(AppColor.textMuted)
         }
         .frame(width: 36, height: 36)
         .background(AppColor.surface)
         .clipShape(Circle())
-        .overlay(Circle().stroke(AppColor.line, lineWidth: 1))
         .accessibilityLabel("Profile")
     }
 }

@@ -26,7 +26,7 @@ struct TemplateShelf: View {
     private var header: some View {
         HStack(spacing: 10) {
             Text("Templates")
-                .font(.system(size: 22, weight: .bold))
+                .font(AppFont.displayMedium)
                 .foregroundStyle(AppColor.text)
             Spacer()
             Menu {
@@ -68,12 +68,12 @@ struct TemplateShelf: View {
         } label: {
             HStack(spacing: 14) {
                 Image(systemName: "plus")
-                    .font(.system(size: 20, weight: .semibold))
+                    .font(AppFont.iconMedium)
                     .foregroundStyle(AppColor.accent)
                     .frame(width: 52, height: 52)
                     .background(AppColor.line, in: Circle())
                 Text("No templates yet. Tap to create one.")
-                    .font(.system(size: 15))
+                    .font(AppFont.body)
                     .foregroundStyle(AppColor.textMuted)
             }
             .padding(18)
@@ -89,10 +89,9 @@ struct TemplateShelf: View {
 
     private func circleLabel(systemImage: String) -> some View {
         Image(systemName: systemImage)
-            .font(.system(size: 17, weight: .semibold))
+            .font(AppFont.icon)
             .foregroundStyle(AppColor.text)
             .frame(width: 44, height: 44)
             .background(AppColor.surface, in: Circle())
-            .overlay(Circle().stroke(AppColor.line, lineWidth: 1))
     }
 }

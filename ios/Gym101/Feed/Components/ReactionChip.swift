@@ -12,15 +12,14 @@ struct ReactionChip: View {
             HStack(spacing: 4) {
                 Text(reaction.emoji)
                 Text("\(reaction.count)")
-                    .font(.system(size: 13, weight: .semibold))
+                    .font(AppFont.subheadlineStrong)
                     .foregroundStyle(isOwn ? AppColor.text : AppColor.textMuted)
                     .monospacedDigit()
             }
-            .font(.system(size: 15))
+            .font(AppFont.body)
             .padding(.horizontal, 10)
             .padding(.vertical, 5)
-            .background(isOwn ? AppColor.line : .clear, in: Capsule())
-            .overlay(Capsule().stroke(isOwn ? AppColor.textMuted : AppColor.line, lineWidth: 1))
+            .background(isOwn ? AppColor.line : AppColor.background, in: Capsule())
         }
         .buttonStyle(.plain)
         .accessibilityLabel("\(reaction.emoji), \(reaction.count)")

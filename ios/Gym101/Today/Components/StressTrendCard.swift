@@ -24,13 +24,13 @@ struct StressTrendCard: View {
         HStack {
             VStack(alignment: .leading, spacing: 8) {
                 Label(title, systemImage: systemImage)
-                    .font(.system(size: 13, weight: .semibold))
+                    .font(AppFont.subheadlineStrong)
                     .foregroundStyle(AppColor.textMuted)
                 Text(score.map(String.init) ?? "–")
-                    .font(.system(size: 32, weight: .bold).monospacedDigit())
+                    .font(AppFont.displayLarge.monospacedDigit())
                     .foregroundStyle(AppColor.text)
                 Text(score.map { StressLevel(score: $0).title } ?? "No data")
-                    .font(.system(size: 15, weight: .semibold))
+                    .font(AppFont.bodyStrong)
                     .foregroundStyle(score.map { StressLevel(score: $0).color } ?? AppColor.textMuted)
             }
             Spacer()

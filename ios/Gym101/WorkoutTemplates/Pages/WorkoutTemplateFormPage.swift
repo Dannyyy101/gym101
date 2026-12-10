@@ -22,7 +22,7 @@ struct WorkoutTemplateFormPage: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 14) {
+                VStack(spacing: 20) {
                     nameCard
                     ForEach($draft.exercises) { $entry in
                         EditableTemplateExerciseCard(
@@ -77,7 +77,7 @@ struct WorkoutTemplateFormPage: View {
             isPickingExercise = true
         } label: {
             Label("Add Exercise", systemImage: "plus")
-                .font(.system(size: 15, weight: .semibold))
+                .font(AppFont.bodyStrong)
                 .foregroundStyle(AppColor.accent)
                 .frame(maxWidth: .infinity)
                 .card()

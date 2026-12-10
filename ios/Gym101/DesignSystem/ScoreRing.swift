@@ -26,7 +26,7 @@ struct ScoreRing<Content: View>: View {
 #Preview {
     ScoreRing(progress: 0.72, color: AppColor.accent) {
         Text("72%")
-            .font(.system(size: 20, weight: .bold))
+            .font(AppFont.displaySmall)
             .foregroundStyle(AppColor.text)
     }
     .frame(width: 96, height: 96)

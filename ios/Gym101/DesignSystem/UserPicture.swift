@@ -11,13 +11,12 @@ struct UserPicture: View {
             image.resizable().scaledToFill()
         } placeholder: {
             Text(username.prefix(1).uppercased())
-                .font(.system(size: 15, weight: .bold))
+                .font(AppFont.bodyStrong)
                 .foregroundStyle(AppColor.text)
         }
         .frame(width: 36, height: 36)
-        .background(AppColor.background)
+        .background(AppColor.line)
         .clipShape(Circle())
-        .overlay(Circle().stroke(AppColor.line, lineWidth: 1))
         .accessibilityHidden(true)
     }
 }

@@ -8,16 +8,16 @@ struct WorkoutRow: View {
         HStack(alignment: .firstTextBaseline) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(workout.activityType.name)
-                    .font(.system(size: 15, weight: .semibold))
+                    .font(AppFont.bodyStrong)
                     .foregroundStyle(AppColor.text)
                 Text("\(TimeFormat.time(workout.interval.start)) · \(TimeFormat.words(workout.interval.duration))")
-                    .font(.system(size: 13))
+                    .font(AppFont.subheadline)
                     .foregroundStyle(AppColor.textMuted)
             }
             Spacer()
             if let energy = workout.activeEnergy {
                 Text("\(Int(energy.rounded())) kcal")
-                    .font(.system(size: 15, weight: .medium).monospacedDigit())
+                    .font(AppFont.bodyStrong.monospacedDigit())
                     .foregroundStyle(AppColor.text)
             }
         }

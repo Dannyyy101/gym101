@@ -11,7 +11,7 @@ struct FeedPostHeader: View {
             VStack(alignment: .leading, spacing: 2) {
                 UsernameText(username: author.username)
                 Text(endedAt, format: .relative(presentation: .named))
-                    .font(.system(size: 13))
+                    .font(AppFont.subheadline)
                     .foregroundStyle(AppColor.textMuted)
             }
         }

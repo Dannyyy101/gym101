@@ -16,7 +16,7 @@ struct FeedWorkoutStats: View {
         VStack(alignment: .leading, spacing: 4) {
             SectionLabel(label)
             Text(value)
-                .font(.system(size: 17, weight: .bold))
+                .font(AppFont.displaySmall)
                 .foregroundStyle(AppColor.text)
                 .lineLimit(1)
         }

@@ -36,17 +36,17 @@ struct WorkoutTemplateDetailPage: View {
     private var header: some View {
         VStack(spacing: 10) {
             Image(systemName: "figure.strengthtraining.traditional")
-                .font(.system(size: 28, weight: .semibold))
+                .font(AppFont.iconLarge)
                 .foregroundStyle(AppColor.accent)
                 .frame(width: 68, height: 68)
                 .overlay(Circle().stroke(AppColor.accent.opacity(0.6), style: StrokeStyle(lineWidth: 2, dash: [5, 5])))
                 .padding(.bottom, 4)
             Text(template.name)
-                .font(.system(size: 30, weight: .bold))
+                .font(AppFont.displayLarge)
                 .foregroundStyle(AppColor.text)
                 .multilineTextAlignment(.center)
             Text(template.summary)
-                .font(.system(size: 17, weight: .semibold))
+                .font(AppFont.headline)
                 .foregroundStyle(AppColor.textMuted)
         }
         .frame(maxWidth: .infinity)
@@ -63,7 +63,7 @@ struct WorkoutTemplateDetailPage: View {
             routineTitle
             if template.exercises.isEmpty {
                 Text("No exercises yet. Tap Edit to add some.")
-                    .font(.system(size: 15))
+                    .font(AppFont.body)
                     .foregroundStyle(AppColor.textMuted)
                     .card()
             }
@@ -80,19 +80,18 @@ struct WorkoutTemplateDetailPage: View {
     private var routineTitle: some View {
         HStack {
             Text("Routine")
-                .font(.system(size: 22, weight: .bold))
+                .font(AppFont.displayMedium)
                 .foregroundStyle(AppColor.text)
             Spacer()
             Button {
                 isEditing = true
             } label: {
                 Label("Edit", systemImage: "pencil")
-                    .font(.system(size: 15, weight: .semibold))
+                    .font(AppFont.bodyStrong)
                     .foregroundStyle(AppColor.text)
                     .padding(.horizontal, 16)
                     .padding(.vertical, 10)
                     .background(AppColor.surface, in: Capsule())
-                    .overlay(Capsule().stroke(AppColor.line, lineWidth: 1))
             }
             .buttonStyle(.plain)
         }

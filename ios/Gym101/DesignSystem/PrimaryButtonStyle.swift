@@ -6,7 +6,7 @@ struct PrimaryButtonStyle: ButtonStyle {
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.system(size: 15, weight: .bold))
+            .font(AppFont.bodyStrong)
             .foregroundStyle(AppColor.onAccent)
             .frame(maxWidth: .infinity)
             .frame(height: 48)

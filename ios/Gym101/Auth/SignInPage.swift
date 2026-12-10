@@ -28,10 +28,10 @@ struct SignInPage: View {
     private var intro: some View {
         VStack(spacing: 10) {
             Text("Gym101")
-                .font(.system(size: 34, weight: .bold))
+                .font(AppFont.displayLarge)
                 .foregroundStyle(AppColor.text)
             Text("Log every set, even without reception.")
-                .font(.system(size: 15))
+                .font(AppFont.body)
                 .foregroundStyle(AppColor.textMuted)
                 .multilineTextAlignment(.center)
         }

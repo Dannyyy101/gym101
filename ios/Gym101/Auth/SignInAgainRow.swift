@@ -14,10 +14,10 @@ struct SignInAgainRow: View {
         } label: {
             VStack(alignment: .leading, spacing: 3) {
                 Text("Sign In Again")
-                    .font(.system(size: 15, weight: .semibold))
+                    .font(AppFont.bodyStrong)
                     .foregroundStyle(AppColor.accent)
                 Text("Your session has expired. Sign in to sync your changes.")
-                    .font(.system(size: 13))
+                    .font(AppFont.subheadline)
                     .foregroundStyle(AppColor.textMuted)
             }
             .padding(.vertical, 10)
