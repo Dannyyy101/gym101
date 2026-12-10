@@ -15,6 +15,9 @@ final class ActiveWorkoutRecord {
     var restEndsAt: Date?
     /// The exercise whose set started the rest timer.
     var restExerciseID: UUID?
+    /// When the workout was last changed on this device or on Apple Watch, `nil` until it is first
+    /// exchanged with Apple Watch. The later change wins (decision 0061).
+    var changedAt: Date?
 
     init(id: UUID, templateID: UUID?, name: String, startedAt: Date, exercises: [ActiveExerciseValue]) {
         self.id = id

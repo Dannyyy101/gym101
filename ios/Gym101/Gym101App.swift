@@ -8,6 +8,9 @@ struct Gym101App: App {
     @State private var syncCoordinator: SyncCoordinator
     private let healthStore = HealthStore()
     private let notificationRouter = NotificationRouter()
+    private let trainingLink = TrainingLink()
+    private let phoneTrainingSync: PhoneTrainingSync
+    private let watchCatalogPublisher: WatchCatalogPublisher
     @Environment(\.scenePhase) private var scenePhase
 
     init() {
@@ -15,10 +18,21 @@ struct Gym101App: App {
         modelContainer = container
         let authSession = AuthSession(modelContainer: container)
         _authSession = State(initialValue: authSession)
-        _syncCoordinator = State(initialValue: SyncCoordinator(modelContainer: container, authSession: authSession))
+        let syncCoordinator = SyncCoordinator(modelContainer: container, authSession: authSession)
+        _syncCoordinator = State(initialValue: syncCoordinator)
+        phoneTrainingSync = PhoneTrainingSync(link: trainingLink, modelContainer: container, syncCoordinator: syncCoordinator)
+        watchCatalogPublisher = WatchCatalogPublisher(link: trainingLink, modelContainer: container)
         notificationRouter.activate()
         NavigationBarStyle.apply()
         observeSleep()
+        connectWatch()
+    }
+
+    /// Exchanges templates and the running workout with Apple Watch (decision 0061).
+    private func connectWatch() {
+        phoneTrainingSync.start()
+        watchCatalogPublisher.start()
+        trainingLink.activate()
     }
 
     /// Announces the night in the morning, once its sleep data arrives (decision 0059).
@@ -30,10 +44,12 @@ struct Gym101App: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .reportsTrainingToWatch()
                 .environment(authSession)
                 .environment(syncCoordinator)
                 .environment(\.healthStore, healthStore)
                 .environment(\.notificationRouter, notificationRouter)
+                .environment(\.phoneTrainingSync, phoneTrainingSync)
                 .tint(AppColor.accent)
                 .task { await healthStore.requestReadAccess() }
                 .task { await NotificationPermission().request() }

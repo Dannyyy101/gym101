@@ -4,18 +4,14 @@
 <dict>
 	<key>APIBaseURL</key>
 	<string>$(API_BASE_URL)</string>
-	<key>AuthIssuer</key>
-	<string>$(AUTH_ISSUER)</string>
 	<key>AuthClientID</key>
 	<string>$(AUTH_CLIENT_ID)</string>
-	<key>AuthProjectID</key>
-	<string>$(AUTH_PROJECT_ID)</string>
 	<key>AuthGoogleIDPID</key>
 	<string>$(AUTH_GOOGLE_IDP_ID)</string>
-	<key>NSHealthShareUsageDescription</key>
-	<string>gym101 reads your activity, body measurements, heart, sleep, workout, and nutrition data from Apple Health to show it in the app.</string>
-	<key>NSCameraUsageDescription</key>
-	<string>gym101 uses the camera to scan the barcode of a food.</string>
+	<key>AuthIssuer</key>
+	<string>$(AUTH_ISSUER)</string>
+	<key>AuthProjectID</key>
+	<string>$(AUTH_PROJECT_ID)</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsLocalNetworking</key>

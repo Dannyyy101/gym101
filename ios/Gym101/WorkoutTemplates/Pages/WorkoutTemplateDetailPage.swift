@@ -3,7 +3,8 @@ import SwiftUI
 
 /// One workout template: a header with its name and size, then its routine: every exercise as a
 /// card with its sets as a table (weight, reps, rest). "Start Workout" starts it as the running
-/// workout (decision 0031); "Edit" opens the form.
+/// workout (decision 0031), with or without Apple Watch if one is paired (decision 0062); "Edit"
+/// opens the form.
 struct WorkoutTemplateDetailPage: View {
     let template: WorkoutTemplateRecord
     /// Without a predicate: this page is a navigation destination and is created anew with
@@ -13,6 +14,8 @@ struct WorkoutTemplateDetailPage: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
     @State private var isEditing = false
+    @State private var isChoosingDevice = false
+    private let watchApp = WatchAppLauncher()
 
     var body: some View {
         ScrollView {
@@ -53,9 +56,13 @@ struct WorkoutTemplateDetailPage: View {
     }
 
     private var startButton: some View {
-        Button("Start Workout", action: start)
+        Button("Start Workout", action: requestStart)
             .buttonStyle(PrimaryButtonStyle())
             .disabled(template.exercises.isEmpty)
+            .confirmationDialog("Start Workout", isPresented: $isChoosingDevice) {
+                Button("Start with Apple Watch", action: startWithWatch)
+                Button("Start Without Apple Watch", action: start)
+            }
     }
 
     private var routine: some View {
@@ -99,6 +106,20 @@ struct WorkoutTemplateDetailPage: View {
 
     private var lookup: ExerciseLookup {
         ExerciseLookup(exercises)
+    }
+
+    /// Asks whether to use Apple Watch if one with the watch app is paired, otherwise starts.
+    private func requestStart() {
+        if watchApp.isAvailable {
+            isChoosingDevice = true
+        } else {
+            start()
+        }
+    }
+
+    private func startWithWatch() {
+        start()
+        watchApp.launch()
     }
 
     private func start() {

@@ -77,6 +77,18 @@ Until someone has signed in, the app shows only the sign-in page. Tokens are kep
 xcrun simctl keychain "iPhone 17" reset
 ```
 
+### 7. Run the Apple Watch app
+
+The iOS app embeds the watch app (target `Gym101Watch`, decision 0061). Building the `Gym101` scheme builds both. In the simulator, use an iPhone that has a paired Apple Watch (`xcrun simctl list pairs`) and install the watch app on the watch yourself:
+
+```sh
+xcrun simctl boot "Apple Watch Ultra 4 (49mm)"
+xcrun simctl install "Apple Watch Ultra 4 (49mm)" build/Build/Products/Debug-iphonesimulator/Gym101.app/Watch/Gym101Watch.app
+xcrun simctl launch "Apple Watch Ultra 4 (49mm)" com.gym101.Gym101.watchkitapp
+```
+
+The watch shows the templates once the iPhone app has sent them. Open the iPhone app to send them.
+
 ### Useful extras
 
 ```sh
