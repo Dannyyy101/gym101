@@ -14,6 +14,8 @@ struct PlannedEntry: Identifiable, Hashable {
     let plannedTrainingID: UUID
     let occurrence: ScheduledOccurrence
     let templateName: String
+    /// The user's template a workout of this training is started from.
+    let workoutTemplateID: UUID
     /// Whether it is part of a series.
     let repeats: Bool
     /// `nil` for the user's own planned trainings.

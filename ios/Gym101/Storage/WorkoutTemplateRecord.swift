@@ -8,6 +8,9 @@ final class WorkoutTemplateRecord {
     var name: String
     /// The exercises in the order they are trained.
     var exercises: [TemplateExerciseValue]
+    /// For a copy of a friend's template: the template it was first copied from, see
+    /// `TemplateOrigin`.
+    var originID: UUID?
 
     // Set by the server, `nil` until the server has the template.
     var creatorID: UUID?

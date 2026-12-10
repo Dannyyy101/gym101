@@ -5505,6 +5505,14 @@
           "name": {
             "type": "string",
             "example": "Push Day"
+          },
+          "origin_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "For a copy of another user's template: the id of the template it was first copied from.\nOnce set, it is kept."
           }
         },
         "example": {

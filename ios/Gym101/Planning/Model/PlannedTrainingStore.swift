@@ -4,12 +4,17 @@ import SwiftData
 /// Saves changes of planned trainings made in the app and marks them for the next sync.
 @MainActor
 enum PlannedTrainingStore {
-    static func create(_ schedule: TrainingSchedule, continuing continuesID: UUID? = nil, in context: ModelContext) throws {
+    /// Returns the id of the new planned training.
+    @discardableResult
+    static func create(
+        _ schedule: TrainingSchedule, continuing continuesID: UUID? = nil, in context: ModelContext
+    ) throws -> UUID {
         let data = try JSONEncoder().encode(schedule)
         let record = PlannedTrainingRecord(id: UUID(), scheduleData: data, continuesID: continuesID, pendingChange: .create)
         record.localRevision += 1
         context.insert(record)
         try context.save()
+        return record.id
     }
 
     static func update(_ record: PlannedTrainingRecord, to schedule: TrainingSchedule, in context: ModelContext) throws {

@@ -4,6 +4,7 @@ import Foundation
 struct PlanningCalendar {
     private let plans: [PlannedTrainingRecord]
     private let invitations: [TrainingInvitationRecord]
+    private let templates: [WorkoutTemplateRecord]
     private let templateNames: [UUID: String]
     private let workoutsByDay: [CalendarDay: [WorkoutRecord]]
 
@@ -15,6 +16,7 @@ struct PlanningCalendar {
     ) {
         self.plans = plans
         self.invitations = invitations
+        self.templates = templates
         templateNames = Dictionary(templates.map { ($0.id, $0.name) }, uniquingKeysWith: { first, _ in first })
         workoutsByDay = Dictionary(grouping: workouts) { CalendarDay(date: $0.startedAt) }
     }
@@ -33,23 +35,27 @@ struct PlanningCalendar {
                 templateNames[occurrence.templateID].map { name in
                     PlannedEntry(
                         plannedTrainingID: plan.id, occurrence: occurrence, templateName: name,
-                        repeats: schedule.recurrence != nil, invitation: nil
+                        workoutTemplateID: occurrence.templateID, repeats: schedule.recurrence != nil, invitation: nil
                     )
                 }
             }
         }
     }
 
-    /// Declined invitations are left out.
+    /// Declined invitations are left out. The user's copy of the friend's template counts, if
+    /// there is one.
     private func invitedEntries(on day: CalendarDay) -> [PlannedEntry] {
         invitations.flatMap { record -> [PlannedEntry] in
             let invitation = PlannedEntry.Invitation(hostUsername: record.hostUsername, status: record.status)
             guard !invitation.isDeclined, let content = record.content else { return [] }
             return content.schedule.occurrences(on: day).compactMap { occurrence in
                 content.template(occurrence.templateID).map { template in
-                    PlannedEntry(
+                    let origin = TemplateOrigin(of: template)
+                    let copy = origin.template(in: templates)
+                    return PlannedEntry(
                         plannedTrainingID: record.plannedTrainingID, occurrence: occurrence,
-                        templateName: template.name, repeats: content.schedule.recurrence != nil, invitation: invitation
+                        templateName: copy?.name ?? template.name, workoutTemplateID: copy?.id ?? origin.id,
+                        repeats: content.schedule.recurrence != nil, invitation: invitation
                     )
                 }
             }
@@ -60,7 +66,7 @@ struct PlanningCalendar {
     private func open(_ planned: [PlannedEntry], after completed: [WorkoutRecord]) -> [PlannedEntry] {
         var open = planned
         for workout in completed {
-            if let index = open.firstIndex(where: { $0.occurrence.templateID == workout.templateID }) {
+            if let index = open.firstIndex(where: { $0.workoutTemplateID == workout.templateID }) {
                 open.remove(at: index)
             }
         }

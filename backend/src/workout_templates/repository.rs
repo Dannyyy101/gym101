@@ -12,7 +12,7 @@ use crate::sync::transaction::UserTransaction;
 
 /// Columns selected for a template. Only constants like these may be put into SQL with
 /// `format!` (wrapped in `AssertSqlSafe`); values are always bound as parameters.
-const TEMPLATE_COLUMNS: &str = "id, name, creator_id, version, created_at, updated_at";
+const TEMPLATE_COLUMNS: &str = "id, name, origin_id, creator_id, version, created_at, updated_at";
 
 /// Columns set by the server, returned after every write.
 const SERVER_COLUMNS: &str = "creator_id, version, created_at, updated_at";
@@ -21,6 +21,7 @@ const SERVER_COLUMNS: &str = "creator_id, version, created_at, updated_at";
 struct TemplateRow {
     id: Uuid,
     name: String,
+    origin_id: Option<Uuid>,
     #[sqlx(flatten)]
     server: ServerFields,
 }
@@ -76,10 +77,11 @@ pub async fn save(tx: &mut UserTransaction, id: Uuid, fields: &WorkoutTemplateFi
         .ok_or(sqlx::Error::RowNotFound)?;
     let creator_id = tx.user_id();
     let server = upsert_template_row(tx.conn(), creator_id, id, version, &fields.name).await?;
+    let origin_id = keep_origin(tx.conn(), id, fields.origin_id).await?;
     delete_exercises(tx.conn(), id).await?;
     insert_exercises(tx.conn(), id, &fields.exercises).await?;
     insert_sets(tx.conn(), id, &fields.exercises).await?;
-    Ok(build_template(id, server, fields.clone()))
+    Ok(build_template(id, server, WorkoutTemplateFields { origin_id, ..fields.clone() }))
 }
 
 /// Deletes a template with its exercises and sets. Its tombstone stays in the change log.
@@ -148,6 +150,15 @@ async fn upsert_template_row(
         .bind(creator_id)
         .bind(name)
         .bind(version)
+        .fetch_one(conn)
+        .await
+}
+
+/// Stores the origin of a copied template unless it has one already, and returns the stored one.
+async fn keep_origin(conn: &mut PgConnection, id: Uuid, origin_id: Option<Uuid>) -> Result<Option<Uuid>, sqlx::Error> {
+    sqlx::query_scalar("UPDATE workout_templates SET origin_id = COALESCE(origin_id, $2) WHERE id = $1 RETURNING origin_id")
+        .bind(id)
+        .bind(origin_id)
         .fetch_one(conn)
         .await
 }
@@ -247,7 +258,11 @@ async fn with_exercises(conn: &mut PgConnection, rows: Vec<TemplateRow>) -> Resu
     Ok(rows
         .into_iter()
         .map(|row| {
-            let fields = WorkoutTemplateFields { name: row.name, exercises: exercises.remove(&row.id).unwrap_or_default() };
+            let fields = WorkoutTemplateFields {
+                name: row.name,
+                exercises: exercises.remove(&row.id).unwrap_or_default(),
+                origin_id: row.origin_id,
+            };
             build_template(row.id, row.server, fields)
         })
         .collect())

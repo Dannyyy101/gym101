@@ -4,7 +4,9 @@ import Foundation
 enum WorkoutTemplateMapping {
     /// The editable fields of a stored template, as sent to the server.
     static func fields(of record: WorkoutTemplateRecord) -> Components.Schemas.WorkoutTemplateFields {
-        Components.Schemas.WorkoutTemplateFields(exercises: record.exercises.map(apiExercise), name: record.name)
+        Components.Schemas.WorkoutTemplateFields(
+            exercises: record.exercises.map(apiExercise), name: record.name, originId: record.originID?.apiValue
+        )
     }
 
     /// A new stored template from the server's version. `nil` if the server sent an invalid id.
@@ -18,6 +20,7 @@ enum WorkoutTemplateMapping {
     /// Overwrites a stored template with the server's version.
     static func apply(_ template: Components.Schemas.WorkoutTemplate, to record: WorkoutTemplateRecord) {
         record.name = template.value1.name
+        record.originID = template.value1.originId.flatMap(UUID.init(uuidString:))
         record.exercises = template.value1.exercises.compactMap(exerciseValue)
         applyServerFields(template, to: record)
     }

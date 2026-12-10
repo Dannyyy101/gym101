@@ -9,18 +9,19 @@ struct NutritionPage: View {
 
     var body: some View {
         TabNavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
-                    HStack {
-                        DayButton(day: selectedDay) { isCalendarShown = true }
-                        Spacer()
-                        IconButton(systemImage: "plus", accessibilityLabel: "Add food") { isSearchShown = true }
-                    }
-                    .padding(.leading, 4)
-                    NutritionDayContent(day: selectedDay)
+            List {
+                Section {
+                    header
+                        .plainListRow()
                 }
-                .padding(.vertical, 8)
+                .listSectionSeparator(.hidden)
+                NutritionDayContent(day: selectedDay)
             }
+            .listStyle(.insetGrouped)
+            .listSectionSpacing(20)
+            .contentMargins(.horizontal, 0, for: .scrollContent)
+            .contentMargins(.top, 8, for: .scrollContent)
+            .scrollContentBackground(.hidden)
             .scrollIndicators(.hidden)
             .pageBackground()
             .navigationTitle("Nutrition")
@@ -33,6 +34,15 @@ struct NutritionPage: View {
         .sheet(isPresented: $isSearchShown) {
             FoodSearchSheet(day: selectedDay)
         }
+    }
+
+    private var header: some View {
+        HStack {
+            DayButton(day: selectedDay) { isCalendarShown = true }
+            Spacer()
+            IconButton(systemImage: "plus", accessibilityLabel: "Add food") { isSearchShown = true }
+        }
+        .padding(.leading, 4)
     }
 }
 

@@ -6,6 +6,7 @@ struct InvitationContent: Codable, Hashable {
         var id: UUID
         var name: String
         var exercises: [TemplateExerciseValue]
+        var originID: UUID?
     }
 
     var schedule: TrainingSchedule

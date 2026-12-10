@@ -17,7 +17,7 @@ impl Gym101Mcp {
 
     /// All tools of the server.
     pub fn tools() -> ToolRouter<Self> {
-        Self::food_tools() + Self::training_tools() + Self::template_tools()
+        Self::food_tools() + Self::food_change_tools() + Self::training_tools() + Self::template_tools()
     }
 }
 

@@ -28,6 +28,8 @@ enum InvitationMapping {
 
     private static func template(_ template: Components.Schemas.WorkoutTemplate) -> InvitationContent.Template? {
         guard let record = WorkoutTemplateMapping.makeRecord(from: template) else { return nil }
-        return InvitationContent.Template(id: record.id, name: record.name, exercises: record.exercises)
+        return InvitationContent.Template(
+            id: record.id, name: record.name, exercises: record.exercises, originID: record.originID
+        )
     }
 }

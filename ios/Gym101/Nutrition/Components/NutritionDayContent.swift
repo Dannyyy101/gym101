@@ -2,6 +2,7 @@ import SwiftData
 import SwiftUI
 
 /// The overview of one day: calories, macros, the timeline of tracked food, and more nutrients.
+/// Its sections belong into a `List`.
 struct NutritionDayContent: View {
     @Query private var entries: [FoodEntryRecord]
 
@@ -19,19 +20,23 @@ struct NutritionDayContent: View {
 
     var body: some View {
         let totals = NutritionTotals(entries: entries)
-        VStack(alignment: .leading, spacing: 20) {
+        Section {
             CaloriesCard(energyKcal: totals.energyKcal)
+                .plainListRow()
+        }
+        .listSectionSeparator(.hidden)
+        Section {
             MacrosCard(totals: totals)
-            section("Timeline") { FoodTimelineCard(entries: entries) }
-            section("More nutrients") { MoreNutrientsCard(totals: totals) }
+                .plainListRow()
         }
-    }
-
-    private func section<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            SectionLabel(title)
-                .padding(.horizontal, 4)
-            content()
+        .listSectionSeparator(.hidden)
+        FoodTimelineSection(entries: entries)
+        Section {
+            MoreNutrientsCard(totals: totals)
+                .plainListRow()
+        } header: {
+            SectionLabel("More nutrients")
         }
+        .listSectionSeparator(.hidden)
     }
 }

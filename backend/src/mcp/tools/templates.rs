@@ -93,7 +93,11 @@ async fn create_template(pool: &PgPool, user_id: Uuid, fields: WorkoutTemplateFi
 
 impl From<NewTemplateArgs> for WorkoutTemplateFields {
     fn from(args: NewTemplateArgs) -> Self {
-        WorkoutTemplateFields { name: args.name, exercises: args.exercises.into_iter().map(Into::into).collect() }
+        WorkoutTemplateFields {
+            name: args.name,
+            exercises: args.exercises.into_iter().map(Into::into).collect(),
+            origin_id: None,
+        }
     }
 }
 
