@@ -1,0 +1,178 @@
+info:
+  name: List invited friends
+  type: http
+  seq: 1
+  tags:
+    - training-invitations
+
+http:
+  method: GET
+  url: "{{baseUrl}}/planned-trainings/:id/invitations"
+  params:
+    - name: id
+      value: 6a0d7c1e-2f4b-4c8a-9b3d-5e7f1a2c4d6e
+      type: path
+      description: Planned training id
+    - name: limit
+      value: "1"
+      type: query
+      description: Maximum number of items to return, 1 to 100. Defaults to 50.
+      disabled: true
+    - name: cursor
+      value: ""
+      type: query
+      description: "`next_cursor` of the previous page. Omit it for the first page."
+      disabled: true
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: One page of invitees
+    request:
+      url: "{{baseUrl}}/planned-trainings/:id/invitations"
+      method: GET
+      params:
+        - name: id
+          value: 6a0d7c1e-2f4b-4c8a-9b3d-5e7f1a2c4d6e
+          type: path
+          description: Planned training id
+        - name: limit
+          value: "1"
+          type: query
+          description: Maximum number of items to return, 1 to 100. Defaults to 50.
+          disabled: true
+        - name: cursor
+          value: ""
+          type: query
+          description: "`next_cursor` of the previous page. Omit it for the first page."
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "items": [
+              {
+                "status": "pending",
+                "user": {
+                  "id": "",
+                  "picture_url": "https://lh3.googleusercontent.com/a/ACg8ocJ=s96-c",
+                  "username": "daniel_s"
+                }
+              }
+            ],
+            "next_cursor": "",
+            "total": 0
+          }
+  - name: 401 Response
+    description: Missing or invalid access token
+    request:
+      url: "{{baseUrl}}/planned-trainings/:id/invitations"
+      method: GET
+      params:
+        - name: id
+          value: 6a0d7c1e-2f4b-4c8a-9b3d-5e7f1a2c4d6e
+          type: path
+          description: Planned training id
+        - name: limit
+          value: "1"
+          type: query
+          description: Maximum number of items to return, 1 to 100. Defaults to 50.
+          disabled: true
+        - name: cursor
+          value: ""
+          type: query
+          description: "`next_cursor` of the previous page. Omit it for the first page."
+          disabled: true
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 404 Response
+    description: Planned training not found
+    request:
+      url: "{{baseUrl}}/planned-trainings/:id/invitations"
+      method: GET
+      params:
+        - name: id
+          value: 6a0d7c1e-2f4b-4c8a-9b3d-5e7f1a2c4d6e
+          type: path
+          description: Planned training id
+        - name: limit
+          value: "1"
+          type: query
+          description: Maximum number of items to return, 1 to 100. Defaults to 50.
+          disabled: true
+        - name: cursor
+          value: ""
+          type: query
+          description: "`next_cursor` of the previous page. Omit it for the first page."
+          disabled: true
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 422 Response
+    description: Invalid pagination parameters
+    request:
+      url: "{{baseUrl}}/planned-trainings/:id/invitations"
+      method: GET
+      params:
+        - name: id
+          value: 6a0d7c1e-2f4b-4c8a-9b3d-5e7f1a2c4d6e
+          type: path
+          description: Planned training id
+        - name: limit
+          value: "1"
+          type: query
+          description: Maximum number of items to return, 1 to 100. Defaults to 50.
+          disabled: true
+        - name: cursor
+          value: ""
+          type: query
+          description: "`next_cursor` of the previous page. Omit it for the first page."
+          disabled: true
+    response:
+      status: 422
+      statusText: Unprocessable Entity
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+
+docs: |-
+  Returns one page of the friends invited to one of the signed-in user's planned trainings,
+  with their answers, ordered by username.

@@ -14,8 +14,6 @@ struct WorkoutTemplateDetailPage: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
     @State private var isEditing = false
-    @State private var isChoosingDevice = false
-    private let watchApp = WatchAppLauncher()
 
     var body: some View {
         ScrollView {
@@ -56,13 +54,8 @@ struct WorkoutTemplateDetailPage: View {
     }
 
     private var startButton: some View {
-        Button("Start Workout", action: requestStart)
-            .buttonStyle(PrimaryButtonStyle())
+        StartWorkoutButton { try WorkoutStarter.start(template, in: modelContext) }
             .disabled(template.exercises.isEmpty)
-            .confirmationDialog("Start Workout", isPresented: $isChoosingDevice) {
-                Button("Start with Apple Watch", action: startWithWatch)
-                Button("Start Without Apple Watch", action: start)
-            }
     }
 
     private var routine: some View {
@@ -106,28 +99,6 @@ struct WorkoutTemplateDetailPage: View {
 
     private var lookup: ExerciseLookup {
         ExerciseLookup(exercises)
-    }
-
-    /// Asks whether to use Apple Watch if one with the watch app is paired, otherwise starts.
-    private func requestStart() {
-        if watchApp.isAvailable {
-            isChoosingDevice = true
-        } else {
-            start()
-        }
-    }
-
-    private func startWithWatch() {
-        start()
-        watchApp.launch()
-    }
-
-    private func start() {
-        do {
-            try WorkoutStarter.start(template, in: modelContext)
-        } catch {
-            assertionFailure("Starting the workout failed: \(error)")
-        }
     }
 
     /// Goes back to the list when the template was deleted in the edit sheet.

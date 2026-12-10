@@ -1,0 +1,6 @@
+info:
+  name: training-invitations
+  type: folder
+
+request:
+  auth: inherit

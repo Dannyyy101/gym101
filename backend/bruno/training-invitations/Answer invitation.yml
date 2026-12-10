@@ -1,0 +1,243 @@
+info:
+  name: Answer invitation
+  type: http
+  seq: 5
+  tags:
+    - training-invitations
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/training-invitations/:planned_training_id/response"
+  params:
+    - name: planned_training_id
+      value: 6a0d7c1e-2f4b-4c8a-9b3d-5e7f1a2c4d6e
+      type: path
+      description: Planned training id
+  body:
+    type: json
+    data: |-
+      {
+        "status": "accepted"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: The answered invitation
+    request:
+      url: "{{baseUrl}}/training-invitations/:planned_training_id/response"
+      method: PUT
+      params:
+        - name: planned_training_id
+          value: 6a0d7c1e-2f4b-4c8a-9b3d-5e7f1a2c4d6e
+          type: path
+          description: Planned training id
+      body:
+        type: json
+        data: |-
+          {
+            "status": "accepted"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "host": {
+              "id": "",
+              "picture_url": "https://lh3.googleusercontent.com/a/ACg8ocJ=s96-c",
+              "username": "daniel_s"
+            },
+            "planned_training": {
+              "continues_id": "",
+              "date": "",
+              "exceptions": [
+                {
+                  "date": "",
+                  "replacement": {
+                    "date": "",
+                    "template_id": ""
+                  }
+                }
+              ],
+              "recurrence": {
+                "days_of_month": [],
+                "frequency": "daily",
+                "interval": 0,
+                "months": [],
+                "ordinal": {
+                  "day": "monday",
+                  "position": "first"
+                },
+                "until": "",
+                "weekdays": []
+              },
+              "template_id": "",
+              "created_at": "",
+              "creator_id": "",
+              "id": "",
+              "updated_at": "",
+              "version": 0
+            },
+            "replacement_templates": [
+              {
+                "exercises": [
+                  {
+                    "exercise_id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                    "sets": [
+                      {
+                        "reps": 12,
+                        "rest_seconds": 90,
+                        "weight_kg": 60
+                      },
+                      {
+                        "reps": 12,
+                        "rest_seconds": 90,
+                        "weight_kg": 60
+                      },
+                      {
+                        "reps": 12,
+                        "rest_seconds": 90,
+                        "weight_kg": 60
+                      }
+                    ]
+                  }
+                ],
+                "name": "Push Day",
+                "created_at": "",
+                "creator_id": "",
+                "id": "",
+                "updated_at": "",
+                "version": 0
+              }
+            ],
+            "status": "pending",
+            "template": {
+              "exercises": [
+                {
+                  "exercise_id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                  "sets": [
+                    {
+                      "reps": 12,
+                      "rest_seconds": 90,
+                      "weight_kg": 60
+                    },
+                    {
+                      "reps": 12,
+                      "rest_seconds": 90,
+                      "weight_kg": 60
+                    },
+                    {
+                      "reps": 12,
+                      "rest_seconds": 90,
+                      "weight_kg": 60
+                    }
+                  ]
+                }
+              ],
+              "name": "Push Day",
+              "created_at": "",
+              "creator_id": "",
+              "id": "",
+              "updated_at": "",
+              "version": 0
+            }
+          }
+  - name: 401 Response
+    description: Missing or invalid access token
+    request:
+      url: "{{baseUrl}}/training-invitations/:planned_training_id/response"
+      method: PUT
+      params:
+        - name: planned_training_id
+          value: 6a0d7c1e-2f4b-4c8a-9b3d-5e7f1a2c4d6e
+          type: path
+          description: Planned training id
+      body:
+        type: json
+        data: |-
+          {
+            "status": "accepted"
+          }
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 404 Response
+    description: Invitation not found
+    request:
+      url: "{{baseUrl}}/training-invitations/:planned_training_id/response"
+      method: PUT
+      params:
+        - name: planned_training_id
+          value: 6a0d7c1e-2f4b-4c8a-9b3d-5e7f1a2c4d6e
+          type: path
+          description: Planned training id
+      body:
+        type: json
+        data: |-
+          {
+            "status": "accepted"
+          }
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 422 Response
+    description: The answer is neither `accepted` nor `declined`
+    request:
+      url: "{{baseUrl}}/training-invitations/:planned_training_id/response"
+      method: PUT
+      params:
+        - name: planned_training_id
+          value: 6a0d7c1e-2f4b-4c8a-9b3d-5e7f1a2c4d6e
+          type: path
+          description: Planned training id
+      body:
+        type: json
+        data: |-
+          {
+            "status": "accepted"
+          }
+    response:
+      status: 422
+      statusText: Unprocessable Entity
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+
+docs: Accepts or declines an invitation. The answer can be changed at any time.

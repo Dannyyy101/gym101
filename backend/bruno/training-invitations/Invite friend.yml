@@ -1,0 +1,142 @@
+info:
+  name: Invite friend
+  type: http
+  seq: 2
+  tags:
+    - training-invitations
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/planned-trainings/:id/invitations/:user_id"
+  params:
+    - name: id
+      value: 6a0d7c1e-2f4b-4c8a-9b3d-5e7f1a2c4d6e
+      type: path
+      description: Planned training id
+    - name: user_id
+      value: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+      type: path
+      description: Id of the friend
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: The invited friend
+    request:
+      url: "{{baseUrl}}/planned-trainings/:id/invitations/:user_id"
+      method: PUT
+      params:
+        - name: id
+          value: 6a0d7c1e-2f4b-4c8a-9b3d-5e7f1a2c4d6e
+          type: path
+          description: Planned training id
+        - name: user_id
+          value: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+          type: path
+          description: Id of the friend
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": "pending",
+            "user": {
+              "id": "",
+              "picture_url": "https://lh3.googleusercontent.com/a/ACg8ocJ=s96-c",
+              "username": "daniel_s"
+            }
+          }
+  - name: 401 Response
+    description: Missing or invalid access token
+    request:
+      url: "{{baseUrl}}/planned-trainings/:id/invitations/:user_id"
+      method: PUT
+      params:
+        - name: id
+          value: 6a0d7c1e-2f4b-4c8a-9b3d-5e7f1a2c4d6e
+          type: path
+          description: Planned training id
+        - name: user_id
+          value: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+          type: path
+          description: Id of the friend
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 403 Response
+    description: The user is not a friend of the signed-in user
+    request:
+      url: "{{baseUrl}}/planned-trainings/:id/invitations/:user_id"
+      method: PUT
+      params:
+        - name: id
+          value: 6a0d7c1e-2f4b-4c8a-9b3d-5e7f1a2c4d6e
+          type: path
+          description: Planned training id
+        - name: user_id
+          value: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+          type: path
+          description: Id of the friend
+    response:
+      status: 403
+      statusText: Forbidden
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 404 Response
+    description: Planned training not found
+    request:
+      url: "{{baseUrl}}/planned-trainings/:id/invitations/:user_id"
+      method: PUT
+      params:
+        - name: id
+          value: 6a0d7c1e-2f4b-4c8a-9b3d-5e7f1a2c4d6e
+          type: path
+          description: Planned training id
+        - name: user_id
+          value: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+          type: path
+          description: Id of the friend
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+
+docs: |-
+  Invites a friend to one of the signed-in user's planned trainings, for a series to all of its
+  occurrences. Inviting someone again keeps their answer.

@@ -15,6 +15,7 @@ use crate::mcp;
 use crate::openapi::ApiDoc;
 use crate::state::AppState;
 use crate::sync;
+use crate::training_invitations;
 use crate::users;
 use crate::workout_templates;
 use crate::workouts;
@@ -48,6 +49,13 @@ pub fn api_router() -> OpenApiRouter<AppState> {
             workout_templates::handlers::update_workout_template,
             workout_templates::handlers::delete_workout_template
         ))
+        .routes(routes!(
+            training_invitations::handlers::invite_friend,
+            training_invitations::handlers::withdraw_invitation
+        ))
+        .routes(routes!(training_invitations::handlers::list_invitees))
+        .routes(routes!(training_invitations::handlers::list_received_invitations))
+        .routes(routes!(training_invitations::handlers::respond_to_invitation))
         .routes(routes!(foods::handlers::search_foods))
         .routes(routes!(foods::handlers::get_food_by_barcode))
         .routes(routes!(foods::handlers::get_food))

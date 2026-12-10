@@ -10,6 +10,7 @@ use super::transaction::UserTransaction;
 use crate::error::ApiError;
 use crate::exercises;
 use crate::food_entries;
+use crate::planned_trainings;
 use crate::workout_templates;
 use crate::workouts;
 
@@ -21,12 +22,15 @@ pub async fn attach_records(pool: &PgPool, mut items: Vec<FeedItem>) -> Result<V
         workout_templates::repository::get_many(&mut conn, &live_ids(&items, EntityType::WorkoutTemplate)).await?;
     let mut workouts = workouts::repository::get_many(&mut conn, &live_ids(&items, EntityType::Workout)).await?;
     let mut food_entries = food_entries::repository::get_many(&mut conn, &live_ids(&items, EntityType::FoodEntry)).await?;
+    let mut planned_trainings =
+        planned_trainings::repository::get_many(&mut conn, &live_ids(&items, EntityType::PlannedTraining)).await?;
     for item in &mut items {
         match item.entity_type {
             EntityType::Exercise => item.exercise = exercises.remove(&item.id),
             EntityType::WorkoutTemplate => item.workout_template = templates.remove(&item.id),
             EntityType::Workout => item.workout = workouts.remove(&item.id),
             EntityType::FoodEntry => item.food_entry = food_entries.remove(&item.id),
+            EntityType::PlannedTraining => item.planned_training = planned_trainings.remove(&item.id),
         }
     }
     Ok(items)
@@ -39,5 +43,6 @@ pub async fn apply_push(tx: &mut UserTransaction, entity_type: EntityType, chang
         EntityType::WorkoutTemplate => workout_templates::push::apply(tx, change).await,
         EntityType::Workout => workouts::push::apply(tx, change).await,
         EntityType::FoodEntry => food_entries::push::apply(tx, change).await,
+        EntityType::PlannedTraining => planned_trainings::push::apply(tx, change).await,
     }
 }

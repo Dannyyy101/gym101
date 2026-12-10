@@ -5,6 +5,7 @@ enum SyncRegistry {
         WorkoutTemplateRecord.self,
         WorkoutRecord.self,
         FoodEntryRecord.self,
+        PlannedTrainingRecord.self,
     ]
 
     /// The entity types this app version knows.

@@ -10,6 +10,7 @@ use super::transaction::UserTransaction;
 use crate::error::{ApiError, ErrorResponse};
 use crate::exercises::model::{Exercise, ExerciseFields};
 use crate::food_entries::model::{FoodEntry, FoodEntryFields};
+use crate::planned_trainings::model::{PlannedTraining, PlannedTrainingFields};
 use crate::workout_templates::model::{WorkoutTemplate, WorkoutTemplateFields};
 use crate::workouts::model::{Workout, WorkoutFields};
 
@@ -62,6 +63,9 @@ pub struct PushChange {
     /// The tracked food's fields, for an `upsert` of a `food_entry`.
     #[schema(nullable = false)]
     pub food_entry: Option<FoodEntryFields>,
+    /// The planned training's fields, for an `upsert` of a `planned_training`.
+    #[schema(nullable = false)]
+    pub planned_training: Option<PlannedTrainingFields>,
 }
 
 /// What a change does.
@@ -119,6 +123,10 @@ pub struct PushResult {
     #[schema(nullable = false)]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub food_entry: Option<FoodEntry>,
+    /// The stored planned training, after an applied upsert of a `planned_training`.
+    #[schema(nullable = false)]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub planned_training: Option<PlannedTraining>,
 }
 
 impl PushResult {
@@ -132,6 +140,7 @@ impl PushResult {
             workout_template: None,
             workout: None,
             food_entry: None,
+            planned_training: None,
         }
     }
 

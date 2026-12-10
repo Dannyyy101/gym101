@@ -8,6 +8,8 @@ struct TrainingPage: View {
         TabNavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
+                    TrainingPlanningSection()
+                        .padding(.bottom, 14)
                     TemplateShelf()
                         .padding(.bottom, 14)
                     NavigationLink(value: ExerciseListRoute()) {
@@ -24,6 +26,7 @@ struct TrainingPage: View {
             .navigationBarTitleDisplayMode(.large)
             .exerciseDestinations()
             .workoutTemplateDestinations()
+            .planningDestinations()
         }
     }
 

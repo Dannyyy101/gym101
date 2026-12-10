@@ -1,0 +1,223 @@
+info:
+  name: List received invitations
+  type: http
+  seq: 4
+  tags:
+    - training-invitations
+
+http:
+  method: GET
+  url: "{{baseUrl}}/training-invitations"
+  params:
+    - name: limit
+      value: "1"
+      type: query
+      description: Maximum number of items to return, 1 to 100. Defaults to 50.
+      disabled: true
+    - name: cursor
+      value: ""
+      type: query
+      description: "`next_cursor` of the previous page. Omit it for the first page."
+      disabled: true
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: One page of invitations
+    request:
+      url: "{{baseUrl}}/training-invitations"
+      method: GET
+      params:
+        - name: limit
+          value: "1"
+          type: query
+          description: Maximum number of items to return, 1 to 100. Defaults to 50.
+          disabled: true
+        - name: cursor
+          value: ""
+          type: query
+          description: "`next_cursor` of the previous page. Omit it for the first page."
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "items": [
+              {
+                "host": {
+                  "id": "",
+                  "picture_url": "https://lh3.googleusercontent.com/a/ACg8ocJ=s96-c",
+                  "username": "daniel_s"
+                },
+                "planned_training": {
+                  "continues_id": "",
+                  "date": "",
+                  "exceptions": [
+                    {
+                      "date": "",
+                      "replacement": {
+                        "date": "",
+                        "template_id": ""
+                      }
+                    }
+                  ],
+                  "recurrence": {
+                    "days_of_month": [],
+                    "frequency": "daily",
+                    "interval": 0,
+                    "months": [],
+                    "ordinal": {
+                      "day": "monday",
+                      "position": "first"
+                    },
+                    "until": "",
+                    "weekdays": []
+                  },
+                  "template_id": "",
+                  "created_at": "",
+                  "creator_id": "",
+                  "id": "",
+                  "updated_at": "",
+                  "version": 0
+                },
+                "replacement_templates": [
+                  {
+                    "exercises": [
+                      {
+                        "exercise_id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                        "sets": [
+                          {
+                            "reps": 12,
+                            "rest_seconds": 90,
+                            "weight_kg": 60
+                          },
+                          {
+                            "reps": 12,
+                            "rest_seconds": 90,
+                            "weight_kg": 60
+                          },
+                          {
+                            "reps": 12,
+                            "rest_seconds": 90,
+                            "weight_kg": 60
+                          }
+                        ]
+                      }
+                    ],
+                    "name": "Push Day",
+                    "created_at": "",
+                    "creator_id": "",
+                    "id": "",
+                    "updated_at": "",
+                    "version": 0
+                  }
+                ],
+                "status": "pending",
+                "template": {
+                  "exercises": [
+                    {
+                      "exercise_id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                      "sets": [
+                        {
+                          "reps": 12,
+                          "rest_seconds": 90,
+                          "weight_kg": 60
+                        },
+                        {
+                          "reps": 12,
+                          "rest_seconds": 90,
+                          "weight_kg": 60
+                        },
+                        {
+                          "reps": 12,
+                          "rest_seconds": 90,
+                          "weight_kg": 60
+                        }
+                      ]
+                    }
+                  ],
+                  "name": "Push Day",
+                  "created_at": "",
+                  "creator_id": "",
+                  "id": "",
+                  "updated_at": "",
+                  "version": 0
+                }
+              }
+            ],
+            "next_cursor": "",
+            "total": 0
+          }
+  - name: 401 Response
+    description: Missing or invalid access token
+    request:
+      url: "{{baseUrl}}/training-invitations"
+      method: GET
+      params:
+        - name: limit
+          value: "1"
+          type: query
+          description: Maximum number of items to return, 1 to 100. Defaults to 50.
+          disabled: true
+        - name: cursor
+          value: ""
+          type: query
+          description: "`next_cursor` of the previous page. Omit it for the first page."
+          disabled: true
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+  - name: 422 Response
+    description: Invalid pagination parameters
+    request:
+      url: "{{baseUrl}}/training-invitations"
+      method: GET
+      params:
+        - name: limit
+          value: "1"
+          type: query
+          description: Maximum number of items to return, 1 to 100. Defaults to 50.
+          disabled: true
+        - name: cursor
+          value: ""
+          type: query
+          description: "`next_cursor` of the previous page. Omit it for the first page."
+          disabled: true
+    response:
+      status: 422
+      statusText: Unprocessable Entity
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "message": ""
+          }
+
+docs: |-
+  Returns one page of the planned trainings friends have invited the signed-in user to, with
+  their templates, answered or not.

@@ -96,7 +96,7 @@ impl WorkoutTemplateSortKey {
 }
 
 /// A workout template as returned by the API. Only its creator sees it.
-#[derive(Serialize, ToSchema)]
+#[derive(Clone, Serialize, ToSchema)]
 pub struct WorkoutTemplate {
     pub id: Uuid,
     /// User who created the template.

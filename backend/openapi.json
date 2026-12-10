@@ -1862,6 +1862,225 @@
         }
       }
     },
+    "/planned-trainings/{id}/invitations": {
+      "get": {
+        "tags": [
+          "training-invitations"
+        ],
+        "summary": "List invited friends",
+        "description": "Returns one page of the friends invited to one of the signed-in user's planned trainings,\nwith their answers, ordered by username.",
+        "operationId": "list_invitees",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Planned training id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "6a0d7c1e-2f4b-4c8a-9b3d-5e7f1a2c4d6e"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Maximum number of items to return, 1 to 100. Defaults to 50.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "maximum": 100,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "`next_cursor` of the previous page. Omit it for the first page.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One page of invitees",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_Invitee"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Planned training not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid pagination parameters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/planned-trainings/{id}/invitations/{user_id}": {
+      "put": {
+        "tags": [
+          "training-invitations"
+        ],
+        "summary": "Invite friend",
+        "description": "Invites a friend to one of the signed-in user's planned trainings, for a series to all of its\noccurrences. Inviting someone again keeps their answer.",
+        "operationId": "invite_friend",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Planned training id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "6a0d7c1e-2f4b-4c8a-9b3d-5e7f1a2c4d6e"
+          },
+          {
+            "name": "user_id",
+            "in": "path",
+            "description": "Id of the friend",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The invited friend",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Invitee"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The user is not a friend of the signed-in user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Planned training not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "training-invitations"
+        ],
+        "summary": "Withdraw invitation",
+        "description": "Removes an invited friend from one of the signed-in user's planned trainings.",
+        "operationId": "withdraw_invitation",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Planned training id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "6a0d7c1e-2f4b-4c8a-9b3d-5e7f1a2c4d6e"
+          },
+          {
+            "name": "user_id",
+            "in": "path",
+            "description": "Id of the invited user",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Invitation withdrawn"
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Planned training or invitation not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/sync/changes": {
       "get": {
         "tags": [
@@ -1968,6 +2187,146 @@
           },
           "422": {
             "description": "Too many changes or unreadable body",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/training-invitations": {
+      "get": {
+        "tags": [
+          "training-invitations"
+        ],
+        "summary": "List received invitations",
+        "description": "Returns one page of the planned trainings friends have invited the signed-in user to, with\ntheir templates, answered or not.",
+        "operationId": "list_received_invitations",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Maximum number of items to return, 1 to 100. Defaults to 50.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "maximum": 100,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "`next_cursor` of the previous page. Omit it for the first page.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One page of invitations",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_ReceivedInvitation"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid pagination parameters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/training-invitations/{planned_training_id}/response": {
+      "put": {
+        "tags": [
+          "training-invitations"
+        ],
+        "summary": "Answer invitation",
+        "description": "Accepts or declines an invitation. The answer can be changed at any time.",
+        "operationId": "respond_to_invitation",
+        "parameters": [
+          {
+            "name": "planned_training_id",
+            "in": "path",
+            "description": "Planned training id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "6a0d7c1e-2f4b-4c8a-9b3d-5e7f1a2c4d6e"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InvitationResponse"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The answered invitation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReceivedInvitation"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Invitation not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The answer is neither `accepted` nor `declined`",
             "content": {
               "application/json": {
                 "schema": {
@@ -2768,7 +3127,8 @@
           "exercise",
           "workout_template",
           "workout",
-          "food_entry"
+          "food_entry",
+          "planned_training"
         ]
       },
       "Equipment": {
@@ -2944,6 +3304,10 @@
           "id": {
             "type": "string",
             "format": "uuid"
+          },
+          "planned_training": {
+            "$ref": "#/components/schemas/PlannedTraining",
+            "description": "The planned training, if `entity_type` is `planned_training` and it isn't deleted."
           },
           "version": {
             "type": "integer",
@@ -3319,6 +3683,16 @@
           "sugars": 1.1
         }
       },
+      "Frequency": {
+        "type": "string",
+        "description": "The unit a training repeats in.",
+        "enum": [
+          "daily",
+          "weekly",
+          "monthly",
+          "yearly"
+        ]
+      },
       "Friend": {
         "type": "object",
         "description": "A friend.",
@@ -3353,6 +3727,54 @@
           "id": {
             "type": "string",
             "format": "uuid"
+          },
+          "user": {
+            "$ref": "#/components/schemas/UserSummary"
+          }
+        }
+      },
+      "InvitationResponse": {
+        "type": "object",
+        "description": "Request body for answering an invitation.",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/InvitationStatus",
+            "description": "`accepted` or `declined`."
+          }
+        },
+        "example": {
+          "status": "accepted"
+        }
+      },
+      "InvitationStatus": {
+        "type": "string",
+        "description": "How an invited user answered.",
+        "enum": [
+          "pending",
+          "accepted",
+          "declined"
+        ]
+      },
+      "Invitee": {
+        "type": "object",
+        "description": "A friend invited to one of the signed-in user's planned trainings.",
+        "required": [
+          "user",
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/InvitationStatus"
+              },
+              {
+                "type": "string"
+              }
+            ]
           },
           "user": {
             "$ref": "#/components/schemas/UserSummary"
@@ -3582,6 +4004,101 @@
           "id": "8c1f2a4e-6b7d-4e3a-9f2b-1d5c7e9a0b3c",
           "name": "Push Day"
         }
+      },
+      "OccurrenceException": {
+        "type": "object",
+        "description": "One occurrence of a series that differs from the rule.",
+        "required": [
+          "date"
+        ],
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "description": "The day the rule puts this occurrence on."
+          },
+          "replacement": {
+            "$ref": "#/components/schemas/OccurrenceReplacement",
+            "description": "Missing if the occurrence was removed."
+          }
+        }
+      },
+      "OccurrenceReplacement": {
+        "type": "object",
+        "description": "What takes place instead of one occurrence of a series.",
+        "required": [
+          "date",
+          "template_id"
+        ],
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "template_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "Ordinal": {
+        "type": "object",
+        "description": "A day like \"the second Tuesday\" or \"the last weekday\" of a month.",
+        "required": [
+          "position",
+          "day"
+        ],
+        "properties": {
+          "day": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OrdinalDay"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "position": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OrdinalPosition"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          }
+        }
+      },
+      "OrdinalDay": {
+        "type": "string",
+        "description": "The kind of day an ordinal counts.",
+        "enum": [
+          "monday",
+          "tuesday",
+          "wednesday",
+          "thursday",
+          "friday",
+          "saturday",
+          "sunday",
+          "day",
+          "weekday",
+          "weekend_day"
+        ]
+      },
+      "OrdinalPosition": {
+        "type": "string",
+        "description": "Which of the matching days of a month is meant.",
+        "enum": [
+          "first",
+          "second",
+          "third",
+          "fourth",
+          "fifth",
+          "next_to_last",
+          "last"
+        ]
       },
       "Page_Exercise": {
         "type": "object",
@@ -3878,6 +4395,120 @@
           }
         }
       },
+      "Page_Invitee": {
+        "type": "object",
+        "description": "One page of a list.",
+        "required": [
+          "items",
+          "total"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "description": "A friend invited to one of the signed-in user's planned trainings.",
+              "required": [
+                "user",
+                "status"
+              ],
+              "properties": {
+                "status": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/InvitationStatus"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
+                },
+                "user": {
+                  "$ref": "#/components/schemas/UserSummary"
+                }
+              }
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Cursor for the next page, `null` on the last page."
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Total number of items across all pages."
+          }
+        }
+      },
+      "Page_ReceivedInvitation": {
+        "type": "object",
+        "description": "One page of a list.",
+        "required": [
+          "items",
+          "total"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "description": "A planned training of a friend that the signed-in user is invited to.",
+              "required": [
+                "host",
+                "status",
+                "planned_training",
+                "template",
+                "replacement_templates"
+              ],
+              "properties": {
+                "host": {
+                  "$ref": "#/components/schemas/UserSummary",
+                  "description": "Who invited."
+                },
+                "planned_training": {
+                  "$ref": "#/components/schemas/PlannedTraining"
+                },
+                "replacement_templates": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/WorkoutTemplate"
+                  },
+                  "description": "The templates of occurrences that train something else than `template`."
+                },
+                "status": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/InvitationStatus"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
+                },
+                "template": {
+                  "$ref": "#/components/schemas/WorkoutTemplate",
+                  "description": "The template of the planned training."
+                }
+              }
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Cursor for the next page, `null` on the last page."
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Total number of items across all pages."
+          }
+        }
+      },
       "Page_UserSummary": {
         "type": "object",
         "description": "One page of a list.",
@@ -4063,6 +4694,86 @@
           }
         }
       },
+      "PlannedTraining": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PlannedTrainingFields"
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "creator_id",
+              "version",
+              "created_at",
+              "updated_at"
+            ],
+            "properties": {
+              "created_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "creator_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "updated_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "version": {
+                "type": "integer",
+                "format": "int64",
+                "description": "Server-assigned change version, increases with every change."
+              }
+            }
+          }
+        ],
+        "description": "A planned training as returned by the API."
+      },
+      "PlannedTrainingFields": {
+        "type": "object",
+        "description": "The editable fields of a planned training. Days are calendar days without time zone.",
+        "required": [
+          "template_id",
+          "date"
+        ],
+        "properties": {
+          "continues_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Set on a series that replaces the later part of another one. The invitations of that one\nare copied when this one is created."
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "description": "The day of the training; for a series, the day it starts."
+          },
+          "exceptions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OccurrenceException"
+            },
+            "description": "Changed or removed occurrences of a series."
+          },
+          "recurrence": {
+            "$ref": "#/components/schemas/Recurrence",
+            "description": "Missing for a training that happens once."
+          },
+          "template_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The workout template to train. It may have been deleted since."
+          }
+        }
+      },
       "ProtectedResourceMetadata": {
         "type": "object",
         "description": "Protected resource metadata of the MCP endpoint (RFC 9728). It tells MCP clients which\nauthorization server signs users in for it: Zitadel.",
@@ -4151,6 +4862,10 @@
           },
           "operation": {
             "$ref": "#/components/schemas/PushOperation"
+          },
+          "planned_training": {
+            "$ref": "#/components/schemas/PlannedTrainingFields",
+            "description": "The planned training's fields, for an `upsert` of a `planned_training`."
           },
           "workout": {
             "$ref": "#/components/schemas/WorkoutFields",
@@ -4272,6 +4987,10 @@
             "type": "string",
             "format": "uuid"
           },
+          "planned_training": {
+            "$ref": "#/components/schemas/PlannedTraining",
+            "description": "The stored planned training, after an applied upsert of a `planned_training`."
+          },
           "result": {
             "anyOf": [
               {
@@ -4308,6 +5027,110 @@
           "emoji": {
             "type": "string",
             "example": "🔥"
+          }
+        }
+      },
+      "ReceivedInvitation": {
+        "type": "object",
+        "description": "A planned training of a friend that the signed-in user is invited to.",
+        "required": [
+          "host",
+          "status",
+          "planned_training",
+          "template",
+          "replacement_templates"
+        ],
+        "properties": {
+          "host": {
+            "$ref": "#/components/schemas/UserSummary",
+            "description": "Who invited."
+          },
+          "planned_training": {
+            "$ref": "#/components/schemas/PlannedTraining"
+          },
+          "replacement_templates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WorkoutTemplate"
+            },
+            "description": "The templates of occurrences that train something else than `template`."
+          },
+          "status": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/InvitationStatus"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "template": {
+            "$ref": "#/components/schemas/WorkoutTemplate",
+            "description": "The template of the planned training."
+          }
+        }
+      },
+      "Recurrence": {
+        "type": "object",
+        "description": "The repeat rule of a series. An empty list means: as the start date of the series.",
+        "required": [
+          "frequency",
+          "interval"
+        ],
+        "properties": {
+          "days_of_month": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "description": "For `monthly`: the days of the month, 1 to 31. Months without such a day are skipped."
+          },
+          "frequency": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Frequency"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "interval": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Every how many days, weeks, months or years. Weeks start on Monday.",
+            "maximum": 999,
+            "minimum": 1
+          },
+          "months": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "description": "For `yearly`: the months, 1 to 12."
+          },
+          "ordinal": {
+            "$ref": "#/components/schemas/Ordinal",
+            "description": "For `monthly` and `yearly`: the day of the month by position instead of by number."
+          },
+          "until": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "description": "Last day the series may occur on. Missing for a series without end."
+          },
+          "weekdays": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "description": "For `weekly`: the weekdays, 1 (Monday) to 7 (Sunday)."
           }
         }
       },

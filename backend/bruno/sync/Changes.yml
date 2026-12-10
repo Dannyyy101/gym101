@@ -100,6 +100,37 @@ examples:
                   "version": 0
                 },
                 "id": "",
+                "planned_training": {
+                  "continues_id": "",
+                  "date": "",
+                  "exceptions": [
+                    {
+                      "date": "",
+                      "replacement": {
+                        "date": "",
+                        "template_id": ""
+                      }
+                    }
+                  ],
+                  "recurrence": {
+                    "days_of_month": [],
+                    "frequency": "daily",
+                    "interval": 0,
+                    "months": [],
+                    "ordinal": {
+                      "day": "monday",
+                      "position": "first"
+                    },
+                    "until": "",
+                    "weekdays": []
+                  },
+                  "template_id": "",
+                  "created_at": "",
+                  "creator_id": "",
+                  "id": "",
+                  "updated_at": "",
+                  "version": 0
+                },
                 "version": 0,
                 "workout": {
                   "ended_at": "2026-12-08T18:05:00Z",

@@ -66,7 +66,8 @@ struct Gym101App: App {
         do {
             return try ModelContainer(
                 for: ExerciseRecord.self, WorkoutTemplateRecord.self, WorkoutRecord.self, FoodEntryRecord.self,
-                ActiveWorkoutRecord.self, CategoryRecord.self, SyncState.self, LocalAccount.self
+                ActiveWorkoutRecord.self, CategoryRecord.self, SyncState.self, LocalAccount.self,
+                PlannedTrainingRecord.self, TrainingInvitationRecord.self
             )
         } catch {
             fatalError("Failed to open the local database: \(error)")
