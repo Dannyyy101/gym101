@@ -12,9 +12,25 @@ struct ZitadelLoginSheet {
         submit(account.password, into: app.webViews.secureTextFields.firstMatch)
     }
 
+    /// Zitadel offers to set up a second factor, unless the user skipped it not long ago.
+    func skipSecondFactorSetup() {
+        let skip = app.webViews.buttons["Skip"]
+        if skip.waitForExistence(timeout: 10) {
+            skip.tap()
+        }
+    }
+
     private func submit(_ text: String, into field: XCUIElement) {
+        focus(field)
+        field.typeText(text + "\n")
+    }
+
+    /// Characters typed while the keyboard is still sliding in are lost, so this waits for it.
+    private func focus(_ field: XCUIElement) {
         XCTAssertTrue(field.waitForExistence(timeout: 30))
         field.tap()
-        field.typeText(text + "\n")
+        let returnKey = app.keyboards.buttons["Go"]
+        let keyboardIsUp = XCTNSPredicateExpectation(predicate: NSPredicate(format: "isHittable == true"), object: returnKey)
+        XCTAssertEqual(XCTWaiter().wait(for: [keyboardIsUp], timeout: 10), .completed)
     }
 }

@@ -14,6 +14,7 @@ The iOS app had no tests ([issue #3](https://github.com/Dannyyy101/gym101/issues
 - **Email and password sign-in for testing:** "Sign In with Email" starts the same sign-in without the Google scope, so Zitadel shows its own login page. The app never handles the password. The button exists in Debug and Dev builds only (compilation condition `EMAIL_SIGN_IN`), not in Release.
 - **A dedicated Zitadel test user**, with its credentials in `UI_TEST_EMAIL` and `UI_TEST_PASSWORD` (repository secrets in CI), never in the repo.
 - **A new simulator per run** (`ios/scripts/run-ui-tests.sh`), so no tokens or local data are left over. The app has no test-only reset.
+- **The test answers the system's dialogs** like a user: it allows notifications, denies Apple Health access, declines saving the password, and skips Zitadel's second-factor setup.
 - **In CI** a job `iOS UI tests` on every pull request runs Postgres and the backend natively: the macOS runner has no nested virtualization, which Docker needs. Locally the backend runs in Docker. This adds to [0037](0037-ci-for-pull-requests.md); the job `iOS` still only builds.
 - **Pull requests from forks skip the job**, because they get no secrets.
 

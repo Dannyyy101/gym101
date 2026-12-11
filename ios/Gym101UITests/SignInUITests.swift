@@ -12,8 +12,12 @@ final class SignInUITests: XCTestCase {
         let app = XCUIApplication()
         app.launch()
 
+        PermissionDialogs(app: app).answer()
         SignInScreen(app: app).startEmailSignIn()
-        ZitadelLoginSheet(app: app).signIn(as: account)
+        let loginSheet = ZitadelLoginSheet(app: app)
+        loginSheet.signIn(as: account)
+        SavePasswordDialog(app: app).dismiss()
+        loginSheet.skipSecondFactorSetup()
         WelcomeScreen(app: app).pickUsername()
 
         XCTAssertTrue(app.buttons["Training"].waitForExistence(timeout: 15))
