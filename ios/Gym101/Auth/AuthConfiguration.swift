@@ -16,16 +16,24 @@ struct AuthConfiguration: Sendable {
     /// Id of the Google identity provider in Zitadel.
     let googleIdentityProviderID: String
 
-    /// `profile` for the name that suggests the username, `offline_access` for refresh tokens, the project as audience of the access token, and the
-    /// Google provider, so Zitadel goes straight to Google instead of showing its login page.
-    var scopes: [String] {
+    /// `profile` for the name that suggests the username, `offline_access` for refresh tokens, the
+    /// project as audience of the access token, and what the sign-in method needs.
+    func scopes(for method: SignInMethod) -> [String] {
         [
             "openid",
             "profile",
             "offline_access",
             "urn:zitadel:iam:org:project:id:\(projectID):aud",
-            "urn:zitadel:iam:org:idp:id:\(googleIdentityProviderID)",
-        ]
+        ] + providerScopes(for: method)
+    }
+
+    /// With the Google provider's scope Zitadel goes straight to Google; without it, Zitadel shows
+    /// its login page.
+    private func providerScopes(for method: SignInMethod) -> [String] {
+        switch method {
+        case .google: ["urn:zitadel:iam:org:idp:id:\(googleIdentityProviderID)"]
+        case .email: []
+        }
     }
 
     static func fromBundle() -> AuthConfiguration {

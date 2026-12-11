@@ -13,7 +13,7 @@ struct SignInPage: View {
             Spacer()
             intro
             Spacer()
-            signInButton
+            signInButtons
                 .padding(.bottom, 24)
         }
         .padding(.horizontal, 20)
@@ -37,9 +37,18 @@ struct SignInPage: View {
         }
     }
 
-    private var signInButton: some View {
+    private var signInButtons: some View {
+        VStack(spacing: 16) {
+            googleButton
+            #if EMAIL_SIGN_IN
+            emailButton
+            #endif
+        }
+    }
+
+    private var googleButton: some View {
         Button {
-            Task { await signIn() }
+            Task { await signIn(with: .google) }
         } label: {
             if isSigningIn {
                 ProgressView()
@@ -52,11 +61,22 @@ struct SignInPage: View {
         .disabled(isSigningIn)
     }
 
-    private func signIn() async {
+    #if EMAIL_SIGN_IN
+    /// For the test users of the UI tests and for development, not in Release builds (decision 0071).
+    private var emailButton: some View {
+        Button("Sign In with Email") {
+            Task { await signIn(with: .email) }
+        }
+        .font(AppFont.bodyStrong)
+        .disabled(isSigningIn)
+    }
+    #endif
+
+    private func signIn(with method: SignInMethod) async {
         isSigningIn = true
         defer { isSigningIn = false }
         do {
-            try await auth.signIn { try await webAuthenticationSession.zitadel($0) }
+            try await auth.signIn(with: method) { try await webAuthenticationSession.zitadel($0) }
             sync.requestSync()
         } catch where error.isCanceledSignIn {
             return

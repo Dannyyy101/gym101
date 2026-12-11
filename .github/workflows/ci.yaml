@@ -1,6 +1,7 @@
 name: CI
 
-# Builds and tests the backend and builds the iOS app on every pull request (decision 0037).
+# Builds and tests the backend, builds the iOS app (decision 0037), and runs its UI tests
+# (decision 0071) on every pull request.
 on:
   pull_request:
 
@@ -45,3 +46,46 @@ jobs:
             -skipPackagePluginValidation \
             -skipMacroValidation \
             build
+
+  ios-ui-tests:
+    name: iOS UI tests
+    runs-on: xcode-27
+    # pull requests from forks get no secrets, so the test user can't sign in
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    timeout-minutes: 60
+    env:
+      # initdb and Postgres on macOS need a locale
+      LC_ALL: en_US.UTF-8
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+      # the runner has no Docker (no nested virtualization), so Postgres and the backend run natively
+      - name: Start Postgres
+        run: |
+          brew install postgresql@18
+          bin="$(brew --prefix postgresql@18)/bin"
+          "$bin/initdb" -D "$RUNNER_TEMP/postgres" -U gym101 --auth=trust
+          "$bin/pg_ctl" -D "$RUNNER_TEMP/postgres" -l "$RUNNER_TEMP/postgres.log" -w start
+          "$bin/createdb" -h localhost -U gym101 gym101
+      - name: Build the backend
+        working-directory: backend
+        run: cargo build --locked --bin gym101-backend
+      # same settings as backend/compose.yaml; access tokens come from the production Zitadel
+      - name: Start the backend
+        working-directory: backend
+        env:
+          DATABASE_URL: postgres://gym101@localhost:5432/gym101
+          AUTH_ISSUER: https://auth.project101.tech
+          AUTH_AUDIENCE: "403052616663171097"
+          PUBLIC_URL: http://localhost:8080
+        run: |
+          nohup target/debug/gym101-backend > "$RUNNER_TEMP/backend.log" 2>&1 &
+          curl -fsS --retry 30 --retry-delay 1 --retry-connrefused http://localhost:8080/health
+      - name: Run the UI tests
+        env:
+          UI_TEST_EMAIL: ${{ secrets.UI_TEST_EMAIL }}
+          UI_TEST_PASSWORD: ${{ secrets.UI_TEST_PASSWORD }}
+        run: ios/scripts/run-ui-tests.sh
+      - name: Show the backend log
+        if: failure()
+        run: cat "$RUNNER_TEMP/backend.log"

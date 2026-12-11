@@ -50,10 +50,11 @@ final class AuthSession {
 
     /// Runs the sign-in. `authenticate` shows the URL in a browser session and returns the
     /// redirect URL it ends on.
-    func signIn(using authenticate: (URL) async throws -> URL) async throws {
+    func signIn(with method: SignInMethod, using authenticate: (URL) async throws -> URL) async throws {
         let request = AuthorizationRequest.make(
             endpoint: try await endpoints.endpoints().authorizationEndpoint,
-            configuration: configuration
+            configuration: configuration,
+            method: method
         )
         let code = try request.code(from: try await authenticate(request.url))
         let response = try await tokenClient.exchange(code: code, verifier: request.pkce.verifier)
