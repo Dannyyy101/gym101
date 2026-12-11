@@ -22,6 +22,8 @@ enum AppColor {
     static let onAccent = Color(light: 0xFFFFFF, dark: 0x0E0E10)
     /// Destructive actions such as delete. The system red, so it reads as "delete" like everywhere in iOS.
     static let destructive = Color(uiColor: .systemRed)
+    /// Checked-off sets and finished exercises of the running workout. The system green.
+    static let completed = Color(uiColor: .systemGreen)
     /// Recovery levels. The system's traffic-light colors, so high, medium, and low read at a glance.
     static let recoveryHigh = Color(uiColor: .systemGreen)
     static let recoveryMedium = Color(uiColor: .systemYellow)

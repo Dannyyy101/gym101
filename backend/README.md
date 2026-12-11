@@ -34,6 +34,6 @@ curl -s https://auth.project101.tech/oauth/v2/token \
 
 ## MCP server
 
-`POST /mcp` is an MCP server (decision 0057) for AI assistants such as Claude. It acts on the data of the user who signed in to the assistant through Zitadel. Tools: `search_foods`, `track_food`, `get_food_day`, `list_workouts`, `get_workout`, `list_workout_templates`, `get_workout_template`, `list_exercises`, `get_exercise`, `create_workout_template`.
+`POST /mcp` is an MCP server (decision 0057) for AI assistants such as Claude. It acts on the data of the user who signed in to the assistant through Zitadel. Tools: `search_foods`, `track_food`, `update_tracked_food`, `delete_tracked_food`, `get_food_day`, `list_workouts`, `get_workout`, `list_workout_templates`, `get_workout_template`, `list_exercises`, `get_exercise`, `create_workout_template`.
 
 Zitadel has no dynamic client registration, so the assistant needs the client id of a Zitadel application in the project `gym101` (access token type JWT, refresh token on, redirect URI of the assistant). In Claude, add a custom connector with the URL `https://gym101-api.project101.tech/mcp` and enter the client id under the advanced settings.

@@ -1,17 +1,24 @@
 import SwiftData
 import SwiftUI
 
-/// Shows the running workout as a sheet over the app whenever one exists, also after the app
-/// was restarted. "Finish" replaces it with the success screen; "Done" or "Discard Workout" close it.
+/// Shows the running workout as a sheet over the app: when it starts and after the app was
+/// restarted. Swiping it down leaves the workout running (decision 0066). "Finish" replaces it
+/// with the success screen; "Done" or "Discard Workout" close it.
 struct ActiveWorkoutPresenter: ViewModifier {
+    /// Whether the user wants to see the running workout, `false` after swiping it down.
+    @Binding var isExpanded: Bool
     @Query private var activeWorkouts: [ActiveWorkoutRecord]
     /// The workout just finished, shown on the success screen until the user leaves it.
     @State private var finishedWorkout: WorkoutRecord?
 
     func body(content: Content) -> some View {
-        content.sheet(isPresented: isPresented) {
-            sheetContent.interactiveDismissDisabled()
-        }
+        content
+            .sheet(isPresented: isPresented) {
+                sheetContent
+                    .interactiveDismissDisabled(activeWorkouts.isEmpty)
+                    .presentationDragIndicator(activeWorkouts.isEmpty ? .hidden : .visible)
+            }
+            .onChange(of: activeWorkouts.first?.id) { expandNewWorkout() }
     }
 
     @ViewBuilder
@@ -23,15 +30,25 @@ struct ActiveWorkoutPresenter: ViewModifier {
         }
     }
 
-    /// Follows whether a workout runs or its success screen is shown; the user can't swipe it away.
+    /// Shown for an expanded running workout and for the success screen. Only the running
+    /// workout can be swiped away, which minimizes it.
     private var isPresented: Binding<Bool> {
-        Binding(get: { !activeWorkouts.isEmpty || finishedWorkout != nil }, set: { _ in })
+        Binding(
+            get: { (isExpanded && !activeWorkouts.isEmpty) || finishedWorkout != nil },
+            set: { if !$0 { isExpanded = false } }
+        )
+    }
+
+    /// A workout that just started is shown, even if the one before was minimized.
+    private func expandNewWorkout() {
+        guard !activeWorkouts.isEmpty else { return }
+        isExpanded = true
     }
 }
 
 extension View {
     /// Shows the running workout over this view (see `ActiveWorkoutPresenter`).
-    func activeWorkoutSheet() -> some View {
-        modifier(ActiveWorkoutPresenter())
+    func activeWorkoutSheet(isExpanded: Binding<Bool>) -> some View {
+        modifier(ActiveWorkoutPresenter(isExpanded: isExpanded))
     }
 }

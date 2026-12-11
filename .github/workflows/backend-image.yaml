@@ -1,30 +1,19 @@
 name: Backend image
 
-# Builds the backend image, tagged with the commit SHA, and writes the tag into the infra repository
-# (values/gym101.yaml). Argo CD sees that commit and deploys exactly this build; the cluster is never touched from
-# here (GitOps, decision 0034).
+# Builds the backend image, tagged with the commit SHA, and writes the tag into the values file of one environment in
+# the infra repository. Argo CD sees that commit and deploys exactly this build; the cluster is never touched from
+# here (GitOps, decision 0034). Called by backend-dev.yaml and backend-prod.yaml (decision 0068).
 on:
-  push:
-    branches: main
-    # only what goes into the image (backend/Dockerfile)
-    paths:
-      - "backend/Cargo.toml"
-      - "backend/Cargo.lock"
-      - "backend/src/**"
-      - "backend/migrations/**"
-      - "backend/Dockerfile"
-      - "backend/.dockerignore"
-      - ".github/workflows/backend-image.yaml"
-  workflow_dispatch:
+  workflow_call:
+    inputs:
+      app:
+        description: Argo CD application to deploy; its tag is written to values/<app>.yaml in the infra repository
+        required: true
+        type: string
 
 permissions:
   contents: read
   packages: write
-
-# deploys in commit order, a newer run never overtakes an older one
-concurrency:
-  group: backend-image
-  cancel-in-progress: false
 
 jobs:
   image:
@@ -69,19 +58,21 @@ jobs:
         working-directory: infra
         env:
           SHA: ${{ github.sha }}
+          APP: ${{ inputs.app }}
         run: |
-          yq -i ".image.tag = \"${SHA}\"" values/gym101.yaml
+          yq -i ".image.tag = \"${SHA}\"" "values/${APP}.yaml"
           git diff
       - name: Commit and push
         working-directory: infra
         env:
           SHA: ${{ github.sha }}
+          APP: ${{ inputs.app }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add values/gym101.yaml
+          git add "values/${APP}.yaml"
           git diff --cached --quiet && exit 0
-          git commit -m "deploy(gym101): ${SHA::7}" \
+          git commit -m "deploy(${APP}): ${SHA::7}" \
             -m "https://github.com/${{ github.repository }}/commit/${SHA}"
           # someone else may have pushed to infra in the meantime
           for attempt in 1 2 3; do

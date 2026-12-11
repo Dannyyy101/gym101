@@ -7,6 +7,7 @@ struct ContentView: View {
     @Query private var accounts: [LocalAccount]
     @State private var selectedTabID = AppTab.today.id
     @State private var navigations = TabNavigations()
+    @State private var isWorkoutExpanded = true
 
     var body: some View {
         if auth.state == .signedOut {
@@ -22,11 +23,13 @@ struct ContentView: View {
         VStack(spacing: 0) {
             TabPages(tabs: AppTab.all, selection: selectedTabID, navigations: navigations)
 
+            MinimizedWorkoutBar(onExpand: { isWorkoutExpanded = true })
+
             AppTabBar(tabs: AppTab.all, selection: $selectedTabID, onReselect: popSelectedTabToRoot)
                 .padding(.horizontal, 20)
         }
         .background(AppColor.background.ignoresSafeArea())
-        .activeWorkoutSheet()
+        .activeWorkoutSheet(isExpanded: $isWorkoutExpanded)
         .onChange(of: notificationRouter.pendingRoute, initial: true) { openPendingRoute() }
     }
 

@@ -1,7 +1,7 @@
 # 0031: Running workouts started from templates
 
 - **Date:** 2026-12-08
-- **Status:** Accepted, sets per side added in [0035](0035-sets-per-side.md)
+- **Status:** Accepted, sets per side added in [0035](0035-sets-per-side.md), minimizing in [0066](0066-minimize-running-workout.md), green completion in [0067](0067-green-completed-sets-and-exercises.md)
 - **Replaces parts of:** [0029](0029-template-pages-with-set-tables.md) ("Start" was not built)
 
 ## Context

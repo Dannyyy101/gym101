@@ -1,0 +1,22 @@
+name: Backend prod
+
+# A release tag (v1.2.3) deploys the backend of the tagged commit to production (decision 0068).
+on:
+  push:
+    tags: "v*"
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: backend-prod
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Prod
+    uses: ./.github/workflows/backend-image.yaml
+    with:
+      app: gym101
+    secrets: inherit

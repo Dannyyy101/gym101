@@ -17,6 +17,7 @@ struct ActiveSetRow: View {
             }
             SetCheckButton(isCompleted: set.isCompleted, action: toggle)
         }
+        .completedSetRow(set.isCompleted)
     }
 
     @ViewBuilder

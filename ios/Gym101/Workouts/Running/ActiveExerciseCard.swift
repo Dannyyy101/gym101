@@ -32,6 +32,7 @@ struct ActiveExerciseCard: View {
             addSetButton
         }
         .card()
+        .completedExerciseCard(entry.isCompleted)
     }
 
     /// The value columns of the exercise's tracking type. The rest sits between the rows.

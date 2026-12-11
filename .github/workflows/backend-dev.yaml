@@ -1,0 +1,34 @@
+name: Backend dev
+
+# Every push to main that changes the backend is deployed to dev (decision 0068).
+on:
+  push:
+    branches: main
+    # only what goes into the image (backend/Dockerfile)
+    paths:
+      - "backend/Cargo.toml"
+      - "backend/Cargo.lock"
+      - "backend/src/**"
+      - "backend/migrations/**"
+      - "backend/Dockerfile"
+      - "backend/.dockerignore"
+      - ".github/workflows/backend-dev.yaml"
+      - ".github/workflows/backend-image.yaml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+# deploys in commit order, a newer run never overtakes an older one
+concurrency:
+  group: backend-dev
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Dev
+    uses: ./.github/workflows/backend-image.yaml
+    with:
+      app: gym101-dev
+    secrets: inherit
