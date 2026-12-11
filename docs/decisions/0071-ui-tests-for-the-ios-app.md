@@ -19,7 +19,8 @@ The iOS app had no tests ([issue #3](https://github.com/Dannyyy101/gym101/issues
 
 ## Consequences
 
-- The test user can sign in to production too, so it needs a strong password. The repository is public and so are its CI logs: GitHub masks the secrets in them, which only works if they appear unchanged, so the password should be letters and digits only.
+- The test user can sign in to production too, so it needs a strong password.
+- The repository is public and so are its CI logs. `xcodebuild` prints typed text and cuts long text off, which GitHub's masking of secrets doesn't catch, so `run-ui-tests.sh` removes typed text from the output. For the same reason CI uploads no test result bundle.
 - The tests depend on the production Zitadel and on the layout of its login page.
 - Postgres and the backend settings are now defined twice, in `backend/compose.yaml` and in `ci.yaml`.
 - "Sign in again" after an expired session still goes to Google, also for the test user.
