@@ -18,6 +18,8 @@ hide_typed_text() {
 # a new simulator has no tokens in its Keychain and no local data
 simulator=$(xcrun simctl create gym101-ui-tests "iPhone 17")
 trap 'xcrun simctl delete "$simulator"' EXIT
+# the first boot takes minutes on a slow runner; launching the app meanwhile times out
+xcrun simctl bootstatus "$simulator" -b
 
 # xcodebuild passes TEST_RUNNER_ variables to the tests, without the prefix
 TEST_RUNNER_UI_TEST_EMAIL="$UI_TEST_EMAIL" \

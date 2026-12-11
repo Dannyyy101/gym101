@@ -8,7 +8,7 @@ struct SavePasswordDialog {
     /// Declines the offer, if there is one. The dialog covers the page until then.
     func dismiss() {
         let button = app.buttons["Not Now"]
-        if button.waitForExistence(timeout: 15) {
+        if button.waitForExistence(timeout: 60) {
             button.tap()
         }
     }

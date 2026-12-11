@@ -13,14 +13,14 @@ struct SignInScreen {
 
     private func tapEmailButton() {
         let button = app.buttons["Sign In with Email"]
-        XCTAssertTrue(button.waitForExistence(timeout: 30))
+        XCTAssertTrue(button.waitForExistence(timeout: 60))
         button.tap()
     }
 
     /// iOS asks before an app opens a sign-in page. The dialog belongs to SpringBoard.
     private func confirmSystemDialog() {
         let button = XCUIApplication(bundleIdentifier: "com.apple.springboard").buttons["Continue"]
-        XCTAssertTrue(button.waitForExistence(timeout: 10))
+        XCTAssertTrue(button.waitForExistence(timeout: 60))
         button.tap()
     }
 }

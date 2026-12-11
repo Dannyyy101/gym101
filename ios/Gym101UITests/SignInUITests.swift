@@ -20,6 +20,6 @@ final class SignInUITests: XCTestCase {
         loginSheet.skipSecondFactorSetup()
         WelcomeScreen(app: app).pickUsername()
 
-        XCTAssertTrue(app.buttons["Training"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.buttons["Training"].waitForExistence(timeout: 60))
     }
 }
