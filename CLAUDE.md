@@ -38,6 +38,12 @@
   rm -rf bruno && bru import openapi -s openapi.json -o . -n gym101 && mv gym101 bruno
   ```
 
+### 7. Every feature has an issue, a branch, and a pull request
+
+- Every feature has a GitHub issue. If there is none yet, create it before starting work.
+- Always work on a dedicated branch, never directly on `main`.
+- Every branch has a pull request that links the issue (e.g. `Closes #12` in the description).
+
 ## Project structure
 
 - `backend/`: Rust/Axum backend with Dockerfile and `compose.yaml` for local development with Postgres.

@@ -21,6 +21,6 @@ This replaces the trigger of [0034](0034-deploy-backend-via-infra.md): `main` no
 ## Consequences
 
 - A backend change reaches production only with a release: `git tag v1.0.0 && git push origin v1.0.0`.
-- The iOS app is unchanged: Release builds use production ([0036](0036-release-builds-use-the-production-api.md)), Debug builds the local backend. An app built from `main` can therefore be ahead of the production backend until the next release.
+- Release builds of the iOS app still use production ([0036](0036-release-builds-use-the-production-api.md)), Debug builds the local backend. A Release app built from `main` can therefore be ahead of the production backend until the next release. The dev backend is used by the Dev build ([0069](0069-ios-dev-configuration.md)).
 - A rollback is still a `git revert` of the deploy commit in infra.
 - Dev needs a one-time setup: the secret `gym101-dev-secrets` and a route in the Cloudflare tunnel (`infra/argocd/README.md`).

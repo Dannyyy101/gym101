@@ -54,7 +54,7 @@ xcrun simctl launch "iPhone 17" com.gym101.Gym101
 
 ### 5. Run the backend for syncing
 
-The app stores exercises on the device and syncs them with the backend from the build setting `API_BASE_URL`: `http://localhost:8080` in Debug, the production backend `https://gym101-api.project101.tech` in Release (decision 0036). Without the backend the app still works, it just doesn't sync. To start the backend, run this from `backend/`:
+The app stores exercises on the device and syncs them with the backend from the build setting `API_BASE_URL`: `http://localhost:8080` in Debug, the production backend `https://gym101-api.project101.tech` in Release (decision 0036), and the dev backend `https://dev-gym101-api.project101.tech` in Dev (decision 0069). Without the backend the app still works, it just doesn't sync. To start the backend, run this from `backend/`:
 
 ```sh
 docker compose up -d --build
@@ -62,7 +62,7 @@ docker compose up -d --build
 
 ### 6. Sign in
 
-The app signs in with Google through Zitadel (decision 0022). The build settings below are written to `Info.plist` and set in the project for Debug and Release. The `REPLACE_WITH_…` values come from the Zitadel setup (section "Zitadel: Login für gym101" in `infra/argocd/README.md`):
+The app signs in with Google through Zitadel (decision 0022). The build settings below are written to `Info.plist` and set in the project for Debug, Dev and Release. The `REPLACE_WITH_…` values come from the Zitadel setup (section "Zitadel: Login für gym101" in `infra/argocd/README.md`):
 
 | Build setting | Value |
 |---|---|
@@ -88,6 +88,14 @@ xcrun simctl launch "Apple Watch Ultra 4 (49mm)" com.gym101.Gym101.watchkitapp
 ```
 
 The watch shows the templates once the iPhone app has sent them. Open the iPhone app to send them.
+
+### 8. Run the Dev app on the iPhone
+
+The scheme `Gym101 Dev` builds the app against the dev backend (decision 0069). It installs as its own app "gym101 Dev" next to the production app, with its own data and sign-in. Pick the scheme in Xcode, or run:
+
+```sh
+scripts/run-on-iphone.sh Dev
+```
 
 ### Useful extras
 
