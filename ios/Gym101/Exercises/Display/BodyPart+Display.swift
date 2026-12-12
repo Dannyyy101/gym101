@@ -3,6 +3,7 @@ extension BodyPart {
         switch self {
         case .chest: "Chest"
         case .shoulders: "Shoulders"
+        case .neck: "Neck"
         case .traps: "Traps"
         case .lats: "Lats"
         case .upperBack: "Upper Back"
