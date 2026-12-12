@@ -22,7 +22,7 @@ struct StressGauge: View {
             }
             VStack(spacing: 2) {
                 Text(score.map(String.init) ?? "–")
-                    .font(AppFont.displayLarge.monospacedDigit())
+                    .font(AppFont.displayMedium.monospacedDigit())
                     .foregroundStyle(AppColor.text)
                 Text(levelTitle)
                     .font(AppFont.captionStrong)
