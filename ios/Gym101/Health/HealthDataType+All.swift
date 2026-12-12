@@ -9,6 +9,7 @@ extension HealthDataType {
     static let respiratoryRate = quantity(.respiratoryRate, HKUnit.count().unitDivided(by: .minute()))
     static let oxygenSaturation = quantity(.oxygenSaturation, .percent())
     static let wristTemperature = quantity(.appleSleepingWristTemperature, .degreeCelsius())
+    static let bodyMass = quantity(.bodyMass, .gramUnit(with: .kilo))
 
     /// Every type the app reads. A new type is one more entry: the app asks for access to it on
     /// the next launch.
@@ -21,7 +22,7 @@ extension HealthDataType {
         .quantity(.appleExerciseTime, .minute()),
         .quantity(.flightsClimbed, .count()),
         // Body
-        .quantity(.bodyMass, .gramUnit(with: .kilo)),
+        bodyMass,
         .quantity(.bodyFatPercentage, .percent()),
         .quantity(.leanBodyMass, .gramUnit(with: .kilo)),
         .quantity(.height, .meter()),

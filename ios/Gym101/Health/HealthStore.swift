@@ -1,7 +1,7 @@
 import HealthKit
 import OSLog
 
-/// Reads Apple Health (decision 0038). The app only reads; it writes nothing to Apple Health.
+/// Reads Apple Health (decision 0038) and writes the values the user logs in the app (decision 0080).
 final class HealthStore: @unchecked Sendable {
     private let store = HKHealthStore()
     private let logger = Logger(subsystem: "com.gym101.Gym101", category: "Health")
@@ -33,6 +33,22 @@ final class HealthStore: @unchecked Sendable {
         } catch {
             logger.error("Asking for Apple Health access failed: \(error.localizedDescription)")
         }
+    }
+
+    /// Asks for write access to the types. HealthKit only shows its sheet for types it hasn't asked
+    /// about yet. Returns once the user has answered.
+    func requestWriteAccess(to types: [HealthDataType]) async throws {
+        try await store.requestAuthorization(toShare: Set(types.map(\.sampleType)), read: [])
+    }
+
+    /// Saves `value` of a quantity type at `date`, in the type's unit. Throws if the user denied
+    /// write access to the type.
+    func save(_ value: Double, of type: HealthDataType, at date: Date) async throws {
+        guard let quantityType = type.sampleType as? HKQuantityType, let unit = type.unit else {
+            throw HealthStoreError.notAQuantityType
+        }
+        let quantity = HKQuantity(unit: unit, doubleValue: value)
+        try await store.save(HKQuantitySample(type: quantityType, quantity: quantity, start: date, end: date))
     }
 
     /// The user's age in whole years today, `nil` if it isn't in Apple Health or access was denied.

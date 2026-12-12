@@ -389,6 +389,7 @@
 				INFOPLIST_FILE = "Gym101-Info.plist";
 				INFOPLIST_KEY_NSCameraUsageDescription = "gym101 uses the camera to scan the barcode of a food.";
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "gym101 reads your activity, body measurements, heart, sleep, workout, and nutrition data from Apple Health to show it in the app.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "gym101 saves the body weight you log in the app to Apple Health.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -427,6 +428,7 @@
 				INFOPLIST_FILE = "Gym101-Info.plist";
 				INFOPLIST_KEY_NSCameraUsageDescription = "gym101 uses the camera to scan the barcode of a food.";
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "gym101 reads your activity, body measurements, heart, sleep, workout, and nutrition data from Apple Health to show it in the app.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "gym101 saves the body weight you log in the app to Apple Health.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -465,6 +467,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "gym101 Dev";
 				INFOPLIST_KEY_NSCameraUsageDescription = "gym101 uses the camera to scan the barcode of a food.";
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "gym101 reads your activity, body measurements, heart, sleep, workout, and nutrition data from Apple Health to show it in the app.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "gym101 saves the body weight you log in the app to Apple Health.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

@@ -1,7 +1,7 @@
 # 0038: Reading Apple Health in the app
 
 - **Date:** 2026-12-09
-- **Status:** Accepted
+- **Status:** Accepted, partly replaced by [0080](0080-weight-tracking-in-apple-health.md) (the app writes body weight to Apple Health)
 - **Extends:** [0021](0021-sync-core-for-all-data-types.md) (Apple Health is not part of the sync)
 
 ## Context
