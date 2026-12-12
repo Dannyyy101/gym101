@@ -13,10 +13,12 @@ actor MorningSleepNotifier {
         self.store = store
     }
 
-    /// Sends the notification if today's night is recorded and wasn't announced yet.
+    /// Sends the notification if it is morning, today's night is recorded, and it wasn't announced
+    /// yet.
     /// - Returns: `false` if Apple Health couldn't be read (e.g. while the iPhone is locked), so
     ///   HealthKit tries again later.
     func notifyIfNightArrived() async -> Bool {
+        guard SleepNotificationTime.isMorning(.now) else { return true }
         let today: DaySummary?
         do {
             today = try await HealthSummaryLoader(store: store).summaries().last
