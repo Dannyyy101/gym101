@@ -40,6 +40,7 @@ pub enum Equipment {
 pub enum BodyPart {
     Chest,
     Shoulders,
+    Neck,
     Traps,
     Lats,
     UpperBack,
