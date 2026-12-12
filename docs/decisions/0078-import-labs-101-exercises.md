@@ -20,5 +20,5 @@ Production holds only a few exercises. The exercise library of Labs-101 should b
 
 ## Consequences
 
-- "Chin Tucks" has no body part, because there is none for the neck.
+- The neck stretches and "Chin Tucks" use `neck` ([0079](0079-neck-body-part.md)), so the script may only run once the backend with it is deployed.
 - Dev and local databases don't get the exercises or categories unless the script is run there too.

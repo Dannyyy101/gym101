@@ -2,6 +2,9 @@
 -- whose name already exists (ignoring case) are left untouched, so running it again adds nothing.
 -- `creator` is the users.id that becomes the creator, the only user who may delete them, e.g.:
 --
+-- Run it only against a backend that knows the body part neck (decision 0079); an older one can no
+-- longer read the exercises.
+--
 --   kubectl -n gym101 exec -i gym101-postgres-0 -- \
 --     psql -U gym101 -d gym101 -v creator=<users.id> < scripts/import-labs-101-exercises.sql
 
@@ -95,8 +98,8 @@ INSERT INTO import (name, category, tracking_type, equipment, unilateral, body_p
 ('Wall Slides', 'Stretching', 'reps', 'bodyweight', false, '{shoulders,upper_back,traps}', NULL),
 ('Handstand', 'Strength training', 'time', 'bodyweight', false, '{shoulders,abs,traps,quadriceps,triceps}', 'Schweizer Handstände an der Wand'),
 ('Band Pull-Aparts', 'Stretching', 'reps', 'band', false, '{upper_back,shoulders,traps}', NULL),
-('Chin Tucks (Kinn nach hinten schieben)', 'Stretching', 'reps', 'bodyweight', false, '{}', NULL),
-('Nacken-Seitdehnung', 'Stretching', 'time', 'bodyweight', true, '{traps}', NULL),
+('Chin Tucks (Kinn nach hinten schieben)', 'Stretching', 'reps', 'bodyweight', false, '{neck}', NULL),
+('Nacken-Seitdehnung', 'Stretching', 'time', 'bodyweight', true, '{neck,traps}', NULL),
 ('BWS-Rotation (Open Book)', 'Stretching', 'reps', 'bodyweight', true, '{upper_back,obliques}', NULL),
 ('Brust-Dehnung im Türrahmen', 'Stretching', 'time', 'bodyweight', false, '{chest,shoulders}', NULL),
 ('Katze-Kuh', 'Stretching', 'reps', 'bodyweight', false, '{lower_back,upper_back,abs}', NULL),
