@@ -34,7 +34,7 @@ struct SignInAgainRow: View {
 
     private func signIn() async {
         do {
-            try await auth.signIn { try await webAuthenticationSession.zitadel($0) }
+            try await auth.signIn(with: .google) { try await webAuthenticationSession.zitadel($0) }
             sync.requestSync()
         } catch where error.isCanceledSignIn {
             return

@@ -6,7 +6,7 @@ struct AuthorizationRequest {
     let state: String
     let pkce: PKCE
 
-    static func make(endpoint: URL, configuration: AuthConfiguration) -> AuthorizationRequest {
+    static func make(endpoint: URL, configuration: AuthConfiguration, method: SignInMethod) -> AuthorizationRequest {
         let state = Base64URL.random(byteCount: 16)
         let pkce = PKCE.generate()
         var components = URLComponents(url: endpoint, resolvingAgainstBaseURL: false)!
@@ -14,7 +14,7 @@ struct AuthorizationRequest {
             URLQueryItem(name: "client_id", value: configuration.clientID),
             URLQueryItem(name: "redirect_uri", value: AuthConfiguration.redirectURI),
             URLQueryItem(name: "response_type", value: "code"),
-            URLQueryItem(name: "scope", value: configuration.scopes.joined(separator: " ")),
+            URLQueryItem(name: "scope", value: configuration.scopes(for: method).joined(separator: " ")),
             URLQueryItem(name: "state", value: state),
             URLQueryItem(name: "code_challenge", value: pkce.challenge),
             URLQueryItem(name: "code_challenge_method", value: "S256"),

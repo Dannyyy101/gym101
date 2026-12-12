@@ -97,6 +97,29 @@ The scheme `Gym101 Dev` builds the app against the dev backend (decision 0069). 
 scripts/run-on-iphone.sh Dev
 ```
 
+### 9. Run the UI tests
+
+The UI tests (decision 0071) sign in at Zitadel with email and password and use the backend on `localhost:8080`. They need an empty database. A second Compose project gives them their own, so your development data stays. From `backend/`:
+
+```sh
+docker compose down
+docker compose -p gym101-ui-tests up -d --build --wait
+```
+
+Then from this folder, with the credentials of the test user:
+
+```sh
+UI_TEST_EMAIL=... UI_TEST_PASSWORD=... scripts/run-ui-tests.sh
+```
+
+Afterwards, delete the test database from `backend/`:
+
+```sh
+docker compose -p gym101-ui-tests down -v
+```
+
+The test user is a Zitadel user with a password, a verified email, no forced password change, and no multi-factor prompt. In CI, the credentials are the repository secrets `UI_TEST_EMAIL` and `UI_TEST_PASSWORD`.
+
 ### Useful extras
 
 ```sh
