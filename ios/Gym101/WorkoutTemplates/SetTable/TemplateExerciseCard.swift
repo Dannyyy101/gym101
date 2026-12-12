@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// An exercise of a template on the detail page: header, then its sets as a table. The rest
-/// column only shows if a set has a rest time.
+/// An exercise of a template on the detail page: header, its sets as a table, and "Progress".
+/// The rest column only shows if a set has a rest time.
 struct TemplateExerciseCard: View {
     let entry: TemplateExerciseValue
     let name: String
@@ -22,6 +22,7 @@ struct TemplateExerciseCard: View {
                     )
                 }
             }
+            ProgressButton(exerciseID: entry.exerciseID, name: name, exercise: exercise)
         }
         .card()
     }
