@@ -1,30 +1,34 @@
 import Foundation
 
-/// Puts the planned trainings, invitations and finished workouts on their days.
+/// Puts the planned trainings, invitations and finished workouts of every sport on their days.
 struct PlanningCalendar {
     private let plans: [PlannedTrainingRecord]
     private let invitations: [TrainingInvitationRecord]
     private let templates: [WorkoutTemplateRecord]
     private let templateNames: [UUID: String]
     private let workoutsByDay: [CalendarDay: [WorkoutRecord]]
+    private let enduranceByDay: [CalendarDay: [EnduranceWorkout]]
 
     init(
         plans: [PlannedTrainingRecord],
         invitations: [TrainingInvitationRecord],
         templates: [WorkoutTemplateRecord],
-        workouts: [WorkoutRecord]
+        workouts: [WorkoutRecord],
+        enduranceWorkouts: [EnduranceWorkout]
     ) {
         self.plans = plans
         self.invitations = invitations
         self.templates = templates
         templateNames = Dictionary(templates.map { ($0.id, $0.name) }, uniquingKeysWith: { first, _ in first })
         workoutsByDay = Dictionary(grouping: workouts) { CalendarDay(date: $0.startedAt) }
+        enduranceByDay = Dictionary(grouping: enduranceWorkouts, by: \.day)
     }
 
     func activities(on day: CalendarDay) -> DayActivities {
         let completed = (workoutsByDay[day] ?? []).sorted { $0.startedAt < $1.startedAt }
         let planned = ownEntries(on: day) + invitedEntries(on: day)
-        return DayActivities(completed: completed, planned: open(planned, after: completed))
+        let endurance = (enduranceByDay[day] ?? []).sorted { $0.interval.start < $1.interval.start }
+        return DayActivities(completed: completed, endurance: endurance, planned: open(planned, after: completed))
     }
 
     /// Plans whose template was deleted are left out.
