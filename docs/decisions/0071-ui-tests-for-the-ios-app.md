@@ -1,7 +1,7 @@
 # 0071: UI tests for the iOS app
 
 - **Date:** 2026-12-11
-- **Status:** Accepted
+- **Status:** Accepted, CI job removed by [0077](0077-no-ui-tests-in-ci.md)
 
 ## Context
 
