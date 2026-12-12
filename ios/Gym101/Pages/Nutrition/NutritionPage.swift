@@ -19,7 +19,6 @@ struct NutritionPage: View {
             }
             .listStyle(.insetGrouped)
             .listSectionSpacing(20)
-            .contentMargins(.horizontal, 0, for: .scrollContent)
             .contentMargins(.top, 8, for: .scrollContent)
             .scrollContentBackground(.hidden)
             .scrollIndicators(.hidden)
