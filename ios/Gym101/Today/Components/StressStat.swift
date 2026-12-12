@@ -9,7 +9,7 @@ struct StressStat: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(score.map(String.init) ?? "–")
-                .font(AppFont.displayLarge.monospacedDigit())
+                .font(AppFont.displayMedium.monospacedDigit())
                 .foregroundStyle(score.map { StressLevel(score: $0).color } ?? AppColor.textMuted)
             Text(title)
                 .font(AppFont.subheadline)

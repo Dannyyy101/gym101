@@ -28,7 +28,7 @@ struct VitalCard: View {
     private var value: some View {
         HStack(alignment: .firstTextBaseline, spacing: 4) {
             Text(valueText)
-                .font(AppFont.displayMedium.monospacedDigit())
+                .font(AppFont.displaySmall.monospacedDigit())
                 .foregroundStyle(AppColor.text)
             if let unit = reading.vital.unit, reading.value != nil {
                 Text(unit)

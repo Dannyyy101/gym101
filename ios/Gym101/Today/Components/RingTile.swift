@@ -12,7 +12,7 @@ struct RingTile: View {
         VStack(spacing: 10) {
             ScoreRing(progress: progress, color: color, lineWidth: 7) {
                 Text(value)
-                    .font(AppFont.displayMedium.monospacedDigit())
+                    .font(AppFont.displaySmall.monospacedDigit())
                     .foregroundStyle(AppColor.text)
                     .minimumScaleFactor(0.6)
                     .lineLimit(1)
