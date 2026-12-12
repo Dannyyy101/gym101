@@ -1,0 +1,2 @@
+# Only the owner may change the CI/CD pipeline (decision 0076). This also covers this file.
+/.github/ @Dannyyy101
