@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// An exercise of the running workout: header, its sets with the rest time between them, and
-/// "Add Set", which copies the last set (of every side). The rest follows the last row of a set
+/// An exercise of the running workout: header, its sets with the rest time between them,
+/// "Progress", and "Add Set", which copies the last set (of every side). The rest follows the last row of a set
 /// and its timer starts once every row of the set is checked off.
 struct ActiveExerciseCard: View {
     @Binding var entry: ActiveExerciseValue
@@ -29,7 +29,7 @@ struct ActiveExerciseCard: View {
                     }
                 }
             }
-            addSetButton
+            footer
         }
         .card()
         .completedExerciseCard(entry.isCompleted)
@@ -38,6 +38,16 @@ struct ActiveExerciseCard: View {
     /// The value columns of the exercise's tracking type. The rest sits between the rows.
     private var columns: [SetColumn] {
         SetColumn.values(for: exercise?.trackingTypeValue ?? "")
+    }
+
+    private var footer: some View {
+        HStack(spacing: 0) {
+            ProgressButton(exerciseID: entry.exerciseID, name: name, exercise: exercise)
+            Rectangle()
+                .fill(AppColor.line)
+                .frame(width: 1, height: 24)
+            addSetButton
+        }
     }
 
     private var addSetButton: some View {
