@@ -1,3 +1,4 @@
+import SwiftData
 import SwiftUI
 
 /// The completed trainings of every sport and the planned trainings of one day, or a rest day. "+"
@@ -6,6 +7,7 @@ struct DayActivitySection: View {
     let day: CalendarDay
     let activities: DayActivities
     let onAdd: () -> Void
+    @Query private var posted: [PostedEnduranceWorkout]
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -14,8 +16,7 @@ struct DayActivitySection: View {
                 CompletedTrainingRow(workout: workout)
             }
             ForEach(activities.endurance) { workout in
-                EnduranceWorkoutRow(workout: workout, detail: detail(of: workout))
-                    .card()
+                EnduranceDayCard(workout: workout, isPosted: posted.contains { $0.id == workout.id })
             }
             ForEach(activities.planned) { entry in
                 PlannedTrainingRow(entry: entry)
@@ -34,11 +35,6 @@ struct DayActivitySection: View {
             Spacer()
             IconButton(systemImage: "plus", accessibilityLabel: "Plan Training", action: onAdd)
         }
-    }
-
-    /// E.g. "07:12 · 1:08:15".
-    private func detail(of workout: EnduranceWorkout) -> String {
-        "\(TimeFormat.time(workout.interval.start)) · \(EnduranceFormat.duration(workout.duration))"
     }
 
     private var restCard: some View {
