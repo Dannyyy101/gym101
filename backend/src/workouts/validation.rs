@@ -1,3 +1,4 @@
+use super::endurance::WorkoutEndurance;
 use super::model::{WorkoutExercise, WorkoutFields, WorkoutSet};
 use crate::error::ApiError;
 
@@ -6,6 +7,9 @@ use crate::error::ApiError;
 pub fn validate(fields: &WorkoutFields) -> Result<(), ApiError> {
     validate_name(&fields.name)?;
     validate_times(fields)?;
+    if let Some(endurance) = &fields.endurance {
+        validate_endurance(fields, endurance)?;
+    }
     fields.exercises.iter().try_for_each(validate_exercise)
 }
 
@@ -19,6 +23,21 @@ fn validate_name(name: &str) -> Result<(), ApiError> {
 fn validate_times(fields: &WorkoutFields) -> Result<(), ApiError> {
     if fields.ended_at < fields.started_at {
         return Err(ApiError::Invalid("ended_at must not be before started_at".to_owned()));
+    }
+    Ok(())
+}
+
+/// A run, ride or swim has no exercises, and it can't run longer than from its start to its end.
+fn validate_endurance(fields: &WorkoutFields, endurance: &WorkoutEndurance) -> Result<(), ApiError> {
+    if !fields.exercises.is_empty() {
+        return Err(ApiError::Invalid("a workout with endurance must not have exercises".to_owned()));
+    }
+    let elapsed = (fields.ended_at - fields.started_at).num_seconds();
+    if endurance.duration_seconds < 0 || i64::from(endurance.duration_seconds) > elapsed {
+        return Err(ApiError::Invalid("duration_seconds must be between 0 and the time from start to end".to_owned()));
+    }
+    if endurance.distance_meters.is_some_and(|meters| !meters.is_finite() || meters < 0.0) {
+        return Err(ApiError::Invalid("distance_meters must not be negative".to_owned()));
     }
     Ok(())
 }
