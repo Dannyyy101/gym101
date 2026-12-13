@@ -3121,6 +3121,25 @@
           }
         }
       },
+      "EnduranceLocation": {
+        "type": "string",
+        "description": "Where a run, ride or swim took place, as Apple's Workout app records it.",
+        "enum": [
+          "indoor",
+          "outdoor",
+          "pool",
+          "open_water"
+        ]
+      },
+      "EnduranceSport": {
+        "type": "string",
+        "description": "The sport of a run, ride or swim (decision 0082).",
+        "enum": [
+          "running",
+          "cycling",
+          "swimming"
+        ]
+      },
       "EntityType": {
         "type": "string",
         "description": "Type of a synced record. New types are added over time; clients skip types they don't know.",
@@ -5305,6 +5324,59 @@
         ],
         "description": "A finished workout as returned by the API. Its creator and their friends see it in the feed."
       },
+      "WorkoutEndurance": {
+        "type": "object",
+        "description": "What makes a workout a run, ride or swim. Such a workout has no exercises.",
+        "required": [
+          "sport",
+          "duration_seconds"
+        ],
+        "properties": {
+          "distance_meters": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "Missing if the workout measured no distance, e.g. an indoor ride without a sensor.",
+            "example": 6100,
+            "minimum": 0
+          },
+          "duration_seconds": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The time the workout ran, without pauses. At most the time from start to end.",
+            "example": 2147,
+            "minimum": 0
+          },
+          "location": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EnduranceLocation"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "sport": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EnduranceSport"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "example": {
+          "distance_meters": 6100,
+          "duration_seconds": 2147,
+          "location": "outdoor",
+          "sport": "running"
+        }
+      },
       "WorkoutExercise": {
         "type": "object",
         "description": "An exercise of a workout with its completed sets, in order.",
@@ -5343,12 +5415,16 @@
             "format": "date-time",
             "description": "Not before `started_at`."
           },
+          "endurance": {
+            "$ref": "#/components/schemas/WorkoutEndurance",
+            "description": "Set for a run, ride or swim (decision 0082). Missing for a strength workout."
+          },
           "exercises": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/WorkoutExercise"
             },
-            "description": "The exercises in the order they were trained. The same exercise may appear more than once."
+            "description": "The exercises in the order they were trained. The same exercise may appear more than once.\nEmpty for a run, ride or swim."
           },
           "name": {
             "type": "string",

@@ -1,7 +1,7 @@
 # 0051: Workout feed with likes and emoji reactions
 
 - **Date:** 2026-12-09
-- **Status:** Accepted
+- **Status:** Accepted, extended by [0082](0082-post-runs-rides-and-swims-to-the-feed.md) (runs, rides and swims in the feed)
 
 ## Context
 
