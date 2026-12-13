@@ -1,7 +1,7 @@
 # 0063: Training planning calendar
 
 - **Date:** 2026-12-10
-- **Status:** Accepted, partly replaced by [0064](0064-copy-invited-templates.md) (which exercises an invited friend trains)
+- **Status:** Accepted, partly replaced by [0064](0064-copy-invited-templates.md) (which exercises an invited friend trains), extended by [0081](0081-training-sports-and-shared-calendar.md) (the calendar shows every sport)
 
 ## Context
 

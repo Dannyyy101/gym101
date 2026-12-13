@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// The completed and planned trainings of one day, or a rest day. "+" plans a training on it.
+/// The completed trainings of every sport and the planned trainings of one day, or a rest day. "+"
+/// plans a training on it.
 struct DayActivitySection: View {
     let day: CalendarDay
     let activities: DayActivities
@@ -11,6 +12,10 @@ struct DayActivitySection: View {
             header
             ForEach(activities.completed) { workout in
                 CompletedTrainingRow(workout: workout)
+            }
+            ForEach(activities.endurance) { workout in
+                EnduranceWorkoutRow(workout: workout, detail: detail(of: workout))
+                    .card()
             }
             ForEach(activities.planned) { entry in
                 PlannedTrainingRow(entry: entry)
@@ -29,6 +34,11 @@ struct DayActivitySection: View {
             Spacer()
             IconButton(systemImage: "plus", accessibilityLabel: "Plan Training", action: onAdd)
         }
+    }
+
+    /// E.g. "07:12 · 1:08:15".
+    private func detail(of workout: EnduranceWorkout) -> String {
+        "\(TimeFormat.time(workout.interval.start)) · \(EnduranceFormat.duration(workout.duration))"
     }
 
     private var restCard: some View {

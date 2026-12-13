@@ -2,8 +2,10 @@ import SwiftData
 import SwiftUI
 
 /// The training calendar at the top of the Training page: the week strip and the trainings of the
-/// selected day (decision 0063).
+/// selected day (decision 0063). All sports share it (decision 0081).
 struct TrainingPlanningSection: View {
+    /// Runs, rides and swims from Apple Health.
+    let enduranceWorkouts: [EnduranceWorkout]
     @Query(filter: PlannedTrainingRecord.visible) private var plans: [PlannedTrainingRecord]
     @Query private var invitations: [TrainingInvitationRecord]
     @Query(filter: WorkoutTemplateRecord.visible) private var templates: [WorkoutTemplateRecord]
@@ -16,7 +18,8 @@ struct TrainingPlanningSection: View {
 
     var body: some View {
         let calendar = PlanningCalendar(
-            plans: plans, invitations: invitations, templates: templates, workouts: workouts
+            plans: plans, invitations: invitations, templates: templates, workouts: workouts,
+            enduranceWorkouts: enduranceWorkouts
         )
         VStack(alignment: .leading, spacing: 20) {
             WeekStrip(selectedDay: $selectedDay) { calendar.activities(on: $0).state }
