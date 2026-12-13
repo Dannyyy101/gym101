@@ -1,7 +1,7 @@
 # 0059: Morning sleep notification
 
 - **Date:** 2026-12-10
-- **Status:** Accepted
+- **Status:** Accepted. Limited to the morning by [0072](0072-sleep-notification-only-in-the-morning.md)
 - **Builds on:** [0048](0048-local-notifications-foundation.md) (local notifications), [0039](0039-start-page-with-recovery-strain-and-sleep.md) (night and recovery)
 
 ## Context
