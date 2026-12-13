@@ -1,7 +1,7 @@
 # 0038: Reading Apple Health in the app
 
 - **Date:** 2026-12-09
-- **Status:** Accepted
+- **Status:** Accepted, partly replaced by [0082](0082-post-runs-rides-and-swims-to-the-feed.md) (finished runs, rides and swims leave the device as Feed posts)
 - **Extends:** [0021](0021-sync-core-for-all-data-types.md) (Apple Health is not part of the sync)
 
 ## Context

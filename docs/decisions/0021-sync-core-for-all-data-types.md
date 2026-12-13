@@ -1,7 +1,7 @@
 # 0021: Sync core for all data types
 
 - **Date:** 2026-12-08
-- **Status:** Accepted, partly replaced by [0024](0024-shared-exercises.md) (shared exercises, scopes, feed cursor)
+- **Status:** Accepted, partly replaced by [0024](0024-shared-exercises.md) (shared exercises, scopes, feed cursor) and [0082](0082-post-runs-rides-and-swims-to-the-feed.md) (runs, rides and swims from Apple Health are uploaded as workouts)
 - **Replaces parts of:** [0001](0001-backend-and-sync.md) (one mechanism for workouts and Apple Health), [0014](0014-exercise-change-feed.md) (global lock, per-type feed, soft deletes in the record table), [0016](0016-ios-offline-first-sync.md) (one request per pushed record, sync code per type)
 
 ## Context

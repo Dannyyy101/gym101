@@ -11,6 +11,7 @@ struct Gym101App: App {
     private let trainingLink = TrainingLink()
     private let phoneTrainingSync: PhoneTrainingSync
     private let watchCatalogPublisher: WatchCatalogPublisher
+    private let enduranceFeedCoordinator: EnduranceFeedCoordinator
     @Environment(\.scenePhase) private var scenePhase
 
     init() {
@@ -22,9 +23,13 @@ struct Gym101App: App {
         _syncCoordinator = State(initialValue: syncCoordinator)
         phoneTrainingSync = PhoneTrainingSync(link: trainingLink, modelContainer: container, syncCoordinator: syncCoordinator)
         watchCatalogPublisher = WatchCatalogPublisher(link: trainingLink, modelContainer: container)
+        enduranceFeedCoordinator = EnduranceFeedCoordinator(
+            modelContainer: container, authSession: authSession, store: healthStore
+        )
         notificationRouter.activate()
         NavigationBarStyle.apply()
         observeSleep()
+        observeWorkouts()
         connectWatch()
     }
 
@@ -39,6 +44,13 @@ struct Gym101App: App {
     private func observeSleep() {
         let notifier = MorningSleepNotifier(store: healthStore)
         healthStore.observeChanges(of: .sleep) { await notifier.notifyIfNightArrived() }
+    }
+
+    /// Posts runs, rides and swims to the Feed once they arrive in Apple Health, also in the
+    /// background (decision 0082).
+    private func observeWorkouts() {
+        let coordinator = enduranceFeedCoordinator
+        healthStore.observeChanges(of: .workout) { await coordinator.upload() }
     }
 
     var body: some Scene {
@@ -58,6 +70,7 @@ struct Gym101App: App {
         .onChange(of: scenePhase, initial: true) { _, phase in
             if phase == .active {
                 syncCoordinator.requestSync()
+                Task { await enduranceFeedCoordinator.upload() }
             }
         }
     }
@@ -67,7 +80,8 @@ struct Gym101App: App {
             return try ModelContainer(
                 for: ExerciseRecord.self, WorkoutTemplateRecord.self, WorkoutRecord.self, FoodEntryRecord.self,
                 ActiveWorkoutRecord.self, CategoryRecord.self, SyncState.self, LocalAccount.self,
-                PlannedTrainingRecord.self, TrainingInvitationRecord.self
+                PlannedTrainingRecord.self, TrainingInvitationRecord.self, EnduranceUploadState.self,
+                PostedEnduranceWorkout.self
             )
         } catch {
             fatalError("Failed to open the local database: \(error)")

@@ -17,7 +17,7 @@ struct AppleWorkoutNote: View {
                     .font(AppFont.headline)
                     .foregroundStyle(AppColor.text)
                 Text("Start a \(sport.singularName) in the Workout app on your Apple Watch or iPhone. "
-                    + "Finished \(sport.pluralName.lowercased()) show up here.")
+                    + "Finished \(sport.pluralName.lowercased()) show up here and are posted to your Feed.")
                     .font(AppFont.subheadline)
                     .foregroundStyle(AppColor.textMuted)
                     .fixedSize(horizontal: false, vertical: true)

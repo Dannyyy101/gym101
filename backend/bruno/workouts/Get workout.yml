@@ -44,6 +44,12 @@ examples:
         data: |-
           {
             "ended_at": "2026-12-08T18:05:00Z",
+            "endurance": {
+              "distance_meters": 6100,
+              "duration_seconds": 2147,
+              "location": "outdoor",
+              "sport": "running"
+            },
             "exercises": [
               {
                 "exercise_id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",

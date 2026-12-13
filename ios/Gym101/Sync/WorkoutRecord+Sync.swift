@@ -24,12 +24,13 @@ extension WorkoutRecord: SyncedRecord {
         WorkoutMapping.apply(workout, to: self)
     }
 
-    /// Records with a pending change are left alone: the local change wins and is pushed.
+    /// Records with a pending change are left alone: the local change wins and is pushed. Runs,
+    /// rides and swims are not stored: the app reads them from Apple Health (decision 0082).
     static func apply(_ item: Components.Schemas.FeedItem, in context: ModelContext) throws {
         guard let id = UUID(uuidString: item.id) else { return }
         let existing = try record(id: id, in: context)
         guard existing?.pendingChange == nil else { return }
-        if item.deleted {
+        if item.deleted || item.workout?.value1.endurance != nil {
             existing.map(context.delete)
         } else if let workout = item.workout {
             store(workout, over: existing, in: context)
