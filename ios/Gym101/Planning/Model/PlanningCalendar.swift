@@ -31,6 +31,11 @@ struct PlanningCalendar {
         return DayActivities(completed: completed, endurance: endurance, planned: open(planned, after: completed))
     }
 
+    /// Every planned training of `day`, done or still open.
+    func plannedEntries(on day: CalendarDay) -> [PlannedEntry] {
+        ownEntries(on: day) + invitedEntries(on: day)
+    }
+
     /// Plans whose template was deleted are left out.
     private func ownEntries(on day: CalendarDay) -> [PlannedEntry] {
         plans.flatMap { plan -> [PlannedEntry] in

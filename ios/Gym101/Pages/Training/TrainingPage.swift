@@ -15,6 +15,7 @@ struct TrainingPage: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
                     TrainingSportPicker(selection: $sport)
+                    TrainingStreakRow()
                     TrainingPlanningSection(enduranceWorkouts: enduranceModel.workouts)
                         .padding(.bottom, 14)
                     sportContent
