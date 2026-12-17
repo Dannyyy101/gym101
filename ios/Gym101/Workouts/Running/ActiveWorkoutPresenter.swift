@@ -3,18 +3,24 @@ import SwiftUI
 
 /// Shows the running workout as a sheet over the app: when it starts and after the app was
 /// restarted. Swiping it down leaves the workout running (decision 0066). "Finish" replaces it
-/// with the success screen; "Done" or "Discard Workout" close it.
+/// with the success screen; "Done" or "Discard Workout" close it. If sets or exercises were added,
+/// it asks about the template: on the success screen, or over the app if the workout was finished
+/// on Apple Watch (decision 0084).
 struct ActiveWorkoutPresenter: ViewModifier {
     /// Whether the user wants to see the running workout, `false` after swiping it down.
     @Binding var isExpanded: Bool
     @Query private var activeWorkouts: [ActiveWorkoutRecord]
     /// The workout just finished, shown on the success screen until the user leaves it.
     @State private var finishedWorkout: WorkoutRecord?
+    /// Whether the sheet covers the app, also while it is closing.
+    @State private var isSheetOnScreen = false
 
     func body(content: Content) -> some View {
         content
-            .sheet(isPresented: isPresented) {
+            .templateUpdateQuestion(isActive: !isPresented.wrappedValue && !isSheetOnScreen)
+            .sheet(isPresented: isPresented, onDismiss: { isSheetOnScreen = false }) {
                 sheetContent
+                    .onAppear { isSheetOnScreen = true }
                     .interactiveDismissDisabled(activeWorkouts.isEmpty)
                     .presentationDragIndicator(activeWorkouts.isEmpty ? .hidden : .visible)
             }
@@ -27,6 +33,7 @@ struct ActiveWorkoutPresenter: ViewModifier {
             ActiveWorkoutPage(workout: workout, onFinished: { finishedWorkout = $0 })
         } else if let finishedWorkout {
             WorkoutFinishedPage(workout: finishedWorkout, onDone: { self.finishedWorkout = nil })
+                .templateUpdateQuestion()
         }
     }
 

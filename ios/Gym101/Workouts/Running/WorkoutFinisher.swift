@@ -6,10 +6,12 @@ import SwiftData
 enum WorkoutFinisher {
     /// Saves the checked-off sets as a finished workout for the next sync and ends the running
     /// workout. Exercises without a checked-off set are left out. Returns the saved workout.
-    /// `endedAt` is now, or when it was finished on Apple Watch (decision 0061).
+    /// `endedAt` is now, or when it was finished on Apple Watch (decision 0061). If sets or
+    /// exercises were added, the app asks about the template afterwards (decision 0084).
     static func finish(_ active: ActiveWorkoutRecord, endedAt: Date = .now, in context: ModelContext) throws -> WorkoutRecord {
         let finished = finishedWorkout(from: active, endedAt: endedAt)
         context.insert(finished)
+        try TemplateUpdateStore.insertQuestion(for: active, in: context)
         context.delete(active)
         try context.save()
         return finished

@@ -26,6 +26,7 @@ enum LocalData {
         try context.delete(model: PlannedTrainingRecord.self)
         try context.delete(model: TrainingInvitationRecord.self)
         try context.delete(model: ActiveWorkoutRecord.self)
+        try context.delete(model: TemplateUpdateRecord.self)
         try context.delete(model: CategoryRecord.self)
         try context.delete(model: SyncState.self)
         try context.delete(model: EnduranceUploadState.self)

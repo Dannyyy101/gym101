@@ -3,7 +3,8 @@ import SwiftUI
 
 /// The running workout: the time since it started, every exercise as a card whose sets are
 /// checked off one by one, and the rest timer at the bottom. "Finish" saves the checked-off
-/// sets; unchecked ones are discarded after asking (decision 0031).
+/// sets; unchecked ones are discarded after asking (decision 0031). "Add Exercise" adds another
+/// exercise at the end (decision 0084).
 struct ActiveWorkoutPage: View {
     @Bindable var workout: ActiveWorkoutRecord
     let onFinished: (WorkoutRecord) -> Void
@@ -13,6 +14,7 @@ struct ActiveWorkoutPage: View {
     @Environment(SyncCoordinator.self) private var sync
     @State private var isConfirmingFinish = false
     @State private var isConfirmingDiscard = false
+    @State private var isPickingExercise = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -32,6 +34,9 @@ struct ActiveWorkoutPage: View {
         .confirmationDialog("Discard this workout?", isPresented: $isConfirmingDiscard) {
             Button("Discard Workout", role: .destructive, action: discard)
         }
+        .sheet(isPresented: $isPickingExercise) {
+            ExercisePickerPage(onSelect: addExercise)
+        }
     }
 
     private var cards: some View {
@@ -46,6 +51,7 @@ struct ActiveWorkoutPage: View {
                         onSetCompleted: { startRest(seconds: $0, after: exerciseID) }
                     )
                 }
+                addExerciseButton
             }
             .padding(20)
         }
@@ -54,6 +60,20 @@ struct ActiveWorkoutPage: View {
         .safeAreaInset(edge: .bottom) {
             restTimerBar
         }
+    }
+
+    private var addExerciseButton: some View {
+        Button {
+            isPickingExercise = true
+        } label: {
+            Label("Add Exercise", systemImage: "plus")
+                .font(AppFont.bodyStrong)
+                .foregroundStyle(AppColor.accent)
+                .frame(maxWidth: .infinity)
+                .card()
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 
     @ViewBuilder
@@ -92,6 +112,15 @@ struct ActiveWorkoutPage: View {
             finish()
         } else {
             isConfirmingFinish = true
+        }
+    }
+
+    private func addExercise(_ id: UUID) {
+        guard let exercise = lookup.exercise(id) else { return }
+        do {
+            try WorkoutExerciseAdder.add(exercise, to: workout, in: modelContext)
+        } catch {
+            assertionFailure("Adding the exercise failed: \(error)")
         }
     }
 

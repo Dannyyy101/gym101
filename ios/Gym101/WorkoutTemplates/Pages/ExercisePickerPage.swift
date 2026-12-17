@@ -1,8 +1,8 @@
 import SwiftData
 import SwiftUI
 
-/// Picks an exercise to add to a template, with search. Tapping an exercise adds it and closes
-/// the sheet.
+/// Picks an exercise to add to a template or the running workout, with search. Tapping an
+/// exercise adds it and closes the sheet.
 struct ExercisePickerPage: View {
     let onSelect: (UUID) -> Void
     @Query(filter: ExerciseRecord.visible, sort: \ExerciseRecord.name) private var exercises: [ExerciseRecord]
