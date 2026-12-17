@@ -1,12 +1,12 @@
 import SwiftUI
 
 extension AppTab {
-    static var runs: AppTab {
-        AppTab(id: "runs", title: "Runs", icon: runsIcon(), page: AnyView(RunsPage()))
+    static var health: AppTab {
+        AppTab(id: "health", title: "Health", icon: healthIcon(), page: AnyView(HealthPage()))
     }
 
     /// Pulse line.
-    private static func runsIcon() -> Path {
+    private static func healthIcon() -> Path {
         var path = Path()
         path.move(to: CGPoint(x: 3, y: 12))
         path.addLine(to: CGPoint(x: 7, y: 12))
