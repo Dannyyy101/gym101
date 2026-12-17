@@ -27,7 +27,7 @@ struct TodayPage: View {
         }
         .environment(model)
         .task {
-            await healthStore.requestReadAccess()
+            await healthStore.requestAccess()
             await model.load(from: healthStore)
         }
         .onChange(of: scenePhase) { _, phase in

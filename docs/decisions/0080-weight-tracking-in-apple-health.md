@@ -1,7 +1,7 @@
 # 0080: Weight tracking in Apple Health
 
 - **Date:** 2026-12-12
-- **Status:** Accepted
+- **Status:** Accepted, partly replaced by [0087](0087-ask-for-apple-health-access-only-at-launch.md) (write access is requested at launch)
 - **Replaces parts of:** [0038](0038-reading-apple-health-in-the-app.md) (the app only reads Apple Health)
 
 ## Context

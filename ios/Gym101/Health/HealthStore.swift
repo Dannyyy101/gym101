@@ -11,34 +11,29 @@ final class HealthStore: @unchecked Sendable {
         HKHealthStore.isHealthDataAvailable()
     }
 
-    /// The running or finished request for read access, so every caller waits for the same one.
+    /// The running or finished request for access, so every caller waits for the same one.
     @MainActor private var accessRequest: Task<Void, Never>?
 
-    /// Asks for read access to every type the app reads, the date of birth, and the biological sex.
-    /// HealthKit only shows its sheet for types it hasn't asked about yet: on the first launch, and
-    /// again when a new type is added. Returns once the user has answered; callers at the same time
-    /// wait for the same request. Failures are logged; the app works without Apple Health.
+    /// Asks for all access the app needs, in one request at launch (decision 0087): write access to
+    /// the types the app writes, and read access to every type it reads, the date of birth, and the
+    /// biological sex. HealthKit only shows its sheet for access it hasn't asked about yet: on the
+    /// first launch, and again after an update adds a type. Returns once the user has answered; later
+    /// callers get the same request. Failures are logged; the app works without Apple Health.
     @MainActor
-    func requestReadAccess() async {
+    func requestAccess() async {
         if accessRequest == nil {
-            accessRequest = Task { await askForReadAccess() }
+            accessRequest = Task { await askForAccess() }
         }
         await accessRequest?.value
     }
 
-    private func askForReadAccess() async {
+    private func askForAccess() async {
         guard isAvailable else { return }
         do {
-            try await store.requestAuthorization(toShare: [], read: Self.readTypes)
+            try await store.requestAuthorization(toShare: Self.writeTypes, read: Self.readTypes)
         } catch {
             logger.error("Asking for Apple Health access failed: \(error.localizedDescription)")
         }
-    }
-
-    /// Asks for write access to the types. HealthKit only shows its sheet for types it hasn't asked
-    /// about yet. Returns once the user has answered.
-    func requestWriteAccess(to types: [HealthDataType]) async throws {
-        try await store.requestAuthorization(toShare: Set(types.map(\.sampleType)), read: [])
     }
 
     /// Saves `value` of a quantity type at `date`, in the type's unit. Throws if the user denied
@@ -145,6 +140,10 @@ final class HealthStore: @unchecked Sendable {
                 logger.error("Enabling background delivery failed: \(error.localizedDescription)")
             }
         }
+    }
+
+    private static var writeTypes: Set<HKSampleType> {
+        Set(HealthDataType.written.map(\.sampleType))
     }
 
     private static var readTypes: Set<HKObjectType> {

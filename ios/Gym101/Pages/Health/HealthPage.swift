@@ -26,7 +26,7 @@ struct HealthPage: View {
         }
         .environment(weights)
         .task {
-            await healthStore.requestReadAccess()
+            await healthStore.requestAccess()
             await load()
         }
         .onChange(of: scenePhase) { _, phase in

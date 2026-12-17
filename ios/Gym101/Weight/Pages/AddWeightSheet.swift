@@ -74,7 +74,6 @@ struct AddWeightSheet: View {
         saveFailed = false
         Task {
             do {
-                try await healthStore.requestWriteAccess(to: [.bodyMass])
                 try await healthStore.save(kilograms, of: .bodyMass, at: date)
                 await model.load(from: healthStore)
                 dismiss()

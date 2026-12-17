@@ -35,7 +35,7 @@ struct TrainingPage: View {
         }
         .environment(enduranceModel)
         .task {
-            await healthStore.requestReadAccess()
+            await healthStore.requestAccess()
             await enduranceModel.load(from: healthStore)
         }
         .onChange(of: scenePhase) { _, phase in
