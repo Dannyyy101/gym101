@@ -12,6 +12,10 @@ Sets could already be added to a running workout, exercises couldn't. Added sets
 ## Decision
 
 - **"Add Exercise"** below the last exercise of the running workout opens the same exercise picker as the template form. The exercise is added at the end with one set (a left and a right row if it is tracked per side), prefilled with the values of the last time it was done. "Add Set" adds more.
+- **An added exercise has its own controls**, because it has no template yet:
+  - **Rest:** the line after each of its sets shows the rest time, "No Rest" at first. Tapping it offers the same rest times as the template form. "Add Set" copies the rest, and "Update Template" takes it into the template.
+  - **Remove:** "⋯ → Remove Exercise" removes it with all its sets and stops a rest timer it started, like in the template form without asking.
+  - Which exercises were added is stored in the running workout (`ActiveExerciseValue.isAdded`).
 - **The question:** if a finished workout has sets or exercises its template doesn't have, the app asks "Update Template?" with "Update Template" and "Keep Original".
 - **What counts:** only added sets and exercises that were done. Sets that aren't checked off are not saved with the workout, so they don't count either. A set tracked per side counts if one side is checked off, and is added with both sides.
 - **Changed weights, reps, times and distances don't count.** A workout starts with the values of the last time anyway ([0031](0031-running-workouts-from-templates.md)).
@@ -20,7 +24,7 @@ Sets could already be added to a running workout, exercises couldn't. Added sets
 
 ## Consequences
 
-- An added exercise has no rest times, because they can only be set in the template.
-- Added sets and exercises can't be removed from the running workout again. Left unchecked, they are dropped when finishing.
+- Exercises that came from the template can't be removed during the workout, and their rest times are only changed in the template.
+- Single added sets can't be removed. Left unchecked, they are dropped when finishing.
 - An exercise or set that was deleted from the template during the workout but was still done counts as added.
 - Apple Watch shows and logs added sets and exercises, but can't add any itself.

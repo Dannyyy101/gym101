@@ -6,7 +6,7 @@ import SwiftUI
 /// sets; unchecked ones are discarded after asking (decision 0031). "Add Exercise" adds another
 /// exercise at the end (decision 0084).
 struct ActiveWorkoutPage: View {
-    @Bindable var workout: ActiveWorkoutRecord
+    let workout: ActiveWorkoutRecord
     let onFinished: (WorkoutRecord) -> Void
     /// Without a predicate; `ExerciseLookup` skips deleted ones (decision 0028).
     @Query private var exercises: [ExerciseRecord]
@@ -42,13 +42,14 @@ struct ActiveWorkoutPage: View {
     private var cards: some View {
         ScrollView {
             VStack(spacing: 20) {
-                ForEach(workout.exercises.indices, id: \.self) { index in
-                    let exerciseID = workout.exercises[index].exerciseID
+                ForEach(workout.exercises, id: \.firstSetID) { entry in
+                    let exerciseID = entry.exerciseID
                     ActiveExerciseCard(
-                        entry: $workout.exercises[index],
+                        entry: binding(to: entry),
                         name: lookup.name(of: exerciseID),
                         exercise: lookup.exercise(exerciseID),
-                        onSetCompleted: { startRest(seconds: $0, after: exerciseID) }
+                        onSetCompleted: { startRest(seconds: $0, after: exerciseID) },
+                        onRemove: { workout.remove(entry) }
                     )
                 }
                 addExerciseButton
@@ -113,6 +114,15 @@ struct ActiveWorkoutPage: View {
         } else {
             isConfirmingFinish = true
         }
+    }
+
+    /// The exercise for editing. A card that is still on screen while its exercise is removed
+    /// keeps the last values.
+    private func binding(to entry: ActiveExerciseValue) -> Binding<ActiveExerciseValue> {
+        Binding(
+            get: { workout.exercise(withFirstSet: entry.firstSetID) ?? entry },
+            set: { workout.update($0) }
+        )
     }
 
     private func addExercise(_ id: UUID) {

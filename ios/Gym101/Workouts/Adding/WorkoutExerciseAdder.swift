@@ -8,7 +8,9 @@ enum WorkoutExerciseAdder {
     static func add(_ exercise: ExerciseRecord, to workout: ActiveWorkoutRecord, in context: ModelContext) throws {
         let lastSets = try LastExerciseSets.find(for: [exercise.id], in: context)[exercise.id] ?? []
         let newEntry = TemplateExerciseDraft(exerciseID: exercise.id, perSide: exercise.unilateral).value
-        workout.exercises.append(ActiveExerciseValue(template: newEntry, lastSets: lastSets))
+        var added = ActiveExerciseValue(template: newEntry, lastSets: lastSets)
+        added.isAdded = true
+        workout.exercises.append(added)
         try context.save()
     }
 }
