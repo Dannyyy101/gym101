@@ -3,9 +3,10 @@ import SwiftUI
 
 /// The running workout: the time since it started, every exercise as a card whose sets are
 /// checked off one by one, and the rest timer at the bottom. "Finish" saves the checked-off
-/// sets; unchecked ones are discarded after asking (decision 0031).
+/// sets; unchecked ones are discarded after asking (decision 0031). "Add Exercise" adds another
+/// exercise at the end (decision 0084).
 struct ActiveWorkoutPage: View {
-    @Bindable var workout: ActiveWorkoutRecord
+    let workout: ActiveWorkoutRecord
     let onFinished: (WorkoutRecord) -> Void
     /// Without a predicate; `ExerciseLookup` skips deleted ones (decision 0028).
     @Query private var exercises: [ExerciseRecord]
@@ -13,6 +14,7 @@ struct ActiveWorkoutPage: View {
     @Environment(SyncCoordinator.self) private var sync
     @State private var isConfirmingFinish = false
     @State private var isConfirmingDiscard = false
+    @State private var isPickingExercise = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -32,20 +34,25 @@ struct ActiveWorkoutPage: View {
         .confirmationDialog("Discard this workout?", isPresented: $isConfirmingDiscard) {
             Button("Discard Workout", role: .destructive, action: discard)
         }
+        .sheet(isPresented: $isPickingExercise) {
+            ExercisePickerPage(onSelect: addExercise)
+        }
     }
 
     private var cards: some View {
         ScrollView {
             VStack(spacing: 20) {
-                ForEach(workout.exercises.indices, id: \.self) { index in
-                    let exerciseID = workout.exercises[index].exerciseID
+                ForEach(workout.exercises, id: \.firstSetID) { entry in
+                    let exerciseID = entry.exerciseID
                     ActiveExerciseCard(
-                        entry: $workout.exercises[index],
+                        entry: binding(to: entry),
                         name: lookup.name(of: exerciseID),
                         exercise: lookup.exercise(exerciseID),
-                        onSetCompleted: { startRest(seconds: $0, after: exerciseID) }
+                        onSetCompleted: { startRest(seconds: $0, after: exerciseID) },
+                        onRemove: { workout.remove(entry) }
                     )
                 }
+                addExerciseButton
             }
             .padding(20)
         }
@@ -54,6 +61,20 @@ struct ActiveWorkoutPage: View {
         .safeAreaInset(edge: .bottom) {
             restTimerBar
         }
+    }
+
+    private var addExerciseButton: some View {
+        Button {
+            isPickingExercise = true
+        } label: {
+            Label("Add Exercise", systemImage: "plus")
+                .font(AppFont.bodyStrong)
+                .foregroundStyle(AppColor.accent)
+                .frame(maxWidth: .infinity)
+                .card()
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 
     @ViewBuilder
@@ -92,6 +113,24 @@ struct ActiveWorkoutPage: View {
             finish()
         } else {
             isConfirmingFinish = true
+        }
+    }
+
+    /// The exercise for editing. A card that is still on screen while its exercise is removed
+    /// keeps the last values.
+    private func binding(to entry: ActiveExerciseValue) -> Binding<ActiveExerciseValue> {
+        Binding(
+            get: { workout.exercise(withFirstSet: entry.firstSetID) ?? entry },
+            set: { workout.update($0) }
+        )
+    }
+
+    private func addExercise(_ id: UUID) {
+        guard let exercise = lookup.exercise(id) else { return }
+        do {
+            try WorkoutExerciseAdder.add(exercise, to: workout, in: modelContext)
+        } catch {
+            assertionFailure("Adding the exercise failed: \(error)")
         }
     }
 

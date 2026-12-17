@@ -11,7 +11,7 @@ extension View {
                 for: ExerciseRecord.self, WorkoutTemplateRecord.self, WorkoutRecord.self, FoodEntryRecord.self,
                 ActiveWorkoutRecord.self, CategoryRecord.self, SyncState.self, LocalAccount.self,
                 PlannedTrainingRecord.self, TrainingInvitationRecord.self, EnduranceUploadState.self,
-                PostedEnduranceWorkout.self,
+                PostedEnduranceWorkout.self, TemplateUpdateRecord.self,
                 configurations: ModelConfiguration(isStoredInMemoryOnly: true)
             )
         } catch {
