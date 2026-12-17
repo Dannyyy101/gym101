@@ -30,14 +30,15 @@ struct HealthHistory {
         let strain = StrainCalculator.strain(of: readings(heartRates, on: day), maxHeartRate: maxHeartRate)
         let recovery = recovery(of: day, night: night)
         let workouts = workouts.filter { calendar.isDate($0.interval.start, inSameDayAs: day) }
+        let stress = stress(of: day, night: night, workouts: workouts)
         return DaySummary(
             day: day,
             strain: strain,
             recovery: recovery,
             night: night,
-            stress: stress(of: day, night: night, workouts: workouts),
+            stress: stress,
             latestHeartRate: readings(heartRates, on: day).max { $0.date < $1.date },
-            energy: EnergyCalculator.energy(recovery: recovery, night: night, strain: strain),
+            energy: energy(of: day, recovery: recovery, night: night, stress: stress, workouts: workouts),
             activeEnergy: activeEnergy[day],
             workouts: workouts,
             vitals: vitals(of: day)
@@ -71,6 +72,22 @@ struct HealthHistory {
                 of: earlierDays.compactMap(restingHeartRate).map { HealthReading(date: day, value: $0) }
             ),
             asleep: night?.interval,
+            workouts: workouts.map(\.interval)
+        )
+    }
+
+    /// Energy left after the stress and strain since waking up, or since 8:00 without sleep data
+    /// (decision 0085).
+    private func energy(
+        of day: Date, recovery: Recovery?, night: Night?, stress: Stress?, workouts: [WorkoutSummary]
+    ) -> Int? {
+        let wakeUp = night?.wakeUp ?? nightWithoutSleepData(endingOn: day).end
+        let heartRatesAwake = readings(heartRates, on: day).filter { $0.date >= wakeUp }
+        return EnergyCalculator.energy(
+            recovery: recovery,
+            night: night,
+            strain: StrainCalculator.strain(of: heartRatesAwake, maxHeartRate: maxHeartRate),
+            stressReadings: (stress?.readings ?? []).filter { $0.date >= wakeUp },
             workouts: workouts.map(\.interval)
         )
     }

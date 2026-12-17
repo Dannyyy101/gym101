@@ -1,7 +1,7 @@
 # 0044: Stress and energy on the start page
 
 - **Date:** 2026-12-09
-- **Status:** Accepted
+- **Status:** Accepted. Energy and the heart rate variability part of the stress changed by [0085](0085-energy-starts-at-the-sleep-score.md)
 - **Builds on:** [0039](0039-start-page-with-recovery-strain-and-sleep.md)
 
 ## Context

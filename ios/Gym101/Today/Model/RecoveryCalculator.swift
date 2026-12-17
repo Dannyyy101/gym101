@@ -7,6 +7,8 @@ enum RecoveryCalculator {
     /// How strongly a deviation from the baseline moves a part's score: 10 % above the baseline
     /// gives about 61 of 100, 10 % below about 37.
     static let sensitivity = 120.0
+    /// A part's score at the baseline.
+    static let averagePart = 50.0
     static let heartRateVariabilityWeight = 0.5
     static let restingHeartRateWeight = 0.2
     static let sleepWeight = 0.3
@@ -45,8 +47,8 @@ enum RecoveryCalculator {
 
     /// 50 at the baseline, more above it, less below it, within 0 to 100.
     static func part(value: Double, baseline: Double) -> Double {
-        guard value > 0, baseline > 0 else { return 50 }
-        return min(max(50 + sensitivity * log(value / baseline), 0), 100)
+        guard value > 0, baseline > 0 else { return averagePart }
+        return min(max(averagePart + sensitivity * log(value / baseline), 0), 100)
     }
 
     private static func weightedMean(of parts: [(score: Double, weight: Double)]) -> Double {
