@@ -1,12 +1,11 @@
 import SwiftUI
 
-/// The start page: today's recovery, strain, sleep, stress, energy, health monitor, and body
-/// weight (decisions 0039, 0044, 0059, 0080).
+/// The start page: today's recovery, strain, sleep, stress, energy, and health monitor
+/// (decisions 0039, 0044, 0059).
 struct TodayPage: View {
     @Environment(\.healthStore) private var healthStore
     @Environment(\.scenePhase) private var scenePhase
     @State private var model = HealthSummaryModel()
-    @State private var weights = WeightModel()
 
     var body: some View {
         TabNavigationStack {
@@ -15,7 +14,6 @@ struct TodayPage: View {
                     TodayRingsCard(today: model.today)
                     StressAndEnergySection(today: model.today)
                     HealthMonitorSection(today: model.today)
-                    WeightSection(latest: weights.latest)
                 }
                 .padding(.vertical, 8)
             }
@@ -24,27 +22,19 @@ struct TodayPage: View {
             .navigationTitle("Today")
             .profileAvatarToolbar()
             .navigationBarTitleDisplayMode(.large)
-            .refreshable { await load() }
+            .refreshable { await model.load(from: healthStore) }
             .todayDestinations()
-            .weightDestinations()
         }
         .environment(model)
-        .environment(weights)
         .task {
             await healthStore.requestReadAccess()
-            await load()
+            await model.load(from: healthStore)
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
-                Task { await load() }
+                Task { await model.load(from: healthStore) }
             }
         }
-    }
-
-    /// Reads the summaries and the body weights from Apple Health anew.
-    private func load() async {
-        await model.load(from: healthStore)
-        await weights.load(from: healthStore)
     }
 }
 

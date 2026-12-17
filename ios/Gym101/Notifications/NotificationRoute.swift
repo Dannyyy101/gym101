@@ -5,7 +5,7 @@ enum NotificationRoute: String {
     case today
     case training
     case nutrition
-    case runs
+    case health
 
     /// Key of the route in the `userInfo` of a notification.
     static let userInfoKey = "route"

@@ -14,10 +14,10 @@ final class HealthStore: @unchecked Sendable {
     /// The running or finished request for read access, so every caller waits for the same one.
     @MainActor private var accessRequest: Task<Void, Never>?
 
-    /// Asks for read access to every type the app reads and to the date of birth. HealthKit only
-    /// shows its sheet for types it hasn't asked about yet: on the first launch, and again when a
-    /// new type is added. Returns once the user has answered; callers at the same time wait for
-    /// the same request. Failures are logged; the app works without Apple Health.
+    /// Asks for read access to every type the app reads, the date of birth, and the biological sex.
+    /// HealthKit only shows its sheet for types it hasn't asked about yet: on the first launch, and
+    /// again when a new type is added. Returns once the user has answered; callers at the same time
+    /// wait for the same request. Failures are logged; the app works without Apple Health.
     @MainActor
     func requestReadAccess() async {
         if accessRequest == nil {
@@ -55,6 +55,21 @@ final class HealthStore: @unchecked Sendable {
     func age() -> Int? {
         guard let birthday = try? store.dateOfBirthComponents().date else { return nil }
         return Calendar.current.dateComponents([.year], from: birthday, to: .now).year
+    }
+
+    /// The user's birthday, `nil` if it isn't in Apple Health or access was denied.
+    func birthday() -> Date? {
+        try? store.dateOfBirthComponents().date
+    }
+
+    /// The sex to compare the user's values by, `nil` if Apple Health has neither male nor female
+    /// or access was denied.
+    func referenceSex() -> ReferenceSex? {
+        switch try? store.biologicalSex().biologicalSex {
+        case .male: .male
+        case .female: .female
+        default: nil
+        }
     }
 
     /// The samples of a type that start in `interval`, oldest first. Empty if the user denied
@@ -133,7 +148,9 @@ final class HealthStore: @unchecked Sendable {
     }
 
     private static var readTypes: Set<HKObjectType> {
-        Set(HealthDataType.all.map(\.sampleType)).union([HKCharacteristicType(.dateOfBirth)])
+        Set(HealthDataType.all.map(\.sampleType)).union([
+            HKCharacteristicType(.dateOfBirth), HKCharacteristicType(.biologicalSex),
+        ])
     }
 
     /// Samples that start in the interval.

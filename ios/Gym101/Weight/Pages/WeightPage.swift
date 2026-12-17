@@ -11,7 +11,6 @@ struct WeightPage: View {
             entrySection
         }
         .listStyle(.insetGrouped)
-        .contentMargins(.horizontal, 0, for: .scrollContent)
         .scrollContentBackground(.hidden)
         .scrollIndicators(.hidden)
         .overlay { emptyState }

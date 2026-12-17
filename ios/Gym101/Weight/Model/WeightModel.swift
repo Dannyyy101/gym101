@@ -2,7 +2,7 @@ import Foundation
 import Observation
 import OSLog
 
-/// The body weights in Apple Health (decision 0080). The Today page owns it and loads it.
+/// The body weights in Apple Health (decision 0080). The Health page owns it and loads it.
 @MainActor
 @Observable
 final class WeightModel {

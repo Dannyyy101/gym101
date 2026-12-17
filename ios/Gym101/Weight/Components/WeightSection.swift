@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The body weight on the Today page. Tapping it opens the weight page (decision 0080).
+/// The body weight on the Health page. Tapping it opens the weight page (decision 0080).
 struct WeightSection: View {
     let latest: WeightEntry?
 
