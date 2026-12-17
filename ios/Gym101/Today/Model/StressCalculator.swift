@@ -8,12 +8,14 @@ enum StressCalculator {
     static let sensitivity = RecoveryCalculator.sensitivity
     /// The longest a reading counts for a level, so gaps without readings add nothing.
     static let maximumHold: TimeInterval = 15 * 60
+    /// Age at which a heart rate variability reading no longer moves the stress (decision 0085).
+    static let variabilityLifetime: TimeInterval = 4 * 60 * 60
 
     /// The stress at each heart rate of the day. Each is scored from two parts: the heart rate
     /// against the resting heart rate baseline, and the latest heart rate variability against the
-    /// mean of the earlier ones. A part without data is left out. `asleep` and `workouts` split the
-    /// readings for the sleep and non-activity averages. `nil` without heart rates on the day or
-    /// on fewer than 4 earlier variability readings.
+    /// mean of the earlier ones, fading with its age. A part without data is left out. `asleep`
+    /// and `workouts` split the readings for the sleep and non-activity averages. `nil` without
+    /// heart rates on the day or on fewer than 4 earlier variability readings.
     static func stress(
         heartRates: [HealthReading], variabilities: [HealthReading], earlierVariabilities: [HealthReading],
         restingHeartRateBaseline: Double?, asleep: DateInterval?, workouts: [DateInterval]
@@ -31,7 +33,7 @@ enum StressCalculator {
             }
             let parts = [
                 restingHeartRateBaseline.map { (heartRateScore(of: heartRate.value, baseline: $0), 1.0) },
-                latestVariability.map { (variabilityScore(of: $0.value, baseline: variabilityBaseline), 1.0) },
+                latestVariability.map { (fadedVariabilityScore(of: $0, at: heartRate.date, baseline: variabilityBaseline), 1.0) },
             ].compactMap { $0 }
             guard !parts.isEmpty else { continue }
             readings.append(StressReading(date: heartRate.date, score: Int(weightedMean(of: parts).rounded())))
@@ -50,6 +52,14 @@ enum StressCalculator {
     /// The opposite of the recovery part for the same comparison: 50 at the baseline.
     static func variabilityScore(of value: Double, baseline: Double) -> Double {
         100 - RecoveryCalculator.part(value: value, baseline: baseline)
+    }
+
+    /// The variability score of a reading at a later time: it moves evenly to the score at the
+    /// baseline and reaches it after 4 hours.
+    static func fadedVariabilityScore(of reading: HealthReading, at date: Date, baseline: Double) -> Double {
+        let neutral = 100 - RecoveryCalculator.averagePart
+        let remaining = max(1 - date.timeIntervalSince(reading.date) / variabilityLifetime, 0)
+        return neutral + (variabilityScore(of: reading.value, baseline: baseline) - neutral) * remaining
     }
 
     /// 0 at the resting heart rate, more the higher the heart rate, within 0 to 100.
