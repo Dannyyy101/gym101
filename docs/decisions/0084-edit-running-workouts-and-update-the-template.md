@@ -1,7 +1,7 @@
 # 0084: Add exercises to a running workout and update its template
 
 - **Date:** 2026-12-17
-- **Status:** Accepted
+- **Status:** Accepted, partly replaced by [0088](0088-delete-sets-and-exercises-during-a-workout.md) (sets and every exercise can be deleted during a workout)
 - **Extends:** [0031](0031-running-workouts-from-templates.md) (the running workout), [0049](0049-workout-success-screen.md) (the success screen)
 - **Replaces parts of:** [0031](0031-running-workouts-from-templates.md) ("Templates [...] are not changed by workouts")
 

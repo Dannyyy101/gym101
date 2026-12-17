@@ -2,8 +2,9 @@ import SwiftUI
 
 /// An exercise of the running workout: header, its sets with the rest time between them,
 /// "Progress", and "Add Set", which copies the last set (of every side). The rest follows the last row of a set
-/// and its timer starts once every row of the set is checked off. An exercise added during the
-/// workout can be removed and its rest times changed (decision 0084).
+/// and its timer starts once every row of the set is checked off. The rest times of an exercise
+/// added during the workout can be changed (decision 0084). Sets are deleted by swiping, the
+/// exercise in its menu (decision 0088).
 struct ActiveExerciseCard: View {
     @Binding var entry: ActiveExerciseValue
     let name: String
@@ -11,34 +12,37 @@ struct ActiveExerciseCard: View {
     let exercise: ExerciseRecord?
     /// Called with the set's rest time when the last unchecked row of a set is checked off.
     let onSetCompleted: (_ restSeconds: Int?) -> Void
+    /// Deletes the set the row with this id belongs to.
+    let onDeleteSet: (UUID) -> Void
     /// Removes the exercise from the workout.
     let onRemove: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             ExerciseCardHeader(name: name, exercise: exercise, setCount: entry.setCount) {
-                if isAdded {
-                    removeMenu
-                }
+                removeMenu
             }
             VStack(spacing: SetTableLayout.spacing) {
                 SetTableHeader(columns: columns)
                     .padding(.trailing, SetTableLayout.numberWidth + SetTableLayout.spacing)
-                ForEach($entry.sets) { $set in
+                ForEach(entry.sets) { set in
                     ActiveSetRow(
                         number: number(of: set.id),
-                        set: $set,
+                        set: binding(to: set),
                         columns: columns,
-                        onCompleted: { rowCompleted(set.id) }
+                        onCompleted: { rowCompleted(set.id) },
+                        onDelete: { onDeleteSet(set.id) }
                     )
                     if isLastRowOfSet(set.id) {
-                        restDivider($set.values.restSeconds)
+                        restDivider(binding(to: set).values.restSeconds)
                     }
                 }
             }
             footer
         }
         .card()
+        // a swiped row slides to the left, but not out of the card
+        .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
         .completedExerciseCard(entry.isCompleted)
     }
 
@@ -49,6 +53,15 @@ struct ActiveExerciseCard: View {
 
     private var isAdded: Bool {
         entry.isAdded ?? false
+    }
+
+    /// The set for editing. A row that is still on screen while its set is deleted keeps the last
+    /// values.
+    private func binding(to set: ActiveSetValue) -> Binding<ActiveSetValue> {
+        Binding(
+            get: { entry.sets.first { $0.id == set.id } ?? set },
+            set: { entry.update($0) }
+        )
     }
 
     /// The rest after a set. For a template's exercise it only shows if the set has one.

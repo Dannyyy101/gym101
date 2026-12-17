@@ -4,7 +4,7 @@ import SwiftUI
 /// The running workout: the time since it started, every exercise as a card whose sets are
 /// checked off one by one, and the rest timer at the bottom. "Finish" saves the checked-off
 /// sets; unchecked ones are discarded after asking (decision 0031). "Add Exercise" adds another
-/// exercise at the end (decision 0084).
+/// exercise at the end (decision 0084). Sets and exercises can be deleted (decision 0088).
 struct ActiveWorkoutPage: View {
     let workout: ActiveWorkoutRecord
     let onFinished: (WorkoutRecord) -> Void
@@ -42,20 +42,22 @@ struct ActiveWorkoutPage: View {
     private var cards: some View {
         ScrollView {
             VStack(spacing: 20) {
-                ForEach(workout.exercises, id: \.firstSetID) { entry in
+                ForEach(workout.exercises, id: \.id) { entry in
                     let exerciseID = entry.exerciseID
                     ActiveExerciseCard(
                         entry: binding(to: entry),
                         name: lookup.name(of: exerciseID),
                         exercise: lookup.exercise(exerciseID),
                         onSetCompleted: { startRest(seconds: $0, after: exerciseID) },
-                        onRemove: { workout.remove(entry) }
+                        onDeleteSet: { deleteSet($0, of: entry) },
+                        onRemove: { remove(entry) }
                     )
                 }
                 addExerciseButton
             }
             .padding(20)
         }
+        .swipeableSets()
         .scrollIndicators(.hidden)
         .scrollDismissesKeyboard(.interactively)
         .safeAreaInset(edge: .bottom) {
@@ -120,7 +122,7 @@ struct ActiveWorkoutPage: View {
     /// keeps the last values.
     private func binding(to entry: ActiveExerciseValue) -> Binding<ActiveExerciseValue> {
         Binding(
-            get: { workout.exercise(withFirstSet: entry.firstSetID) ?? entry },
+            get: { workout.exercise(withID: entry.id) ?? entry },
             set: { workout.update($0) }
         )
     }
@@ -132,6 +134,14 @@ struct ActiveWorkoutPage: View {
         } catch {
             assertionFailure("Adding the exercise failed: \(error)")
         }
+    }
+
+    private func deleteSet(_ setID: UUID, of entry: ActiveExerciseValue) {
+        withAnimation { workout.deleteSet(containing: setID, of: entry) }
+    }
+
+    private func remove(_ entry: ActiveExerciseValue) {
+        withAnimation { workout.remove(entry) }
     }
 
     private func startRest(seconds: Int?, after exerciseID: UUID) {
