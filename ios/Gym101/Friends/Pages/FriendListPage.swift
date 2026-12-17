@@ -21,7 +21,6 @@ struct FriendListPage: View {
         }
         .listStyle(.insetGrouped)
         .listSectionSpacing(14)
-        .contentMargins(.horizontal, 0, for: .scrollContent)
         .scrollContentBackground(.hidden)
         .scrollIndicators(.hidden)
         .overlay { placeholder }
