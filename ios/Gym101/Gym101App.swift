@@ -63,7 +63,7 @@ struct Gym101App: App {
                 .environment(\.notificationRouter, notificationRouter)
                 .environment(\.phoneTrainingSync, phoneTrainingSync)
                 .tint(AppColor.accent)
-                .task { await healthStore.requestReadAccess() }
+                .task { await healthStore.requestAccess() }
                 .task { await NotificationPermission().request() }
         }
         .modelContainer(modelContainer)

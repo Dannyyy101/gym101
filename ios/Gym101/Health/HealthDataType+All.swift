@@ -53,6 +53,10 @@ extension HealthDataType {
         .quantity(.dietaryWater, .literUnit(with: .milli)),
     ]
 
+    /// Every type the app writes. A new type is one more entry: the app asks for access to it on
+    /// the next launch (decision 0087).
+    static let written: [HealthDataType] = [bodyMass]
+
     private static var beatsPerMinute: HKUnit {
         HKUnit.count().unitDivided(by: .minute())
     }

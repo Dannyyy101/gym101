@@ -1,7 +1,7 @@
 # 0038: Reading Apple Health in the app
 
 - **Date:** 2026-12-09
-- **Status:** Accepted, partly replaced by [0080](0080-weight-tracking-in-apple-health.md) (the app writes body weight to Apple Health) and [0082](0082-post-runs-rides-and-swims-to-the-feed.md) (finished runs, rides and swims leave the device as Feed posts)
+- **Status:** Accepted, partly replaced by [0080](0080-weight-tracking-in-apple-health.md) (the app writes body weight to Apple Health) and [0082](0082-post-runs-rides-and-swims-to-the-feed.md) (finished runs, rides and swims leave the device as Feed posts), extended by [0087](0087-ask-for-apple-health-access-only-at-launch.md) (write access is requested at launch too)
 - **Extends:** [0021](0021-sync-core-for-all-data-types.md) (Apple Health is not part of the sync)
 
 ## Context
