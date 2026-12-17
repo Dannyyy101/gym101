@@ -8,9 +8,13 @@ struct ActiveExerciseValue: Codable, Hashable {
     /// workouts stored by older app versions don't have it.
     var isAdded: Bool?
 
-    /// Identifies the exercise while the workout runs, also if it appears more than once. Its
-    /// first set is never removed.
-    var firstSetID: UUID? {
-        sets.first?.id
+    /// The id of the first set the exercise had, once that set was deleted (decision 0088).
+    /// Optional for the same reason as `isAdded`.
+    var deletedFirstSetID: UUID?
+
+    /// Identifies the exercise while the workout runs, also if it appears more than once: the id
+    /// of the first set it had. It stays the same when sets are deleted.
+    var id: UUID? {
+        deletedFirstSetID ?? sets.first?.id
     }
 }

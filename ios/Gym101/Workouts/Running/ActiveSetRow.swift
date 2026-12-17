@@ -1,23 +1,28 @@
 import SwiftUI
 
 /// One set of the running workout: its number, a cell per value (tap to change), and the
-/// button that checks it off.
+/// button that checks it off. Swiping it to the left deletes the set (decision 0088).
 struct ActiveSetRow: View {
     let number: Int
     @Binding var set: ActiveSetValue
     let columns: [SetColumn]
     /// Called when the set is checked off, not when it is unchecked.
     let onCompleted: () -> Void
+    /// Deletes the set, with all its sides.
+    let onDelete: () -> Void
 
     var body: some View {
         HStack(spacing: SetTableLayout.spacing) {
-            SetNumberBadge(number: number, side: set.values.side)
+            SetDeletionMenu(onDelete: onDelete) {
+                SetNumberBadge(number: number, side: set.values.side)
+            }
             ForEach(columns, id: \.self) { column in
                 cell(for: column)
             }
             SetCheckButton(isCompleted: set.isCompleted, action: toggle)
         }
         .completedSetRow(set.isCompleted)
+        .swipeToDeleteSet(onDelete)
     }
 
     @ViewBuilder
