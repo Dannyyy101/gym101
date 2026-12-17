@@ -67,6 +67,21 @@ final class HealthStore: @unchecked Sendable {
         return try await descriptor.result(for: store)
     }
 
+    /// The samples of a type that match `predicate` and were added since `anchor`, the ids of
+    /// those deleted since, and the anchor to pass next time. `nil` reads from the beginning.
+    func changes(
+        of type: HealthDataType,
+        matching predicate: NSPredicate,
+        since anchor: HKQueryAnchor?
+    ) async throws -> (added: [HKSample], deleted: [UUID], anchor: HKQueryAnchor) {
+        let descriptor = HKAnchoredObjectQueryDescriptor(
+            predicates: [.sample(type: type.sampleType, predicate: predicate)],
+            anchor: anchor
+        )
+        let result = try await descriptor.result(for: store)
+        return (result.addedSamples, result.deletedObjects.map(\.uuid), result.newAnchor)
+    }
+
     /// The daily totals of a cumulative quantity type (steps, energy, distance, …) in `days`, by
     /// start of day, in the type's unit. They match Apple Health: HealthKit removes the overlap of
     /// samples from several sources (e.g. iPhone and Apple Watch). Days without samples are

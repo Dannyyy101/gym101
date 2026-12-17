@@ -10,6 +10,7 @@ use crate::set_side::SetSide;
 use crate::sync::entity_type::EntityType;
 use crate::sync::push::PushOutcome;
 use crate::training_invitations::model::InvitationStatus;
+use crate::workouts::endurance::{EnduranceLocation, EnduranceSport};
 
 use crate::router::api_router;
 
@@ -28,7 +29,9 @@ use crate::router::api_router;
         Frequency,
         OrdinalPosition,
         OrdinalDay,
-        InvitationStatus
+        InvitationStatus,
+        EnduranceSport,
+        EnduranceLocation
     )),
     modifiers(&BearerAuth)
 )]

@@ -28,6 +28,8 @@ enum LocalData {
         try context.delete(model: ActiveWorkoutRecord.self)
         try context.delete(model: CategoryRecord.self)
         try context.delete(model: SyncState.self)
+        try context.delete(model: EnduranceUploadState.self)
+        try context.delete(model: PostedEnduranceWorkout.self)
         try context.delete(model: LocalAccount.self)
         try context.save()
     }

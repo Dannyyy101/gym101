@@ -4,6 +4,7 @@ use chrono::{DateTime, Utc};
 use sqlx::{AssertSqlSafe, FromRow, PgConnection, PgPool};
 use uuid::Uuid;
 
+use super::endurance::{EnduranceLocation, EnduranceSport, WorkoutEndurance};
 use super::model::{Workout, WorkoutExercise, WorkoutFields, WorkoutSet, WorkoutSortKey};
 use crate::pagination::PageRequest;
 use crate::set_side::SetSide;
@@ -12,7 +13,8 @@ use crate::sync::transaction::UserTransaction;
 
 /// Columns selected for a workout. Only constants like these may be put into SQL with
 /// `format!` (wrapped in `AssertSqlSafe`); values are always bound as parameters.
-const WORKOUT_COLUMNS: &str = "id, template_id, name, started_at, ended_at, creator_id, version, created_at, updated_at";
+const WORKOUT_COLUMNS: &str = "id, template_id, name, started_at, ended_at, endurance_sport, endurance_location, \
+     endurance_duration_seconds, endurance_distance_meters, creator_id, version, created_at, updated_at";
 
 /// Columns set by the server, returned after every write.
 const SERVER_COLUMNS: &str = "creator_id, version, created_at, updated_at";
@@ -25,7 +27,18 @@ struct WorkoutRow {
     started_at: DateTime<Utc>,
     ended_at: DateTime<Utc>,
     #[sqlx(flatten)]
+    endurance: EnduranceColumns,
+    #[sqlx(flatten)]
     server: ServerFields,
+}
+
+/// The endurance part of a workout; all empty for a strength workout.
+#[derive(FromRow)]
+struct EnduranceColumns {
+    endurance_sport: Option<EnduranceSport>,
+    endurance_location: Option<EnduranceLocation>,
+    endurance_duration_seconds: Option<i32>,
+    endurance_distance_meters: Option<f64>,
 }
 
 /// Fields of a workout that only the server sets.
@@ -135,14 +148,19 @@ async fn upsert_workout_row(
     fields: &WorkoutFields,
 ) -> Result<ServerFields, sqlx::Error> {
     let sql = format!(
-        "INSERT INTO workouts (id, creator_id, template_id, name, started_at, ended_at, version)
-         VALUES ($1, $2, $3, $4, $5, $6, $7)
+        "INSERT INTO workouts (id, creator_id, template_id, name, started_at, ended_at, version,
+             endurance_sport, endurance_location, endurance_duration_seconds, endurance_distance_meters)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
          ON CONFLICT (id) DO UPDATE SET
              template_id = EXCLUDED.template_id,
              name = EXCLUDED.name,
              started_at = EXCLUDED.started_at,
              ended_at = EXCLUDED.ended_at,
-             version = EXCLUDED.version
+             version = EXCLUDED.version,
+             endurance_sport = EXCLUDED.endurance_sport,
+             endurance_location = EXCLUDED.endurance_location,
+             endurance_duration_seconds = EXCLUDED.endurance_duration_seconds,
+             endurance_distance_meters = EXCLUDED.endurance_distance_meters
          RETURNING {SERVER_COLUMNS}"
     );
     sqlx::query_as(AssertSqlSafe(sql))
@@ -153,6 +171,10 @@ async fn upsert_workout_row(
         .bind(fields.started_at)
         .bind(fields.ended_at)
         .bind(version)
+        .bind(fields.endurance.as_ref().map(|endurance| endurance.sport))
+        .bind(fields.endurance.as_ref().and_then(|endurance| endurance.location))
+        .bind(fields.endurance.as_ref().map(|endurance| endurance.duration_seconds))
+        .bind(fields.endurance.as_ref().and_then(|endurance| endurance.distance_meters))
         .fetch_one(conn)
         .await
 }
@@ -254,6 +276,7 @@ async fn with_exercises(conn: &mut PgConnection, rows: Vec<WorkoutRow>) -> Resul
                 started_at: row.started_at,
                 ended_at: row.ended_at,
                 exercises: exercises.remove(&row.id).unwrap_or_default(),
+                endurance: to_endurance(row.endurance),
             };
             build_workout(row.id, row.server, fields)
         })
@@ -306,6 +329,16 @@ fn group_sets(rows: Vec<SetRow>) -> HashMap<(Uuid, i32), Vec<WorkoutSet>> {
         grouped.entry((row.workout_id, row.exercise_position)).or_default().push(to_set(&row));
     }
     grouped
+}
+
+/// The endurance part, `None` for a strength workout.
+fn to_endurance(columns: EnduranceColumns) -> Option<WorkoutEndurance> {
+    Some(WorkoutEndurance {
+        sport: columns.endurance_sport?,
+        location: columns.endurance_location,
+        duration_seconds: columns.endurance_duration_seconds?,
+        distance_meters: columns.endurance_distance_meters,
+    })
 }
 
 fn to_set(row: &SetRow) -> WorkoutSet {

@@ -1,16 +1,22 @@
+import SwiftData
 import SwiftUI
 
-/// The completed and planned trainings of one day, or a rest day. "+" plans a training on it.
+/// The completed trainings of every sport and the planned trainings of one day, or a rest day. "+"
+/// plans a training on it.
 struct DayActivitySection: View {
     let day: CalendarDay
     let activities: DayActivities
     let onAdd: () -> Void
+    @Query private var posted: [PostedEnduranceWorkout]
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             header
             ForEach(activities.completed) { workout in
                 CompletedTrainingRow(workout: workout)
+            }
+            ForEach(activities.endurance) { workout in
+                EnduranceDayCard(workout: workout, isPosted: posted.contains { $0.id == workout.id })
             }
             ForEach(activities.planned) { entry in
                 PlannedTrainingRow(entry: entry)

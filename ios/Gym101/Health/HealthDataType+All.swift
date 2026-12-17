@@ -19,6 +19,8 @@ extension HealthDataType {
         activeEnergy,
         .quantity(.basalEnergyBurned, .kilocalorie()),
         .quantity(.distanceWalkingRunning, .meter()),
+        .quantity(.distanceCycling, .meter()),
+        .quantity(.distanceSwimming, .meter()),
         .quantity(.appleExerciseTime, .minute()),
         .quantity(.flightsClimbed, .count()),
         // Body

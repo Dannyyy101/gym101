@@ -15,7 +15,11 @@ struct FeedPostCard: View {
             Text(post.workout.value1.name)
                 .font(AppFont.displaySmall)
                 .foregroundStyle(AppColor.text)
-            FeedWorkoutStats(totals: FeedWorkoutTotals(post.workout))
+            if let endurance = post.workout.value1.endurance {
+                FeedEnduranceStats(endurance: endurance)
+            } else {
+                FeedWorkoutStats(totals: FeedWorkoutTotals(post.workout))
+            }
             if !post.workout.value1.exercises.isEmpty {
                 RowDivider()
                 FeedExerciseList(exercises: post.workout.value1.exercises, lookup: lookup)
