@@ -41,6 +41,8 @@ struct ActiveExerciseCard: View {
             footer
         }
         .card()
+        // a swiped row slides to the left, but not out of the card
+        .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
         .completedExerciseCard(entry.isCompleted)
     }
 
