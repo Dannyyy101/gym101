@@ -2,13 +2,14 @@ import SwiftUI
 
 /// An editable set cell for a number, e.g. "[ 12 reps ]". The value changes with every
 /// keystroke, so a tap on "Done" right after typing keeps what was typed. Empty means no value.
-/// Tapping anywhere in the cell starts editing.
+/// Tapping anywhere in the cell starts editing with the whole value selected, so typing replaces it.
 struct SetValueField<Format: ParseableFormatStyle>: View where Format.FormatOutput == String {
     @Binding var value: Format.FormatInput?
     let format: Format
     let unit: String?
     let keyboard: UIKeyboardType
     @State private var text: String
+    @State private var selection: TextSelection?
     @FocusState private var isFocused: Bool
 
     init(value: Binding<Format.FormatInput?>, format: Format, unit: String?, keyboard: UIKeyboardType) {
@@ -21,7 +22,7 @@ struct SetValueField<Format: ParseableFormatStyle>: View where Format.FormatOutp
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 4) {
-            TextField("", text: $text, prompt: Text("–").foregroundStyle(AppColor.textMuted))
+            TextField("", text: $text, selection: $selection, prompt: Text("–").foregroundStyle(AppColor.textMuted))
                 .focused($isFocused)
                 .keyboardType(keyboard)
                 .multilineTextAlignment(.center)
@@ -43,6 +44,19 @@ struct SetValueField<Format: ParseableFormatStyle>: View where Format.FormatOutp
         .onTapGesture { isFocused = true }
         .onChange(of: text) { _, newText in
             value = parse(newText)
+        }
+        .onChange(of: isFocused) { _, focused in
+            if focused {
+                selectAll()
+            }
+        }
+    }
+
+    /// Selects the whole value. Waits a moment, because the tap that focuses the field places
+    /// the cursor right after the focus changes.
+    private func selectAll() {
+        Task { @MainActor in
+            selection = TextSelection(range: text.startIndex..<text.endIndex)
         }
     }
 

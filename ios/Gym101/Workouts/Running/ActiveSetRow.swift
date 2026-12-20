@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// One set of the running workout: its number, a cell per value (tap to change), and the
-/// button that checks it off. Swiping it to the left deletes the set (decision 0088).
+/// button that checks it off. Tapping that button also hides the keyboard. Swiping it to the left deletes the set (decision 0088).
 struct ActiveSetRow: View {
     let number: Int
     @Binding var set: ActiveSetValue
@@ -19,7 +19,7 @@ struct ActiveSetRow: View {
             ForEach(columns, id: \.self) { column in
                 cell(for: column)
             }
-            SetCheckButton(isCompleted: set.isCompleted, action: toggle)
+            SetCheckButton(isCompleted: set.isCompleted, action: checkButtonTapped)
         }
         .completedSetRow(set.isCompleted)
         .swipeToDeleteSet(onDelete)
@@ -34,6 +34,11 @@ struct ActiveSetRow: View {
         case .distance: SetValueField(value: $set.values.distanceMeters, unit: column.unit)
         case .rest: EmptyView()
         }
+    }
+
+    private func checkButtonTapped() {
+        dismissKeyboard()
+        toggle()
     }
 
     private func toggle() {
