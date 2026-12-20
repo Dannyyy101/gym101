@@ -3,10 +3,13 @@ import SwiftUI
 
 /// The Training page: a tab per sport above the calendar that all sports share (decisions 0063 and
 /// 0081). Strength shows the templates and exercises; runs, rides and swims come from Apple Health.
+/// Pulling down reloads those workouts and the received invitations (decision 0090).
 struct TrainingPage: View {
     @Query(filter: ExerciseRecord.visible) private var exercises: [ExerciseRecord]
     @Environment(\.healthStore) private var healthStore
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(AuthSession.self) private var auth
+    @Environment(\.modelContext) private var modelContext
     @State private var sport = TrainingSport.strength
     @State private var enduranceModel = EnduranceWorkoutModel()
 
@@ -27,7 +30,7 @@ struct TrainingPage: View {
             .navigationTitle("Training")
             .profileAvatarToolbar()
             .navigationBarTitleDisplayMode(.large)
-            .refreshable { await enduranceModel.load(from: healthStore) }
+            .refreshable { await refresh() }
             .exerciseDestinations()
             .workoutTemplateDestinations()
             .planningDestinations()
@@ -43,6 +46,18 @@ struct TrainingPage: View {
                 Task { await enduranceModel.load(from: healthStore) }
             }
         }
+    }
+
+    /// Reloads the workouts from Apple Health and the invitations at the same time.
+    private func refresh() async {
+        async let workouts: Void = enduranceModel.load(from: healthStore)
+        async let invitations: Void = refreshInvitations()
+        _ = await (workouts, invitations)
+    }
+
+    private func refreshInvitations() async {
+        let client = APIClientFactory.makeClient(tokenProvider: auth.tokenProvider)
+        await InvitationRefresher(service: .init(client: client), context: modelContext).refresh()
     }
 
     @ViewBuilder
